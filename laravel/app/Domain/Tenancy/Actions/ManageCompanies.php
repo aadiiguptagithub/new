@@ -360,11 +360,11 @@ class ManageCompanies
                 'integration_conversion_deliveries', 'integration_webhook_receipts', 'integration_form_mappings', 'integration_connections',
                 'lead_distribution_logs', 'lead_distribution_targets', 'lead_distribution_conditions', 'lead_distribution_rules',
                 'lead_boq_assignments', 'lead_boq_requests', 'site_visit_locations',
-                'lead_task_attachments', 'lead_tasks', 'site_visit_statuses', 'lead_activity', 'lead_form_responses', 'lead_questionnaire_shares', 'lead_form_versions', 'lead_forms', 'leads', 'lead_statuses',
+                'lead_task_attachments', 'lead_tasks', 'site_visit_statuses', 'call_logs', 'lead_activity', 'lead_form_responses', 'lead_questionnaire_shares', 'lead_form_versions', 'lead_forms', 'leads', 'lead_statuses',
                 'saas_refunds', 'saas_invoices', 'manual_subscription_payments',
                 'billing_captures', 'billing_mandate_charges', 'billing_mandates', 'billing_order_requests', 'billing_orders',
                 'subscription_period_grants', 'subscription_events', 'renewal_work', 'quota_claims', 'entitlement_usage', 'tenant_subscriptions',
-                'company_documents', 'account_invitations', 'ai_connections', 'saas_email_outbox', 'platform_announcements', 'workspace_settings', 'sessions', 'memberships', 'workspace_roles',
+                'company_documents', 'account_invitations', 'ai_connections', 'saas_email_outbox', 'platform_announcements', 'workspace_settings', 'sessions', 'personal_access_tokens', 'memberships', 'workspace_roles',
             ];
 
             foreach (array_diff($orderedTables, $keepsInvoices ? ['saas_refunds', 'saas_invoices'] : []) as $table) {

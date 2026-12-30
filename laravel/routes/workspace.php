@@ -19,6 +19,7 @@ use App\Http\Controllers\Workspace\BoqQuotationController;
 use App\Http\Controllers\Workspace\BoqRequestController;
 use App\Http\Controllers\Workspace\BoqTemplateController;
 use App\Http\Controllers\Workspace\BoqWorkspaceController;
+use App\Http\Controllers\Workspace\CallLogSyncController;
 use App\Http\Controllers\Workspace\CatalogueController;
 use App\Http\Controllers\Workspace\ClientDocumentController;
 use App\Http\Controllers\Workspace\ClientProjectController;
@@ -34,6 +35,7 @@ use App\Http\Controllers\Workspace\LeadFormController;
 use App\Http\Controllers\Workspace\LeadIntegrationsController;
 use App\Http\Controllers\Workspace\LeadQuotationController;
 use App\Http\Controllers\Workspace\LiveWorkspaceController;
+use App\Http\Controllers\Workspace\MobileDeviceTokenController;
 use App\Http\Controllers\Workspace\ProfileController;
 use App\Http\Controllers\Workspace\QuotationDeliveryController;
 use App\Http\Controllers\Workspace\RegistrationController;
@@ -57,7 +59,10 @@ use App\Http\Controllers\Workspace\WorkspaceSearchController;
 use App\Http\Controllers\Workspace\WorkspaceSettingsController;
 use App\Http\Middleware\AuthorizeCrmWrite;
 use App\Support\FriendlyUrl;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::get('/register', [RegistrationController::class, 'create'])->name('register');
 Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:register')->name('register.store');
@@ -686,4 +691,18 @@ Route::middleware(['panel.auth', 'panel.verified', 'tenant', 'throttle:versioned
     Route::get('/company-access', [FoundationController::class, 'index'])->name('memberships.legacy');
     Route::get('/api/v1/memberships/{publicId}', [FoundationController::class, 'show'])->name('memberships.show');
     Route::get('/api/v1/context', [FoundationController::class, 'context'])->name('context');
+
+    // Mobile device token issuance (session + CSRF only) & web revocation UI
+    Route::post('/api/v1/mobile/device-token', [MobileDeviceTokenController::class, 'issue'])->middleware('throttle:crm-write')->name('api.mobile.device-token.issue');
+    Route::get('/settings/mobile-devices', [MobileDeviceTokenController::class, 'index'])->name('mobile-devices.index');
+    Route::delete('/settings/mobile-devices/{token}', [MobileDeviceTokenController::class, 'destroy'])->whereNumber('token')->middleware('throttle:crm-write')->name('mobile-devices.destroy');
 });
+
+// Mobile API routes authenticated exclusively via Sanctum bearer token (no session cookie / CSRF).
+Route::prefix('api/v1/mobile')->name('api.mobile.')
+    ->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+    ->middleware(['mobile.auth', 'throttle:mobile-sync'])
+    ->group(function () {
+        Route::post('/device-token/revoke', [MobileDeviceTokenController::class, 'revokeCurrent'])->name('device-token.revoke');
+        Route::post('/call-logs/sync', [CallLogSyncController::class, 'sync'])->name('call-logs.sync');
+    });

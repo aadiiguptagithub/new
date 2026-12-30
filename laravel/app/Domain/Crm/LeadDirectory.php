@@ -41,7 +41,7 @@ class LeadDirectory
      *
      * @return list<string>
      */
-    private static function phoneSpellings(string $normPhone): array
+    public static function phoneSpellings(string $normPhone): array
     {
         return strlen($normPhone) === 10 ? [$normPhone, '0091'.$normPhone, '091'.$normPhone] : [$normPhone, '00'.$normPhone];
     }
@@ -1316,6 +1316,7 @@ class LeadDirectory
             DB::table('lead_questionnaire_shares')->where('tenant_id', $tenantId)->where('lead_id', $lead->id)->delete();
             DB::table('lead_form_responses')->where('tenant_id', $tenantId)->where('lead_id', $lead->id)->delete();
             DB::table('integration_webhook_receipts')->where('tenant_id', $tenantId)->where('lead_id', $lead->id)->update(['lead_id' => null]);
+            DB::table('call_logs')->where('tenant_id', $tenantId)->where('lead_id', $lead->id)->update(['lead_id' => null]);
 
             // P-10: Cancel queued conversion events so deleted leads are never exported to Meta/Google Ads
             DB::table('integration_conversion_deliveries')

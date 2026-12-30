@@ -27,7 +27,9 @@ use App\Domain\Tenancy\TenantContext;
 use App\Http\Middleware\VersionedApi;
 use App\Http\PanelResolver;
 use App\Infrastructure\PanelDatabaseSessionHandler;
+use App\Models\MobileAccessToken;
 use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 use App\Policies\BoqCataloguePolicy;
 use App\Policies\CompanyPolicy;
 use App\Policies\LeadConversionPolicy;
@@ -99,6 +101,7 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::defaultView('components.directory-pagination');
         Paginator::defaultSimpleView('components.directory-pagination');
+        Sanctum::usePersonalAccessTokenModel(MobileAccessToken::class);
 
         Queue::createPayloadUsing(function ($connection, $queue, array $payload): array {
             $job = $payload['data']['command'] ?? null;
@@ -134,6 +137,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('plan-write', fn (Request $request) => Limit::perMinute(30)->by('atelier:'.config('app.env').':platform:plan-write:'.(string) $request->user()?->getAuthIdentifier()));
         RateLimiter::for('renewals-sync', fn (Request $request) => Limit::perMinute(1)->by('atelier:'.config('app.env').':platform:renewals-sync:'.(string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
         RateLimiter::for('crm-write', fn (Request $request) => Limit::perMinute(40)->by('atelier:'.config('app.env').':workspace:crm-write:'.(string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+        RateLimiter::for('mobile-sync', function (Request $request) {
+            $token = $request->attributes->get('mobile_token');
+            $device = $token instanceof MobileAccessToken ? $token->device_id : 'unknown';
+
+            return Limit::perMinute(30)->by('atelier:'.config('app.env').':mobile:sync:'.hash('sha256', (string) ($request->user()?->getAuthIdentifier() ?? $request->ip()).'|'.$device));
+        });
         // Building a BOQ means many small saves, and the item form asks for its price after every change. Each has
         // its own allowance, so typing never uses up the one that saving needs.
         RateLimiter::for('boq-write', fn (Request $request) => Limit::perMinute(90)->by('atelier:'.config('app.env').':workspace:boq-write:'.(string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));

@@ -1110,6 +1110,31 @@
                     </div>
                 </section>
             </div>
+            <section class="card lead-detail-card ld-pro-card lead-synced-calls" id="lead-synced-calls" aria-label="Synced device calls">
+                <div class="lead-detail-card-heading">
+                    <div class="ld-card-title-wrap">
+                        <h2><x-icon name="phone" />Synced device calls <x-info-tip text="Calls automatically synced from connected Android devices. Stored separately from manual call outcomes." /></h2>
+                        <p class="ld-card-sub">Automatically synced from Android devices (separate from manual call outcomes, times shown in IST).</p>
+                    </div>
+                    <span class="ld-count-chip">{{ ($syncedCalls ?? collect())->count() }} {{ Str::plural('call', ($syncedCalls ?? collect())->count()) }}</span>
+                </div>
+                <div class="ld-entry-stack">
+                    @forelse($syncedCalls ?? [] as $syncedCall)
+                        <article class="lead-detail-entry ld-pro-entry">
+                            <div class="ld-pro-entry-head">
+                                <div class="row">
+                                    <strong>{{ ucfirst($syncedCall->direction) }}</strong>
+                                    <x-badge :tone="in_array($syncedCall->direction, ['incoming', 'outgoing'], true) ? 'success' : 'neutral'">{{ \App\Domain\Crm\CallLogSync::formatDuration((int) $syncedCall->duration_sec) }}</x-badge>
+                                </div>
+                                <time>{{ \App\Support\DisplayTime::format($syncedCall->started_at, 'd M Y, g:i a', true) }}</time>
+                            </div>
+                            <p><small class="muted">{{ $syncedCall->phone_raw }}@if($syncedCall->user_name) · {{ $syncedCall->user_name }}@endif @if($syncedCall->sim_slot !== null) · SIM {{ (int) $syncedCall->sim_slot + 1 }}@endif</small></p>
+                        </article>
+                    @empty
+                        <div class="ld-empty-box">No synced device calls recorded for this lead yet.</div>
+                    @endforelse
+                </div>
+            </section>
             @if($notes->total() > 0)
                 {{ $notes->links() }}
             @endif

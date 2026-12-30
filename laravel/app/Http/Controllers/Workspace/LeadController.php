@@ -671,6 +671,16 @@ class LeadController extends Controller
         $notes = ($requestedTab === 'conversation' || isset($filters['notes_page']))
             ? $this->leads->history($record)->whereIn('kind', ['lead.conversation', 'lead.call'])->latest('id')->paginate(PerPage::resolve(20, $request, 'notes_page_per_page'), ['kind', 'body', 'details', 'created_at'], 'notes_page')->withQueryString()
             : $emptyPaginator((int) $tabCounts->notes_count, 20, 'notes_page');
+        $syncedCalls = $requestedTab === 'conversation'
+            ? DB::table('call_logs as cl')
+                ->leftJoin('users as u', 'u.id', '=', 'cl.user_id')
+                ->where('cl.tenant_id', $record->tenant_id)
+                ->where('cl.lead_id', $record->id)
+                ->orderByDesc('cl.started_at')
+                ->orderByDesc('cl.id')
+                ->limit(50)
+                ->get(['cl.public_id', 'cl.phone_raw', 'cl.direction', 'cl.duration_sec', 'cl.started_at', 'cl.sim_slot', 'cl.device_id', 'u.name as user_name'])
+            : collect();
         $responses = ($requestedTab === 'requirements' || $requestedTab === 'overview' || isset($filters['responses_page']))
             ? DB::table('lead_form_responses as response')->join('lead_form_versions as version', function ($join) {
                 $join->on('version.id', '=', 'response.version_id')->on('version.tenant_id', '=', 'response.tenant_id');
@@ -862,7 +872,7 @@ class LeadController extends Controller
             'sentQuotations' => $requestedTab === 'overview' && Gate::allows(Permission::EditLeads->value) ? app(BoqQuotations::class)->sentToClient((int) $record->id) : collect(),
             // Where the lead stands on its hand-over to BOQ work; shown on the Overview and the BOQ tab.
             'boqRequest' => in_array($requestedTab, ['overview', 'commercial'], true) ? app(BoqRequests::class)->stateOf($record) : null,
-            'status' => $status, 'statuses' => $statuses, 'history' => $history, 'notes' => $notes, 'tasks' => $tasks,
+            'status' => $status, 'statuses' => $statuses, 'history' => $history, 'notes' => $notes, 'syncedCalls' => $syncedCalls, 'tasks' => $tasks,
             'leadSiteVisits' => $leadSiteVisits,
             'siteVisitsCount' => (int) $tabCounts->site_visits_count, 'visitReport' => $visitReport,
             'inboundReceipts' => $inboundReceipts,

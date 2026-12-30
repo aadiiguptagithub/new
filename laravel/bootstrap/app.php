@@ -7,6 +7,7 @@ use App\Domain\Tenancy\Models\Membership;
 use App\Http\Middleware\HostBoundary;
 use App\Http\Middleware\KeepLastPageForBack;
 use App\Http\Middleware\LookForMetaLeads;
+use App\Http\Middleware\MobileTokenAuth;
 use App\Http\Middleware\PanelAuthenticate;
 use App\Http\Middleware\PanelVerified;
 use App\Http\Middleware\ReadPhoneDigits;
@@ -41,6 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'panel.verified' => PanelVerified::class,
             'panel.recent' => RequireRecentConfirmation::class,
             'tenant' => ResolveTenant::class,
+            'mobile.auth' => MobileTokenAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) use ($wantsJsonErrors): void {
