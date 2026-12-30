@@ -268,6 +268,8 @@
                 <details class="ld-more-menu ld-hero-more">
                     <summary class="button ld-hero-more-btn" aria-label="More lead actions" title="More lead actions"><x-icon name="more" /></summary>
                     <div class="ld-more-popover" role="menu">
+                        <button type="button" class="ld-more-item mobile-only-item" role="menuitem" data-dialog-open="schedule-site-visit"><x-icon name="location" /><span>Site visit</span></button>
+                        <button type="button" class="ld-more-item mobile-only-item" role="menuitem" data-dialog-open="complete-lead-drawer"><x-icon name="check" /><span>{{ ! empty($distributionMeta['completed_at']) ? 'Closing note' : 'Complete lead' }}</span></button>
                         <button type="button" class="ld-more-item" role="menuitem" data-dialog-open="lead-profile"><x-icon name="edit" /><span>Edit profile</span></button>
                         @if(\Illuminate\Support\Facades\Gate::allows(\App\Domain\Identity\Permission::DeleteLeads->value))
                         <form method="post" action="{{ route(! empty($lead->archived_at) ? 'workspace.leads.restore' : 'workspace.leads.archive', $lead->url_reference ?? $lead->public_id) }}" data-submit-once
@@ -1086,6 +1088,7 @@
                                 <div class="ld-pro-entry-head">
                                     <div class="row">
                                         <strong>{{ $call['disposition'] ?? ucfirst(str_replace('_', ' ', $call['outcome'] ?? 'Call recorded')) }}</strong>
+                                        <x-badge tone="info">Manual</x-badge>
                                         @if(! empty($call['connection']))
                                             <x-badge :tone="$call['connection'] === 'Connected' ? 'success' : 'neutral'">{{ $call['connection'] === 'Connected' ? 'Picked' : 'Not Picked' }}</x-badge>
                                         @endif
@@ -1124,6 +1127,7 @@
                             <div class="ld-pro-entry-head">
                                 <div class="row">
                                     <strong>{{ ucfirst($syncedCall->direction) }}</strong>
+                                    <x-badge tone="warning">Synced</x-badge>
                                     <x-badge :tone="in_array($syncedCall->direction, ['incoming', 'outgoing'], true) ? 'success' : 'neutral'">{{ \App\Domain\Crm\CallLogSync::formatDuration((int) $syncedCall->duration_sec) }}</x-badge>
                                 </div>
                                 <time>{{ \App\Support\DisplayTime::format($syncedCall->started_at, 'd M Y, g:i a', true) }}</time>
@@ -1140,6 +1144,20 @@
             @endif
         </section>
         @endif
+
+        {{-- Phone-only sticky thumb action bar positioned above bottom nav --}}
+        <nav class="mobile-lead-action-bar" aria-label="Quick lead actions">
+            @if($lead->phone)
+                <a class="button is-call-cta" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $lead->phone) }}"><x-icon name="phone" /><span>Call</span></a>
+            @else
+                <button type="button" class="button is-call-cta" data-dialog-open="call-outcome"><x-icon name="phone" /><span>Log call</span></button>
+            @endif
+            @if($waHref)
+                <a class="button is-wa-cta" href="{{ $waHref }}" target="_blank" rel="noopener noreferrer"><x-icon name="whatsapp" /><span>WhatsApp</span></a>
+            @endif
+            <button type="button" class="button" data-dialog-open="schedule-follow-up"><x-icon name="clock" /><span>Follow-up</span></button>
+            <a class="button" href="{{ $leadTabUrl($lead->url_reference ?? $lead->public_id, 'conversation') }}#lead-remarks"><x-icon name="edit" /><span>Note</span></a>
+        </nav>
 
         @if($tab === 'whatsapp')
         <section class="lead-detail-section" aria-label="WhatsApp chat">

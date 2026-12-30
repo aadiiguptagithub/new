@@ -1,6 +1,13 @@
 /* Both panels on a phone, with the sizes of a phone app: small letters, low buttons, less room around things, and
    every row of tabs or chips on one line that slides sideways. Tables are in phone-tables.css, the two menus in
    phone-navigation.css. */
+/* Desktop defaults: mobile-only elements stay hidden at >= 768px. */
+.mobile-devices-list,
+.mobile-lead-action-bar,
+.mobile-only-item {
+    display: none;
+}
+
 @media screen and (width <= 767px) {
     body[data-panel] {
         --text-xs: 11px;
@@ -98,6 +105,178 @@
         background: var(--surface);
         color: var(--grey-700);
         font-size: 12.5px;
+    }
+
+    /* ---- Mobile Devices cards (< 768px): no sideways scroll ---- */
+    .mobile-devices-card {
+        padding: 14px;
+    }
+
+    .mobile-devices-head {
+        margin-bottom: 12px;
+        padding: 0 0 10px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-devices-table {
+        display: none;
+    }
+
+    .mobile-devices-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .mobile-device-item {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+    }
+
+    .mobile-device-item-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .mobile-device-item-top .button {
+        min-height: 44px;
+        padding-inline: 14px;
+    }
+
+    .mobile-device-meta {
+        display: grid;
+        gap: 4px;
+        margin: 8px 0 0;
+        font-size: 12.5px;
+    }
+
+    .mobile-device-meta > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .mobile-device-meta dt {
+        color: var(--grey-600);
+    }
+
+    .mobile-device-meta dd {
+        margin: 0;
+        text-align: right;
+        word-break: break-all;
+    }
+
+    /* ---- Step 3A: Mobile Lead List (< 768px) — compact stats so 2+ cards fit above the fold ---- */
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .page-heading p {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .page-heading {
+        margin-bottom: 8px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .page-heading-actions {
+        gap: 6px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .page-heading-actions .button {
+        min-height: 40px;
+        padding-inline: 12px;
+        font-size: 13px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card {
+        padding: 6px 8px;
+        border-top-width: 2px;
+        text-align: center;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card :is(.kpi-mark, .kpi-note, small, p) {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card > header {
+        justify-content: center;
+        min-height: 0;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card .kpi-label {
+        font-size: 10px;
+        line-height: 1.15;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card .kpi-value {
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    /* ---- Step 3A: Mobile Lead Detail (< 768px) — compact hero + sticky action bar above bottom nav ---- */
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] {
+        padding-bottom: calc(var(--bottom-nav) + 76px + env(safe-area-inset-bottom));
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .ld-toolbar {
+        margin-bottom: 8px;
+        gap: 6px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .ld-hero-cta-row > :not(.ld-hero-more) {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .ld-hero-card {
+        padding: 10px 12px;
+        margin-bottom: 8px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .lead-detail-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+
+    .mobile-only-item {
+        display: flex;
+    }
+
+    .mobile-lead-action-bar {
+        position: fixed;
+        z-index: 29;
+        inset: auto 0 calc(var(--bottom-nav) + env(safe-area-inset-bottom));
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 6px;
+        padding: 6px 10px;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 -4px 14px rgb(var(--shade) / 8%);
+    }
+
+    .mobile-lead-action-bar .button {
+        min-height: 44px;
+        padding-inline: 6px;
+        justify-content: center;
+        font-size: 12px;
+        gap: 4px;
+    }
+
+    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) .mobile-lead-action-bar {
+        visibility: hidden;
     }
 
     /* Menu and clock on the left, then Aura, search and the bell. Help stands in the side menu. */

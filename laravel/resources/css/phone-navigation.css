@@ -221,20 +221,14 @@ body[data-panel] .mobile-account-actions {
         padding-bottom: calc(var(--bottom-nav) + 36px + env(safe-area-inset-bottom));
     }
 
-    /* Aura stands above the menu. */
+    /* Hide floating Aura bot on mobile: the exact same Aura trigger lives in the sticky topbar, so no function is lost
+       and it never covers Details buttons, cards, or counts. */
     .aura-bot {
-        right: var(--space-3);
-        bottom: calc(var(--bottom-nav) + var(--space-3) + env(safe-area-inset-bottom));
-        width: 46px;
-        height: 46px;
-    }
-
-    body[data-panel]:has(.aura-bot):not(:has(.wa-inbox:not([data-solo]))) #main {
-        padding-bottom: calc(var(--bottom-nav) + 46px + var(--space-6) + env(safe-area-inset-bottom));
+        display: none;
     }
 
     /* While someone types, the keyboard needs the room. */
-    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) :is(.bottom-nav, .aura-bot) {
+    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) .bottom-nav {
         visibility: hidden;
     }
 }
