@@ -1,4 +1,9 @@
-<x-panel-layout :panel="$panel" :account="$account" title="Mobile Devices" description="Manage Android app tokens connected to this workspace for call log sync.">
+@component('layouts.panel', [
+    'panel' => $panel,
+    'account' => $account,
+    'title' => 'Mobile Devices',
+    'description' => 'Manage Android app tokens connected to this workspace for call log sync.',
+])
     <section class="card">
         <div class="lead-detail-card-heading">
             <div class="ld-card-title-wrap">
@@ -41,11 +46,15 @@
                                 <td>{{ $token->last_used_at ? \App\Support\DisplayTime::format($token->last_used_at, 'd M Y, g:i a', true) : 'Never' }}</td>
                                 <td>{{ $token->expires_at ? \App\Support\DisplayTime::format($token->expires_at, 'd M Y', true) : '—' }}</td>
                                 <td class="text-right">
-                                    <form method="post" action="{{ route('workspace.mobile-devices.destroy', $token->id) }}">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="button button-danger">Revoke</button>
-                                    </form>
+                                    @if($token->can_revoke ?? true)
+                                        <form method="post" action="{{ route('workspace.mobile-devices.destroy', $token->id) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="button button-danger">Revoke</button>
+                                        </form>
+                                    @else
+                                        <span class="muted">Owner device</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
@@ -54,4 +63,4 @@
             </div>
         @endif
     </section>
-</x-panel-layout>
+@endcomponent

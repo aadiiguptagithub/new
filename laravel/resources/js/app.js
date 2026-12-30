@@ -28,6 +28,7 @@ import { requestLiveGpsCoords } from './modules/gps';
 import { initializeVisitReachCheck } from './modules/visit-reach-check';
 import { initializePhotoShrink } from './modules/photo-shrink';
 import { initializeVisitLiveTrack } from './modules/visit-live-track';
+import { initializeOfflineBanner } from './modules/offline-banner';
 
 initializeSelectMenus();
 initializeChoiceLists();
@@ -36,6 +37,7 @@ initializeVisitBoqAnswer();
 initializeVisitReachCheck();
 initializePhotoShrink();
 initializeVisitLiveTrack();
+initializeOfflineBanner();
 
 document.querySelectorAll('.password-eye').forEach((button) => {
     const input = button.previousElementSibling;

@@ -106,8 +106,15 @@ class MobileDeviceTokenController extends Controller
         $tenantId = $context->id();
         $canManageAll = Gate::allows(Permission::ManageTeam->value) || Gate::allows(Permission::ManageCompany->value);
 
+        $membership = $request->attributes->get('membership');
+        $isOwner = ($membership->role ?? '') === 'owner';
+
         $tokens = DB::table('personal_access_tokens as t')
             ->join('users as u', 'u.id', '=', 't.tokenable_id')
+            ->join('memberships as m', function ($join): void {
+                $join->on('m.id', '=', 't.membership_id')
+                    ->on('m.tenant_id', '=', 't.tenant_id');
+            })
             ->where('t.tokenable_type', User::class)
             ->where('t.tenant_id', $tenantId)
             ->when(! $canManageAll, fn ($q) => $q->where('t.tokenable_id', (int) $request->user()->id))
@@ -122,7 +129,15 @@ class MobileDeviceTokenController extends Controller
                 't.created_at',
                 'u.name as user_name',
                 'u.email as user_email',
-            ]);
+                'm.role as owner_role',
+            ])
+            ->map(function (object $row) use ($isOwner, $request): object {
+                $row->can_revoke = (int) $row->user_id === (int) $request->user()->id
+                    || $isOwner
+                    || $row->owner_role !== 'owner';
+
+                return $row;
+            });
 
         return view('workspace.mobile-devices', [
             'panel' => Panel::Workspace,
@@ -140,14 +155,28 @@ class MobileDeviceTokenController extends Controller
         $tenantId = $context->id();
         $canManageAll = Gate::allows(Permission::ManageTeam->value) || Gate::allows(Permission::ManageCompany->value);
 
-        $deleted = MobileAccessToken::query()
-            ->where('id', $token)
-            ->where('tokenable_type', User::class)
-            ->where('tenant_id', $tenantId)
-            ->when(! $canManageAll, fn ($q) => $q->where('tokenable_id', (int) $request->user()->id))
-            ->delete();
+        $membership = $request->attributes->get('membership');
+        $isOwner = ($membership->role ?? '') === 'owner';
 
-        abort_if($deleted === 0, 404);
+        $target = DB::table('personal_access_tokens as t')
+            ->join('memberships as m', function ($join): void {
+                $join->on('m.id', '=', 't.membership_id')
+                    ->on('m.tenant_id', '=', 't.tenant_id');
+            })
+            ->where('t.id', $token)
+            ->where('t.tokenable_type', User::class)
+            ->where('t.tenant_id', $tenantId)
+            ->when(! $canManageAll, fn ($q) => $q->where('t.tokenable_id', (int) $request->user()->id))
+            ->first(['t.id', 't.tokenable_id', 'm.role as target_role']);
+
+        abort_if($target === null, 404);
+
+        // A non-owner (e.g. manager) must NEVER revoke an owner's device token.
+        if ((int) $target->tokenable_id !== (int) $request->user()->id && $target->target_role === 'owner' && ! $isOwner) {
+            abort(403, 'Only an owner can revoke an owner device.');
+        }
+
+        MobileAccessToken::query()->whereKey((int) $target->id)->delete();
 
         if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json(['revoked' => true]);

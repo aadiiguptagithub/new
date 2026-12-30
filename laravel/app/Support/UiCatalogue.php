@@ -417,6 +417,7 @@ class UiCatalogue
             $groups['Studio Settings'][] = $this->link('AI Connect', 'sparkle', 'workspace.ai.show', 'workspace.ai.*');
         }
         if ($panel === Panel::Workspace && $this->hasWorkspaceOrRolePermission($panel, $role, Permission::ReadWorkspace)) {
+            $groups['Studio Settings'][] = $this->link('Mobile Devices', 'phone', 'workspace.mobile-devices.index', 'workspace.mobile-devices.*');
             $groups['Support & Updates'][] = $this->link('Announcements', 'megaphone', 'workspace.announcements.support', 'workspace.announcements*');
         }
 

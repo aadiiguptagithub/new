@@ -10,6 +10,7 @@ use App\Domain\Tenancy\Actions\WorkspaceDeviceToken;
 use App\Domain\Tenancy\TenantContext;
 use App\Models\MobileAccessToken;
 use App\Models\User;
+use App\Support\BottomNav;
 use App\Support\PhoneDigits;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -171,8 +172,8 @@ function addMobileMember(int $tenantId, string $role = 'sales', string $status =
         'password' => Hash::make('StrongTestPassword123!'),
         'status' => 'active',
         'security_version' => 1,
-        'email_verified_at' => $now,
     ]);
+    $user->forceFill(['email_verified_at' => $now])->save();
 
     $membershipId = DB::table('memberships')->insertGetId([
         'public_id' => (string) Str::ulid(),
@@ -581,4 +582,67 @@ it('allows deleting a company that has call_logs and personal_access_tokens', fu
     expect(DB::table('tenants')->where('id', $ws['tenant_id'])->exists())->toBeFalse()
         ->and(DB::table('call_logs')->where('tenant_id', $ws['tenant_id'])->count())->toBe(0)
         ->and(DB::table('personal_access_tokens')->where('tenant_id', $ws['tenant_id'])->count())->toBe(0);
+});
+
+it('forbids a manager (even with ManageTeam/ManageCompany) from revoking an owner device token', function () {
+    $ws = seedMobileWorkspace();
+    $ownerTok = issueTokenFor($ws, 'owner-phone-1');
+
+    $customRoleId = DB::table('workspace_roles')->insertGetId([
+        'public_id' => (string) Str::ulid(),
+        'tenant_id' => $ws['tenant_id'],
+        'name' => 'Ops Manager',
+        'slug' => 'ops-manager',
+        'permissions' => json_encode(['team.manage', 'company.manage', 'leads.edit', 'leads.view_all', 'workspace.read'], JSON_THROW_ON_ERROR),
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+    $manager = addMobileMember($ws['tenant_id'], 'manager');
+    DB::table('memberships')->where('id', $manager['membership_id'])->update(['custom_role_id' => $customRoleId]);
+
+    $pin = app(WorkspaceDeviceToken::class)->rotateTenantToken($ws['tenant_id'])['token'];
+    $login = $this->post(mobileHost().'/login', [
+        'email' => $manager['user']->email,
+        'password' => 'StrongTestPassword123!',
+    ])->assertRedirect(mobileHost().'/login/workspace-token');
+    $verified = $this->withCookie('atelier_workspace_session', $login->getCookie('atelier_workspace_session')->getValue())
+        ->post(mobileHost().'/login/workspace-token', ['workspace_token' => $pin])
+        ->assertRedirect(mobileHost());
+
+    $this->withCookie('atelier_workspace_session', $verified->getCookie('atelier_workspace_session')->getValue())
+        ->deleteJson(mobileHost().'/settings/mobile-devices/'.$ownerTok['model']->id)
+        ->assertForbidden();
+
+    expect(MobileAccessToken::query()->whereKey($ownerTok['model']->id)->exists())->toBeTrue();
+});
+
+it('builds permission-driven mobile bottom navigation without Calls or Reports tabs', function () {
+    $link = static fn (string $label, string $href): array => [
+        'label' => $label, 'icon' => 'home', 'href' => $href, 'current' => false, 'preview' => false,
+    ];
+    $groups = [
+        'Overview' => [$link('Dashboard', '/'), $link('Today’s Work', '/todays-work')],
+        'Sales' => [$link('Leads', '/leads'), $link('My Leads', '/leads'), $link('Follow-ups & Tasks', '/follow-ups'), $link('Reports & Analytics', '/reports')],
+        'BOQ' => [$link('BOQ Builder', '/boq-builder'), $link('Estimates & BOQ', '/boqs'), $link('Quotations', '/quotations')],
+        'Visits' => [$link('Site Visits', '/site-visits'), $link('Active Site Reviews', '/site-visits/reviews')],
+    ];
+
+    $labelsFor = static fn (string $role): array => array_column(
+        BottomNav::items(Panel::Workspace, $groups, (object) ['role' => $role]),
+        'short',
+    );
+
+    expect($labelsFor('owner'))->toBe(['Home', 'Leads', 'Follow-ups'])
+        ->and($labelsFor('manager'))->toBe(['Home', 'Leads', 'Follow-ups'])
+        ->and($labelsFor('sales'))->toBe(['Today', 'Leads', 'Follow-ups'])
+        ->and($labelsFor('site_visitor'))->toBe(['Today', 'Visits'])
+        ->and($labelsFor('site_visitor_lead'))->toBe(['Today', 'Visits', 'Reviews'])
+        ->and($labelsFor('estimator'))->toBe(['Work', 'BOQs', 'Quotes'])
+        ->and($labelsFor('boq_lead'))->toBe(['Work', 'Assign', 'BOQs', 'Quotes'])
+        ->and($labelsFor('viewer'))->toBe(['Home', 'BOQs']);
+
+    foreach (['owner', 'manager', 'sales', 'site_visitor', 'site_visitor_lead', 'estimator', 'boq_lead', 'viewer'] as $role) {
+        $tabs = $labelsFor($role);
+        expect($tabs)->not->toContain('Calls')->not->toContain('Reports');
+    }
 });
