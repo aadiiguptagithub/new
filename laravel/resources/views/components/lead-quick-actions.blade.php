@@ -13,10 +13,10 @@
             <x-team-call-link class="ld-quick-icon is-call" :phone="$phone" :log="$log" title="Call {{ $phone }}" aria-label="Call {{ $name }}"><x-icon name="phone" /></x-team-call-link>
         @endif
         @if($whatsapp)
-            <a class="ld-quick-icon is-whatsapp" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" title="WhatsApp +{{ $whatsapp }}" aria-label="WhatsApp {{ $name }}"><x-icon name="whatsapp" /></a>
+            <a class="ld-quick-icon is-whatsapp" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" title="Open WhatsApp app (+{{ $whatsapp }})" aria-label="Open WhatsApp app for {{ $name }}"><x-icon name="whatsapp" /></a>
         @endif
         @if($whatsapp && $chat !== null)
-            <a class="ld-quick-icon is-crm-chat" href="{{ $chat }}" title="WhatsApp chat in CRM" aria-label="WhatsApp chat in CRM with {{ $name }}"><x-icon name="whatsapp" /></a>
+            <a class="ld-quick-icon is-crm-chat" href="{{ $chat }}" title="CRM WhatsApp inbox" aria-label="CRM WhatsApp inbox for {{ $name }}"><x-icon name="message" /></a>
         @endif
         @if($phone)
             <button type="button" class="ld-quick-icon is-copy" data-copy-text="{{ $phone }}" data-copy-icon="1" title="Copy phone number" aria-label="Copy phone number {{ $phone }}"><x-icon name="copy" /></button>
