@@ -1142,21 +1142,87 @@
             @if($notes->total() > 0)
                 {{ $notes->links() }}
             @endif
+            @php
+                // Unified chronological timeline for mobile (<768px) — zero stored data changes.
+                $unifiedItems = collect();
+                foreach ($calls as $cNote) {
+                    $cData = json_decode($cNote->details ?? '{}', true) ?: [];
+                    $unifiedItems->push([
+                        'kind' => 'calls',
+                        'badge' => 'Manual',
+                        'badge_tone' => 'info',
+                        'title' => (string) ($cData['disposition'] ?? ucfirst(str_replace('_', ' ', (string) ($cData['outcome'] ?? 'Call recorded')))),
+                        'meta' => trim(($cData['connection'] ?? '') !== '' ? (($cData['connection'] === 'Connected') ? 'Picked' : 'Not picked') : ''),
+                        'body' => (string) ($cNote->body ?? ''),
+                        'at' => (string) $cNote->created_at,
+                    ]);
+                }
+                foreach ($syncedCalls ?? [] as $sCall) {
+                    $unifiedItems->push([
+                        'kind' => 'calls',
+                        'badge' => 'Synced',
+                        'badge_tone' => 'warning',
+                        'title' => ucfirst((string) $sCall->direction).' · '.\App\Domain\Crm\CallLogSync::formatDuration((int) $sCall->duration_sec),
+                        'meta' => trim($sCall->phone_raw.($sCall->user_name ? ' · '.$sCall->user_name : '').($sCall->sim_slot !== null ? ' · SIM '.((int) $sCall->sim_slot + 1) : '')),
+                        'body' => '',
+                        'at' => (string) $sCall->started_at,
+                    ]);
+                }
+                foreach ($remarks as $rNote) {
+                    $rData = json_decode($rNote->details ?? '{}', true) ?: [];
+                    $unifiedItems->push([
+                        'kind' => 'notes',
+                        'badge' => 'Note',
+                        'badge_tone' => 'neutral',
+                        'title' => \App\Domain\Crm\LeadJourney::remarkChannel($rData['channel'] ?? null),
+                        'meta' => '',
+                        'body' => (string) ($rNote->body ?? ''),
+                        'at' => (string) $rNote->created_at,
+                    ]);
+                }
+                $unifiedItems = $unifiedItems->sortByDesc('at')->values();
+            @endphp
+            <section class="mobile-unified-timeline mobile-only-block" data-unified-timeline aria-label="Activity timeline">
+                <div class="m-timeline-chips" role="group" aria-label="Filter timeline">
+                    <button type="button" class="m-chip is-active" data-timeline-filter="all" aria-pressed="true">All ({{ $unifiedItems->count() }})</button>
+                    <button type="button" class="m-chip" data-timeline-filter="calls" aria-pressed="false">Calls ({{ $unifiedItems->where('kind', 'calls')->count() }})</button>
+                    <button type="button" class="m-chip" data-timeline-filter="notes" aria-pressed="false">Notes ({{ $unifiedItems->where('kind', 'notes')->count() }})</button>
+                </div>
+                <div class="m-timeline-list">
+                    @forelse($unifiedItems as $uItem)
+                        <article class="m-timeline-item" data-timeline-kind="{{ $uItem['kind'] }}">
+                            <div class="m-timeline-head">
+                                <strong>{{ $uItem['title'] }}</strong>
+                                <x-badge :tone="$uItem['badge_tone']">{{ $uItem['badge'] }}</x-badge>
+                            </div>
+                            <div class="m-timeline-meta">
+                                <time>{{ \App\Support\DisplayTime::format($uItem['at'], 'd M, g:i a', true) }}</time>
+                                @if($uItem['meta'] !== '')<span> · {{ $uItem['meta'] }}</span>@endif
+                            </div>
+                            @if($uItem['body'] !== '')<p class="m-timeline-body">{{ $uItem['body'] }}</p>@endif
+                        </article>
+                    @empty
+                        <div class="ld-empty-box">No calls or notes recorded yet.</div>
+                    @endforelse
+                </div>
+            </section>
         </section>
         @endif
 
-        {{-- Phone-only sticky thumb action bar positioned above bottom nav --}}
+        {{-- Phone-only sticky 4-column thumb action bar (replaces bottom nav on Lead Detail) --}}
         <nav class="mobile-lead-action-bar" aria-label="Quick lead actions">
             @if($lead->phone)
-                <a class="button is-call-cta" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $lead->phone) }}"><x-icon name="phone" /><span>Call</span></a>
+                <a class="button m-action-btn is-call-cta" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $lead->phone) }}"><x-icon name="phone" /><span>Call</span></a>
             @else
-                <button type="button" class="button is-call-cta" data-dialog-open="call-outcome"><x-icon name="phone" /><span>Log call</span></button>
+                <button type="button" class="button m-action-btn is-call-cta" data-dialog-open="call-outcome"><x-icon name="phone" /><span>Call</span></button>
             @endif
             @if($waHref)
-                <a class="button is-wa-cta" href="{{ $waHref }}" target="_blank" rel="noopener noreferrer"><x-icon name="whatsapp" /><span>WhatsApp</span></a>
+                <a class="button m-action-btn is-wa-cta" href="{{ $waHref }}" target="_blank" rel="noopener noreferrer"><x-icon name="whatsapp" /><span>WhatsApp</span></a>
+            @else
+                <button type="button" class="button m-action-btn" disabled><x-icon name="whatsapp" /><span>WhatsApp</span></button>
             @endif
-            <button type="button" class="button" data-dialog-open="schedule-follow-up"><x-icon name="clock" /><span>Follow-up</span></button>
-            <a class="button" href="{{ $leadTabUrl($lead->url_reference ?? $lead->public_id, 'conversation') }}#lead-remarks"><x-icon name="edit" /><span>Note</span></a>
+            <button type="button" class="button m-action-btn" data-dialog-open="schedule-follow-up"><x-icon name="clock" /><span>Follow-up</span></button>
+            <a class="button m-action-btn" href="{{ $leadTabUrl($lead->url_reference ?? $lead->public_id, 'conversation') }}#lead-remarks"><x-icon name="edit" /><span>Note</span></a>
         </nav>
 
         @if($tab === 'whatsapp')

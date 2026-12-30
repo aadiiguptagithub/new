@@ -62,6 +62,9 @@
         <div class="row header-breadcrumb">
             <x-button type="button" class="menu-toggle" data-dialog-open="mobile-navigation" aria-label="Open navigation"><x-icon name="menu" /></x-button>
             <x-header-clock />
+            @if($panel->value === 'workspace')
+                <span class="mobile-page-title">{{ $title }}</span>
+            @endif
         </div>
         @if($panel->value === 'workspace')
             <x-button type="button" class="header-search" data-dialog-open="screen-search" aria-labelledby="workspace-search-label workspace-search-shortcut"><x-icon name="search" /><span id="workspace-search-label">Search leads, clients, projects or pages…</span><small id="workspace-search-shortcut">Ctrl + K</small></x-button>

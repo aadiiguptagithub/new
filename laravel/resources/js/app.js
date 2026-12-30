@@ -29,6 +29,7 @@ import { initializeVisitReachCheck } from './modules/visit-reach-check';
 import { initializePhotoShrink } from './modules/photo-shrink';
 import { initializeVisitLiveTrack } from './modules/visit-live-track';
 import { initializeOfflineBanner } from './modules/offline-banner';
+import { initializeTimelineFilter } from './modules/timeline-filter';
 
 initializeSelectMenus();
 initializeChoiceLists();
@@ -38,6 +39,7 @@ initializeVisitReachCheck();
 initializePhotoShrink();
 initializeVisitLiveTrack();
 initializeOfflineBanner();
+initializeTimelineFilter();
 
 document.querySelectorAll('.password-eye').forEach((button) => {
     const input = button.previousElementSibling;

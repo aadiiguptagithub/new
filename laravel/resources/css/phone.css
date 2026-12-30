@@ -4,7 +4,10 @@
 /* Desktop defaults: mobile-only elements stay hidden at >= 768px. */
 .mobile-devices-list,
 .mobile-lead-action-bar,
-.mobile-only-item {
+.mobile-only-item,
+.mobile-only-block,
+.mobile-page-title,
+.mobile-fab {
     display: none;
 }
 
@@ -277,6 +280,374 @@
 
     body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) .mobile-lead-action-bar {
         visibility: hidden;
+    }
+
+    /* =====================================================================
+       Step 3A-R: App-grade mobile design tokens & layouts (< 768px only)
+       Desktop (>= 768px) is completely unaffected.
+       ===================================================================== */
+    body[data-panel='workspace'] {
+        --m-1: 4px;
+        --m-2: 8px;
+        --m-3: 12px;
+        --m-4: 16px;
+        --m-6: 24px;
+        --m-r-card: 14px;
+        --m-r-btn: 12px;
+        --m-r-chip: 999px;
+        --m-r-sheet: 20px;
+        --m-t-title: 18px;
+        --m-t-name: 16px;
+        --m-t-body: 14px;
+        --m-t-meta: 12px;
+        --m-status-overdue: #dc2626;
+        --m-status-today: #d97706;
+        --m-status-upcoming: #2563eb;
+        --m-status-done: #16a34a;
+
+        font-size: var(--m-t-body);
+    }
+
+    .mobile-only-block {
+        display: block;
+    }
+
+    /* ---- B. 56px App Header: page title instead of clock, borderless icon buttons ---- */
+    body[data-panel='workspace'] .topbar .header-clock {
+        display: none;
+    }
+
+    body[data-panel='workspace'] .mobile-page-title {
+        display: block;
+        max-width: 150px;
+        overflow: hidden;
+        color: var(--ink);
+        font-size: var(--m-t-title);
+        font-weight: var(--weight-strong);
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body[data-panel='workspace'] .topbar :is(.header-search, .topbar-ai-btn, .topbar-notify-btn, .menu-toggle) {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    body[data-panel='workspace'] .topbar :is(.topbar-ai-btn span, .topbar-account-divider, .account-menu) {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main {
+        padding-inline: var(--m-3);
+    }
+
+    /* No page descriptions or helper paragraphs on mobile. */
+    body[data-panel='workspace'] #main .page-heading p,
+    body[data-panel='workspace'] #main .card-head p,
+    body[data-panel='workspace'] #main .ld-card-sub {
+        display: none;
+    }
+
+    /* Remove thick coloured top borders; use soft 1px border & flat shadow on cards. */
+    body[data-panel='workspace'] :is(.card, .kpi-card) {
+        border: 1px solid var(--line);
+        border-radius: var(--m-r-card);
+        box-shadow: none;
+    }
+
+    /* ---- C. Lead List (360x740): slim stats row, no directory head block, floating + ---- */
+    body[data-panel='workspace'] #main[data-v28-view='leads'] {
+        padding-bottom: calc(var(--bottom-nav) + 84px + env(safe-area-inset-bottom));
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .page-heading,
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .client-lead-directory > .card-head {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .client-lead-directory {
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-cards {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: var(--m-2);
+        max-height: 56px;
+        margin-bottom: var(--m-2);
+        padding-bottom: 2px;
+        scrollbar-width: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card {
+        flex: 1 0 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: var(--m-1) var(--m-2);
+        border-top-width: 1px;
+        border-radius: var(--m-r-chip);
+        text-align: center;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card .kpi-label {
+        font-size: var(--m-t-meta);
+        font-weight: var(--weight-medium);
+        white-space: nowrap;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .kpi-card .kpi-value {
+        font-size: var(--m-t-body);
+        font-weight: var(--weight-strong);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ltb-bar {
+        display: grid;
+        gap: var(--m-2);
+        margin-bottom: var(--m-2);
+        padding: 0;
+        border: 0;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ltb-search input {
+        min-height: 48px;
+        font-size: 16px;
+        border-radius: var(--m-r-btn);
+    }
+
+    body[data-panel='workspace'] .mobile-fab {
+        position: fixed;
+        z-index: 31;
+        right: var(--m-4);
+        bottom: calc(var(--bottom-nav) + var(--m-3) + env(safe-area-inset-bottom));
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--theme-btn-start), var(--theme-btn-end));
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--theme-btn-end) 36%, transparent);
+        color: var(--on-solid);
+        cursor: pointer;
+    }
+
+    body[data-panel='workspace'] .mobile-fab .icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) .mobile-fab {
+        visibility: hidden;
+    }
+
+    /* ---- D. Lead Detail: hide bottom nav, 4-col icon-above-12px bar, unified timeline ---- */
+    body[data-panel='workspace']:has(#main[data-v28-view='lead-detail']) .bottom-nav {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .ld-hero-card {
+        max-height: 180px;
+        overflow: hidden;
+        padding: var(--m-3);
+        margin-bottom: var(--m-2);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .lead-detail-tabs {
+        position: sticky;
+        z-index: 15;
+        top: var(--header-height);
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: var(--m-2);
+        margin-inline: calc(var(--m-3) * -1);
+        padding: var(--m-2) var(--m-3);
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        scrollbar-width: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] .lead-detail-tabs a {
+        flex: none;
+        min-height: 40px;
+        font-size: var(--m-t-meta);
+        white-space: nowrap;
+    }
+
+    /* Hide separate desktop call/note cards on mobile; show unified timeline instead. */
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] #lead-call-history,
+    body[data-panel='workspace'] #main[data-v28-view='lead-detail'] #lead-synced-calls {
+        display: none;
+    }
+
+    .mobile-lead-action-bar {
+        position: fixed;
+        z-index: 30;
+        inset: auto 0 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--m-1);
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding: var(--m-1) var(--m-2) env(safe-area-inset-bottom);
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 -4px 16px rgb(var(--shade) / 8%);
+    }
+
+    .mobile-lead-action-bar .m-action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+        min-height: 48px;
+        padding: 4px 2px;
+        border: 0;
+        border-radius: var(--m-r-btn);
+        background: transparent;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: var(--weight-medium);
+        line-height: 1.15;
+        text-decoration: none;
+        overflow: hidden;
+    }
+
+    .mobile-lead-action-bar .m-action-btn span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mobile-lead-action-bar .m-action-btn .icon {
+        width: 20px;
+        height: 20px;
+        flex: none;
+    }
+
+    .m-timeline-chips {
+        display: flex;
+        gap: var(--m-2);
+        margin-bottom: var(--m-3);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .m-chip {
+        flex: none;
+        min-height: 40px;
+        padding: 0 var(--m-4);
+        border: 1px solid var(--line);
+        border-radius: var(--m-r-chip);
+        background: var(--surface);
+        color: var(--grey-700);
+        font-size: var(--m-t-meta);
+        font-weight: var(--weight-medium);
+        cursor: pointer;
+    }
+
+    .m-chip.is-active {
+        border-color: var(--theme-link);
+        background: color-mix(in srgb, var(--theme-link) 12%, var(--surface));
+        color: var(--theme-link);
+        font-weight: var(--weight-strong);
+    }
+
+    .m-timeline-list {
+        display: grid;
+        gap: var(--m-2);
+    }
+
+    .m-timeline-item {
+        padding: var(--m-3);
+        border: 1px solid var(--line);
+        border-radius: var(--m-r-card);
+        background: var(--surface);
+    }
+
+    .m-timeline-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--m-2);
+        margin-bottom: var(--m-1);
+        font-size: var(--m-t-body);
+    }
+
+    .m-timeline-meta {
+        color: var(--grey-600);
+        font-size: var(--m-t-meta);
+    }
+
+    .m-timeline-body {
+        margin: var(--m-2) 0 0;
+        color: var(--ink);
+        font-size: var(--m-t-body);
+        line-height: 1.4;
+    }
+
+    /* ---- E. Today (< 768px): slim tappable count row + compact task cards ---- */
+    body[data-panel='workspace'] #main[data-v28-view='work'] .kpi-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        max-height: 56px;
+        margin-bottom: var(--m-2);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .kpi-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: var(--m-1);
+        border-top-width: 1px;
+        border-radius: var(--m-r-btn);
+        text-align: center;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .kpi-card :is(.kpi-mark, .kpi-note, small, p) {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .kpi-card .kpi-label {
+        font-size: 12px;
+        line-height: 1.1;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .kpi-card .kpi-value {
+        font-size: 15px;
+        font-weight: var(--weight-strong);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .work-schedule > .card-head {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .work-schedule {
+        padding: 0;
+        border: 0;
+        background: transparent;
     }
 
     /* Menu and clock on the left, then Aura, search and the bell. Help stands in the side menu. */

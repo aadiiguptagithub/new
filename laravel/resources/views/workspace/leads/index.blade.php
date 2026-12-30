@@ -65,6 +65,9 @@
         @can(Permission::ManageCompany->value)<x-button type="button" data-dialog-open="lead-status-settings"><x-icon name="layers" />Manage statuses</x-button>@endcan
         <x-button type="button" primary data-dialog-open="new-lead"><x-icon name="add" />Add New Lead</x-button>
     @endslot
+    @can(Permission::EditLeads->value)
+        <button type="button" class="mobile-fab mobile-only-item" data-dialog-open="new-lead" aria-label="Add new lead"><x-icon name="add" /></button>
+    @endcan
     <x-kpi-cards :items="[
         ['label' => 'All leads', 'value' => number_format((int) $totals->total), 'note' => 'Total captured enquiries', 'icon' => 'group'],
         ['label' => 'New leads', 'value' => number_format((int) $totals->new_count), 'note' => 'Awaiting first touch', 'icon' => 'user'],
