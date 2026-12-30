@@ -1,0 +1,106 @@
+/* Split Studio Showcase: a dark panel with a drawn living room and the studio's promises beside the form. */
+.pw-shell[data-widget-design='split'] {
+    --pw-accent: #1e293b;
+    --pw-btn-ink: #fff;
+    --pw-surface: #fff;
+    --pw-ink: #0f172a;
+    --pw-label-ink: #0f172a;
+    --pw-head-bg: var(--pw-surface);
+    --pw-head-ink: #0f172a;
+    --pw-head-muted: #5b6677;
+    --pw-badge-ink: #b45309;
+    --pw-border: #d5dbe4;
+    --pw-rail-bg: #1e293b;
+    --pw-rail-accent: #fbbf24;
+    --pw-width: 900px;
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px var(--pw-pad);
+    background: var(--pw-rail-bg);
+    color: #f1f5f9;
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail-title {
+    max-width: 14ch;
+    color: #fff;
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail-eyebrow {
+    color: var(--pw-rail-accent);
+}
+
+.pw-shell[data-widget-design='split'] :is(.pw-rail-list, .pw-rail-foot) {
+    display: none;
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail-list li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail-list li::before {
+    flex: none;
+    width: 11px;
+    height: 6px;
+    border: solid var(--pw-rail-accent);
+    border-width: 0 0 2px 2px;
+    transform: translateY(-2px) rotate(-45deg);
+    content: '';
+}
+
+.pw-shell[data-widget-design='split'] .pw-rail > .pw-art {
+    right: 14px;
+    bottom: 12px;
+    width: 128px;
+    height: 82px;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 190' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 176h288'/%3E%3Cpath d='M52 176v-9M164 176v-9M40 167h136v-32a11 11 0 0 0-22 0v12H62v-12a11 11 0 0 0-22 0zM52 124v-18a13 13 0 0 1 13-13h86a13 13 0 0 1 13 13v18M108 93v54'/%3E%3Cpath d='M60 24h38v48H60zM68 60l10-14 7 8 5-6M112 34h28v36h-28zM126 46a6 6 0 1 0 .1 0'/%3E%3Cpath d='M214 176v-1M200 176h30M215 176V62M197 62h36l-8-28h-20z'/%3E%3Cpath d='M250 176l-5-30h34l-5 30zM262 146c0-26-10-36-20-44M262 146c0-30 6-44 18-54M262 146v-62M242 102c-3 12 4 20 13 24M280 92c2 13-6 21-16 25M262 84c-6 8-6 15 0 21 6-6 6-13 0-21z'/%3E%3Cpath d='M20 183c30 6 150 6 176 0'/%3E%3C/svg%3E");
+    --pw-art-line: var(--pw-rail-accent);
+}
+
+.pw-shell[data-widget-design='split'] .pw-head {
+    padding-bottom: 0;
+}
+
+@container pw (width >= 720px) {
+    .pw-shell[data-widget-design='split'] {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+    }
+
+    .pw-shell[data-widget-design='split'] .pw-rail {
+        padding-block: 34px 28px;
+    }
+
+    .pw-shell[data-widget-design='split'] .pw-rail-title {
+        font-size: 28px;
+    }
+
+    .pw-shell[data-widget-design='split'] .pw-rail-list {
+        display: grid;
+    }
+
+    .pw-shell[data-widget-design='split'] .pw-rail-foot {
+        display: block;
+        order: 2;
+    }
+
+    .pw-shell[data-widget-design='split'] .pw-rail > .pw-art {
+        position: relative;
+        inset: auto;
+        order: 1;
+        width: 100%;
+        height: 170px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='split']) {
+    background: #dfe4ec;
+}

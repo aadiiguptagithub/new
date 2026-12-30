@@ -1,0 +1,1850 @@
+/* Public Client Web Link A4 Gallery Shell */
+.public-quote-body {
+    margin: 0;
+    background: #e9edf4;
+    color: #1f2937;
+}
+
+.public-quote-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.public-quote-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 24px;
+    background: #ffffffeb;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #d8dee9;
+}
+
+.public-quote-brand {
+    display: grid;
+    gap: 2px;
+}
+
+.public-quote-status {
+    font-size: 12.5px;
+    color: #5b6576;
+}
+
+.public-quote-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.public-quote-stage {
+    flex: 1;
+    padding: 28px 16px 48px;
+}
+
+.public-quote-skeleton {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 32px;
+    display: grid;
+    gap: 14px;
+}
+
+.public-quote-canvas {
+    max-width: 210mm;
+    margin: 0 auto;
+}
+
+/* The client's note: the change they want, written under the quotation */
+.public-quote-remark {
+    display: grid;
+    gap: 14px;
+    max-width: 210mm;
+    margin: 24px auto 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.public-quote-remark-title {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.public-quote-remark-sub {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.public-quote-remark-lead {
+    margin: 0;
+    color: #5b6576;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.public-quote-remark-form {
+    display: grid;
+    gap: 12px;
+}
+
+.public-quote-remark-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.public-quote-remark-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.public-quote-remark-count {
+    color: #5b6576;
+    font-size: 12.5px;
+}
+
+.public-quote-remark-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.public-quote-remark-done {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #ecfdf3;
+    color: #05603a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.public-quote-remark-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.public-quote-remark-item {
+    padding: 10px 14px;
+    border: 1px solid #d8dee9;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.public-quote-remark-body {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.public-quote-remark-meta {
+    color: #5b6576;
+    font-size: 12px;
+}
+
+@media (width <= 700px) {
+    .public-quote-remark {
+        padding: 18px 16px;
+    }
+
+    .public-quote-remark-foot .button {
+        flex: 1 1 100%;
+        min-height: 46px;
+    }
+}
+
+/* Base A4 Sheet (210mm portrait proportions) */
+.qa4-sheet {
+    /* One colour in every design: the theme of the studio (paper-colors.css). */
+    --qa4-accent: var(--paper);
+    --qa4-accent-soft: var(--paper-soft);
+    --qa4-deep: var(--paper-deep);
+    --qa4-light: var(--paper-light);
+    --qa4-ink: #1e2433;
+    --qa4-muted: #5a6475;
+    --qa4-line: var(--paper-line);
+    --qa4-rule: color-mix(in srgb, var(--paper) 40%, #fff);
+    --qa4-surface: color-mix(in srgb, var(--paper) 4%, #fff);
+
+    width: 100%;
+    max-width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 34px 36px 28px;
+    background: #fff;
+    color: var(--qa4-ink);
+    border-radius: 10px;
+    box-shadow: 0 12px 36px #0f172a14;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-family: 'Outfit Variable', Outfit, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    border-top: 5px solid var(--qa4-accent);
+}
+
+.qa4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-studio {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    max-width: 58%;
+}
+
+.qa4-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 10px;
+    background: var(--qa4-accent);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* The studio's uploaded logo replaces the initial; it shows in every design. */
+.qa4-logo {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    max-width: 150px;
+    max-height: 56px;
+    object-fit: contain;
+    object-position: left top;
+}
+
+/* With a logo the studio block stacks in every design: logo on top, name and address below it. */
+.qa4-studio:has(.qa4-logo) {
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Dark headers: a white plate keeps a dark logo readable. */
+.qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) .qa4-logo {
+    box-sizing: content-box;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.qa4-studio-name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--qa4-ink);
+}
+
+.qa4-studio-tag {
+    margin: 2px 0 6px;
+    font-size: 12px;
+    color: var(--qa4-accent);
+    font-weight: 500;
+}
+
+.qa4-studio-meta {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--qa4-muted);
+    overflow-wrap: anywhere;
+}
+
+.qa4-doc-badge {
+    text-align: right;
+    min-width: 195px;
+}
+
+.qa4-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--qa4-accent);
+}
+
+.qa4-title {
+    margin: 2px 0 4px;
+    font-size: 26px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.qa4-number {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--qa4-ink);
+}
+
+.qa4-meta-lines {
+    display: grid;
+    gap: 2px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--qa4-muted);
+}
+
+.qa4-parties {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.qa4-party-card {
+    padding: 12px 14px;
+    border: 1px solid var(--qa4-line);
+    border-radius: 9px;
+    background: var(--qa4-surface);
+}
+
+.qa4-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--qa4-muted);
+    margin-bottom: 4px;
+}
+
+.qa4-party-name {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--qa4-ink);
+    overflow-wrap: anywhere;
+}
+
+.qa4-party-sub {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--qa4-muted);
+    overflow-wrap: anywhere;
+}
+
+.qa4-table-wrap {
+    width: 100%;
+    overflow-x: visible;
+}
+
+.qa4-sheet .qa4-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.qa4-sig-box strong {
+    font-size: 12.5px;
+}
+
+.qa4-sig-box small {
+    font-size: 11px;
+    color: var(--qa4-muted);
+}
+
+.qa4-item-row {
+    break-inside: avoid;
+}
+
+.qa4-sheet .qa4-item-row td,
+.qa4-sheet .qa4-item-row th {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--qa4-line);
+    background: transparent;
+    vertical-align: top;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+}
+
+.qa4-sheet .qa4-item-row th {
+    font-weight: 500;
+}
+
+.qa4-sheet .qa4-item-row th strong {
+    display: block;
+    font-weight: 600;
+    color: var(--qa4-ink);
+}
+
+.qa4-sheet .qa4-item-row th small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--qa4-muted);
+    line-height: 1.4;
+}
+
+.qa4-sheet .qa4-table thead {
+    display: table-header-group;
+}
+
+.qa4-sheet .qa4-table thead th {
+    padding: 9px 8px;
+    background: var(--qa4-surface);
+    border-top: 1px solid var(--qa4-line);
+    border-bottom: 2px solid var(--qa4-accent);
+    color: var(--qa4-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.qa4-sheet .qa4-table th.qa4-col-qty,
+.qa4-sheet .qa4-table th.qa4-col-rate,
+.qa4-sheet .qa4-table th.qa4-col-amt {
+    text-align: right;
+}
+
+.qa4-col-num {
+    width: 34px;
+    color: var(--qa4-muted);
+}
+
+/* The row number stays on one line (20, 30 … used to break into two). */
+.qa4-sheet .qa4-item-row td.qa4-col-num {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.qa4-col-unit {
+    width: 48px;
+    white-space: nowrap;
+}
+
+.qa4-col-qty {
+    width: 54px;
+    white-space: nowrap;
+}
+
+.qa4-col-rate {
+    width: 86px;
+    white-space: nowrap;
+}
+
+.qa4-col-amt {
+    width: 104px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+/* Quantity, rate and amount line up under their right-aligned headings. */
+.qa4-sheet .qa4-item-row td.qa4-num {
+    text-align: right;
+}
+
+.qa4-sheet .qa4-num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A room heading stays with its first item; it never ends a page alone. */
+.qa4-sheet .qa4-room-row {
+    break-inside: avoid;
+    break-after: avoid;
+}
+
+.qa4-sheet .qa4-room-row td {
+    padding: 8px;
+    background: var(--qa4-accent-soft);
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-room-pill {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--qa4-accent);
+}
+
+.qa4-room-count {
+    margin-left: 8px;
+    font-size: 11px;
+    color: var(--qa4-muted);
+}
+
+.qa4-room-total {
+    font-weight: 700;
+    color: var(--qa4-ink);
+}
+
+.qa4-summary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 24px;
+    align-items: start;
+    break-inside: avoid;
+}
+
+.qa4-terms {
+    padding: 14px 16px;
+    border: 1px solid var(--qa4-line);
+    border-radius: 9px;
+    background: var(--qa4-surface);
+}
+
+.qa4-terms ul {
+    margin: 6px 0 0;
+    padding-left: 16px;
+    display: grid;
+    gap: 5px;
+    font-size: 11.5px;
+    color: var(--qa4-muted);
+}
+
+.qa4-totals {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--qa4-line);
+    border-radius: 9px;
+    background: #fff;
+    display: grid;
+    gap: 8px;
+}
+
+.qa4-totals > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.qa4-totals dt {
+    color: var(--qa4-muted);
+}
+
+.qa4-totals dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.qa4-grand-total {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--qa4-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--qa4-accent) 28%, var(--qa4-line));
+}
+
+.qa4-grand-total dt {
+    font-weight: 700;
+    color: var(--qa4-ink);
+    font-size: 13px;
+}
+
+.qa4-grand-total dd {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--qa4-accent);
+}
+
+.qa4-signatures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: auto;
+    padding-top: 24px;
+    break-inside: avoid;
+}
+
+.qa4-sig-box {
+    display: grid;
+    gap: 3px;
+}
+
+.qa4-sig-line {
+    display: block;
+    height: 30px;
+    border-bottom: 1px dashed #94a3b8;
+    margin-bottom: 4px;
+}
+
+.qa4-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--qa4-line);
+    font-size: 11px;
+    color: var(--qa4-muted);
+}
+
+/* =========================================================
+   TEMPLATE 5: CLASSIC TURNKEY FORMAL (Framed Indigo)
+   ========================================================= */
+.qa4-sheet[data-quote-template='formal'] {
+    border: 2px solid var(--qa4-accent);
+    outline: 1px solid var(--qa4-line);
+    outline-offset: -7px;
+    border-radius: 4px;
+
+    /* The frame closes on every printed page. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.qa4-sheet[data-quote-template='formal'] .qa4-header {
+    border-bottom: 2px double var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='formal'] .qa4-table th,
+.qa4-sheet[data-quote-template='formal'] .qa4-table td {
+    border: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='formal'] .qa4-table thead th {
+    background: var(--qa4-accent-soft);
+    color: var(--qa4-ink);
+}
+
+/* =========================================================
+   TEMPLATE 2: EXECUTIVE DARK (Bold Navy Header & Total)
+   ========================================================= */
+.qa4-sheet[data-quote-template='executive'] {
+    border-top: 0;
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-header {
+    margin: 0 -36px;
+    padding: 28px 36px 24px;
+    background: var(--qa4-deep);
+    color: #fff;
+    border-bottom: 4px solid var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-mark {
+    background: var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-studio-name,
+.qa4-sheet[data-quote-template='executive'] .qa4-title,
+.qa4-sheet[data-quote-template='executive'] .qa4-number {
+    color: #fff;
+}
+
+.qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) .qa4-studio .qa4-studio-tag,
+.qa4-sheet[data-quote-template='executive'] .qa4-eyebrow {
+    color: var(--qa4-light);
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-studio-meta,
+.qa4-sheet[data-quote-template='executive'] .qa4-meta-lines {
+    color: #ffffffc7;
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-table thead th {
+    background: var(--qa4-deep);
+    color: #fff;
+    border-bottom: 0;
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border-color: var(--qa4-deep);
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-grand-total dt {
+    color: #ffffffc7;
+}
+
+.qa4-sheet[data-quote-template='executive'] .qa4-grand-total dd {
+    color: var(--qa4-light);
+}
+
+/* =========================================================
+   TEMPLATE 3: SWISS ARCHITECTURAL MINIMAL (Monochrome)
+   ========================================================= */
+.qa4-sheet[data-quote-template='minimal'] {
+    border-top: 2px solid var(--qa4-deep);
+    border-radius: 2px;
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-mark {
+    background: #fff;
+    color: var(--qa4-ink);
+    border: 2px solid var(--qa4-deep);
+    border-radius: 2px;
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-title {
+    font-weight: 300;
+    font-size: 32px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-party-card,
+.qa4-sheet[data-quote-template='minimal'] .qa4-terms,
+.qa4-sheet[data-quote-template='minimal'] .qa4-totals {
+    border-radius: 2px;
+    background: #fff;
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-room-row td {
+    background: var(--qa4-accent-soft);
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border-radius: 2px;
+    border-color: var(--qa4-deep);
+}
+
+.qa4-sheet[data-quote-template='minimal'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='minimal'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+/* =========================================================
+   TEMPLATE 4: STUDIO SIGNATURE SPLIT (Emerald Left Rail)
+   ========================================================= */
+.qa4-sheet[data-quote-template='signature'] {
+    border-top: 0;
+    border-left: 8px solid var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='signature'] .qa4-party-card {
+    border-left: 3px solid var(--qa4-accent);
+    background: var(--qa4-surface);
+}
+
+.qa4-sheet[data-quote-template='signature'] .qa4-room-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--qa4-accent);
+    color: #fff;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='signature'] .qa4-totals {
+    border-color: var(--qa4-line);
+    background: var(--qa4-accent-soft);
+}
+
+.qa4-sheet[data-quote-template='signature'] .qa4-grand-total {
+    background: var(--qa4-accent);
+    border-color: var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='signature'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='signature'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+.qa4-desc-media {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.qa4-line-thumb {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid var(--qa4-line);
+    background: var(--qa4-surface);
+}
+
+.qa4-desc-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.qa4-milestones {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--qa4-line);
+    border-radius: 9px;
+    background: var(--qa4-surface);
+    break-inside: avoid;
+}
+
+.qa4-milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+}
+
+.qa4-milestone-card {
+    display: grid;
+    gap: 4px;
+    padding: 9px 11px;
+    border: 1px solid var(--qa4-line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.qa4-milestone-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.qa4-milestone-step {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--qa4-muted);
+}
+
+.qa4-milestone-pct {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--qa4-accent-soft);
+    color: var(--qa4-accent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.qa4-milestone-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--qa4-ink);
+    line-height: 1.3;
+}
+
+.qa4-milestone-amt {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--qa4-ink);
+}
+
+.qa4-hero-total,
+.qa4-total-banner {
+    display: none;
+}
+
+/* =========================================================
+   SHARED ARCHITECTURE FOR LUXURY ATELIER V2 SERIES (6 DESIGNS)
+   ========================================================= */
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-mark,
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-party-status .qa4-party-sub {
+    display: none;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-doc-badge {
+    display: contents;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px 24px;
+    align-items: start;
+    padding-bottom: 16px;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-studio {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-ref-block {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    text-align: right;
+    align-self: end;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-hero-heading {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-total-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 20px;
+    background: var(--qa4-deep);
+    color: #fff;
+}
+
+.qa4-total-banner-label,
+.qa4-hero-total-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.qa4-total-banner-value,
+.qa4-hero-total-value {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-terms {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-terms .qa4-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--qa4-ink);
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) .qa4-sig-line {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='nordic']
+) .qa4-parties {
+    grid-template-columns: 1.35fr 1fr auto;
+}
+
+/* =========================================================
+   TEMPLATE 6: TERRACOTTA RAIL (Warm Clay Left Rail + Espresso Total)
+   ========================================================= */
+.qa4-sheet[data-quote-template='terracotta'] {
+    border-top: 0;
+    border-left: 12px solid var(--qa4-accent);
+    border-radius: 2px;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-header {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-eyebrow {
+    color: var(--qa4-ink);
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-party-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-party-status {
+    text-align: right;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-party-status .qa4-party-name {
+    color: var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-table thead th {
+    background: var(--qa4-accent-soft);
+    border-top: 0;
+    border-bottom: 0;
+    color: var(--qa4-ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-item-row .qa4-col-num {
+    color: var(--qa4-accent);
+    font-weight: 700;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-totals {
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 2px;
+    padding: 12px 14px;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-totals > div:not(.qa4-grand-total) {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border: 0;
+    border-radius: 0;
+    margin: 4px -4px -2px;
+    padding: 11px 14px;
+}
+
+.qa4-sheet[data-quote-template='terracotta'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='terracotta'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+/* =========================================================
+   TEMPLATE 7: HERITAGE FRAME (Centered Gallery Frame + Sand Table)
+   ========================================================= */
+.qa4-sheet[data-quote-template='gallery'] {
+    border: 1.5px solid var(--qa4-rule);
+    border-radius: 0;
+
+    /* The frame closes on every printed page. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 24px;
+    align-items: center;
+    border-bottom: 0;
+    padding-bottom: 6px;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-studio {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
+    max-width: none;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+/* Centred header: the logo sits above the studio name. */
+.qa4-sheet[data-quote-template='gallery'] .qa4-studio:has(.qa4-logo) {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-logo {
+    object-position: center top;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-hero-heading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4px 0;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-title {
+    font-size: 40px;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-ref-block {
+    grid-column: 1;
+    text-align: left;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-hero-total {
+    grid-column: 2;
+    display: grid;
+    gap: 4px;
+    min-width: 225px;
+    padding: 12px 18px;
+    background: var(--qa4-deep);
+    color: #fff;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-hero-total-value {
+    text-align: right;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-party-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-party-status {
+    text-align: right;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-party-status .qa4-party-name {
+    color: var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-table thead th {
+    background: var(--qa4-accent-soft);
+    border-top: 0;
+    border-bottom: 0;
+    color: var(--qa4-ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-totals {
+    border: 0;
+    padding: 0;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-totals > div:not(.qa4-grand-total) {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border: 0;
+    border-radius: 0;
+    padding: 11px 14px;
+}
+
+.qa4-sheet[data-quote-template='gallery'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='gallery'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+/* =========================================================
+   TEMPLATE 8: OBSIDIAN OVERLAP (Dark Hero + Floating Card + Left Totals)
+   ========================================================= */
+.qa4-sheet[data-quote-template='obsidian'] {
+    border-top: 0;
+    padding-top: 0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px 24px;
+    align-items: end;
+    margin: 0 -36px;
+    padding: 28px 36px 56px;
+    background: var(--qa4-deep);
+    color: #fff;
+    border-bottom: 0;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-studio {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-ref-block {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-hero-heading {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-hero-total {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    gap: 3px;
+    text-align: right;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-studio-name,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-title,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-number,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-hero-total-value {
+    color: #fff;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-eyebrow,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-studio-meta,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-meta-lines,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-hero-total-label {
+    color: #ffffffc7;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-parties {
+    position: relative;
+    z-index: 2;
+    margin-top: -40px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid var(--qa4-rule);
+    border-radius: 6px;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-party-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-table thead th {
+    background: var(--qa4-deep);
+    color: #fff;
+    border: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] :where(.qa4-table) tbody .qa4-item-row td,
+.qa4-sheet[data-quote-template='obsidian'] :where(.qa4-table) tbody .qa4-item-row th {
+    border-bottom: 0;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] :where(.qa4-table) tbody .qa4-item-row:where(:nth-child(odd)) td,
+.qa4-sheet[data-quote-template='obsidian'] :where(.qa4-table) tbody .qa4-item-row:where(:nth-child(odd)) th {
+    background: var(--qa4-accent-soft);
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-summary-grid {
+    grid-template-columns: 290px minmax(0, 1fr);
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-totals {
+    order: -1;
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 0;
+    padding: 12px 14px 0;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border: 0;
+    border-radius: 0;
+    margin: 6px -14px 0;
+    padding: 11px 14px;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='obsidian'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+.qa4-sheet[data-quote-template='obsidian'] .qa4-terms .qa4-label {
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+/* =========================================================
+   TEMPLATE 9: NORDIC SLATE (Mint Ref Pill + Slate Banner + Card Rows)
+   ========================================================= */
+.qa4-sheet[data-quote-template='nordic'] {
+    border-top: 0;
+    border-radius: 2px;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-header {
+    border-bottom: 1.5px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-ref-block {
+    grid-row: 1;
+    align-self: start;
+    background: var(--qa4-accent-soft);
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--qa4-ink);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-party-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-total-banner {
+    background: var(--qa4-deep);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-table thead th {
+    background: var(--qa4-deep);
+    color: #fff;
+    border: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='nordic'] :where(.qa4-table) tbody .qa4-item-row td,
+.qa4-sheet[data-quote-template='nordic'] :where(.qa4-table) tbody .qa4-item-row th {
+    border-top: 1px solid var(--qa4-line);
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='nordic'] :where(.qa4-table) tbody .qa4-item-row td:where(:first-child) {
+    border-left: 1px solid var(--qa4-line);
+    border-radius: 6px 0 0 6px;
+    color: var(--qa4-accent);
+    font-weight: 700;
+}
+
+.qa4-sheet[data-quote-template='nordic'] :where(.qa4-table) tbody .qa4-item-row td:where(:last-child) {
+    border-right: 1px solid var(--qa4-line);
+    border-radius: 0 6px 6px 0;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-terms .qa4-label {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-totals {
+    border: 0;
+    padding: 0;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-totals > div:not(.qa4-grand-total) {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-grand-total {
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 4px;
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-grand-total dt {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--qa4-accent);
+}
+
+.qa4-sheet[data-quote-template='nordic'] .qa4-grand-total dd {
+    text-align: right;
+    font-size: 20px;
+    color: var(--qa4-ink);
+}
+
+/* =========================================================
+   TEMPLATE 10: OLIVE ATELIER (Olive Top Bar + Ruled Total + Card Rows)
+   ========================================================= */
+.qa4-sheet[data-quote-template='olive'] {
+    border-top: 8px solid var(--qa4-accent);
+    border-radius: 0;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-header {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-party-card {
+    padding: 2px 0 2px 16px;
+    border: 0;
+    border-left: 1px solid var(--qa4-line);
+    border-radius: 0;
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-party-card:where(:first-child) {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-party-card .qa4-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-total-banner {
+    background: transparent;
+    color: var(--qa4-ink);
+    padding: 12px 0;
+    border-top: 1.5px solid var(--qa4-deep);
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-total-banner-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-total-banner-value {
+    font-size: 27px;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-table {
+    border-collapse: separate;
+    border-spacing: 0 6px;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-table thead th {
+    background: var(--qa4-accent-soft);
+    color: var(--qa4-ink);
+    border: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='olive'] :where(.qa4-table) tbody .qa4-room-row td {
+    background: transparent;
+}
+
+.qa4-sheet[data-quote-template='olive'] :where(.qa4-table) tbody .qa4-item-row td,
+.qa4-sheet[data-quote-template='olive'] :where(.qa4-table) tbody .qa4-item-row th {
+    border-top: 1px solid var(--qa4-line);
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='olive'] :where(.qa4-table) tbody .qa4-item-row td:where(:first-child) {
+    border-left: 1px solid var(--qa4-line);
+    border-radius: 6px 0 0 6px;
+}
+
+.qa4-sheet[data-quote-template='olive'] :where(.qa4-table) tbody .qa4-item-row td:where(:last-child) {
+    border-right: 1px solid var(--qa4-line);
+    border-radius: 0 6px 6px 0;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-terms .qa4-label {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-totals {
+    border: 0;
+    padding: 0;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-totals > div:not(.qa4-grand-total) {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-grand-total {
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 2px;
+    padding: 12px 14px;
+}
+
+.qa4-sheet[data-quote-template='olive'] .qa4-grand-total dd {
+    color: var(--qa4-ink);
+}
+
+/* =========================================================
+   TEMPLATE 11: FOREST BANDED (Deep Emerald Rail + Sage Cards & Rows)
+   ========================================================= */
+.qa4-sheet[data-quote-template='forest'] {
+    border-top: 0;
+    border-left: 12px solid var(--qa4-deep);
+    border-radius: 2px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-header {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-title {
+    color: var(--qa4-ink);
+    font-weight: 700;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-party-card {
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 6px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-party-card .qa4-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-total-banner {
+    background: var(--qa4-deep);
+    border-radius: 6px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-total-banner-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-table thead th {
+    background: var(--qa4-accent-soft);
+    color: var(--qa4-ink);
+    border: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+}
+
+.qa4-sheet[data-quote-template='forest'] :where(.qa4-table) tbody .qa4-room-row td {
+    background: #fff;
+}
+
+.qa4-sheet[data-quote-template='forest'] :where(.qa4-table) tbody .qa4-item-row td,
+.qa4-sheet[data-quote-template='forest'] :where(.qa4-table) tbody .qa4-item-row th {
+    border-bottom: 0;
+}
+
+.qa4-sheet[data-quote-template='forest'] :where(.qa4-table) tbody .qa4-item-row:where(:nth-child(odd)) td,
+.qa4-sheet[data-quote-template='forest'] :where(.qa4-table) tbody .qa4-item-row:where(:nth-child(odd)) th {
+    background: var(--qa4-accent-soft);
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-terms .qa4-label {
+    border-bottom: 1px solid var(--qa4-rule);
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-totals {
+    background: var(--qa4-accent-soft);
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 14px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-totals > div:not(.qa4-grand-total) {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-grand-total {
+    background: var(--qa4-deep);
+    border: 0;
+    border-radius: 4px;
+    margin: 4px -4px -2px;
+    padding: 11px 14px;
+}
+
+.qa4-sheet[data-quote-template='forest'] .qa4-grand-total dt,
+.qa4-sheet[data-quote-template='forest'] .qa4-grand-total dd {
+    color: #fff;
+}
+
+@media screen and (width <= 820px) {
+    .qa4-sheet {
+        min-height: auto;
+        padding: 20px 16px;
+    }
+
+    .qa4-header {
+        flex-direction: column;
+    }
+
+    .qa4-studio {
+        max-width: 100%;
+    }
+
+    /* Only a very long amount can make the table wider than the sheet; it scrolls instead of being cut. */
+    .qa4-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .qa4-doc-badge {
+        text-align: left;
+    }
+
+    .qa4-parties,
+    .qa4-summary-grid,
+    .qa4-signatures,
+    .qa4-sheet[data-quote-template] :is(.qa4-parties, .qa4-summary-grid) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .qa4-sheet[data-quote-template='executive'] .qa4-header,
+    .qa4-sheet[data-quote-template='obsidian'] .qa4-header {
+        margin: 0 -16px;
+        padding: 20px 16px;
+    }
+
+    .qa4-sheet[data-quote-template='obsidian'] .qa4-parties {
+        margin-top: 0;
+    }
+
+    .qa4-sheet:is(
+        [data-quote-template='terracotta'],
+        [data-quote-template='gallery'],
+        [data-quote-template='obsidian'],
+        [data-quote-template='nordic'],
+        [data-quote-template='olive'],
+        [data-quote-template='forest']
+    ) .qa4-header {
+        grid-template-columns: 1fr;
+    }
+
+    .qa4-sheet:is(
+        [data-quote-template='terracotta'],
+        [data-quote-template='gallery'],
+        [data-quote-template='obsidian'],
+        [data-quote-template='nordic'],
+        [data-quote-template='olive'],
+        [data-quote-template='forest']
+    ) :is(.qa4-studio, .qa4-hero-heading, .qa4-ref-block, .qa4-hero-total) {
+        grid-column: 1;
+        grid-row: auto;
+        text-align: left;
+    }
+
+    .qa4-sheet[data-quote-template='gallery'] .qa4-studio:has(.qa4-logo) {
+        align-items: flex-start;
+    }
+}
+
+/* Phones: every item is a small card, so quantity, rate and amount are seen without scrolling sideways. */
+@media screen and (width <= 640px) {
+    .qa4-sheet .qa4-table,
+    .qa4-sheet .qa4-table tbody {
+        display: block;
+    }
+
+    /* The headings stay for screen readers; each value carries its own small label below. */
+    .qa4-sheet .qa4-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .qa4-sheet .qa4-table .qa4-room-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 10px;
+        background: var(--qa4-accent-soft);
+        border-bottom: 1px solid var(--qa4-line);
+    }
+
+    .qa4-sheet .qa4-table-wrap .qa4-table .qa4-room-row td {
+        background: transparent;
+        border: 0;
+    }
+
+    .qa4-sheet .qa4-table .qa4-item-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--qa4-line);
+    }
+
+    /* Unit, quantity, rate and amount share one line; a very long price moves to the next one instead of being cut. */
+    .qa4-sheet .qa4-table-wrap .qa4-table .qa4-item-row > * {
+        flex: 1 0 12%;
+        width: auto;
+        min-width: max-content;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .qa4-sheet .qa4-table-wrap .qa4-table .qa4-item-row > .qa4-col-num {
+        flex: 0 0 18px;
+        min-width: 0;
+    }
+
+    .qa4-sheet .qa4-table-wrap .qa4-table .qa4-item-row > .qa4-col-desc {
+        flex: 1 0 calc(100% - 28px);
+        min-width: 0;
+        max-width: calc(100% - 28px);
+    }
+
+    .qa4-sheet .qa4-table-wrap .qa4-table .qa4-item-row > :is(.qa4-col-rate, .qa4-col-amt) {
+        flex-basis: 24%;
+    }
+
+    .qa4-sheet .qa4-table .qa4-item-row > [data-label]:not(.qa4-col-desc)::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--qa4-muted);
+    }
+
+    .qa4-sheet:is([data-quote-template='obsidian'], [data-quote-template='forest']) .qa4-table .qa4-item-row {
+        border-bottom: 0;
+    }
+
+    .qa4-sheet[data-quote-template='obsidian'] .qa4-table .qa4-item-row:nth-child(odd) {
+        background: var(--qa4-accent-soft);
+    }
+
+    .qa4-sheet[data-quote-template='forest'] .qa4-table .qa4-item-row:nth-child(odd) {
+        background: var(--qa4-accent-soft);
+    }
+
+    .qa4-sheet:is([data-quote-template='nordic'], [data-quote-template='olive']) .qa4-table .qa4-item-row {
+        margin-top: 6px;
+        border: 1px solid var(--qa4-line);
+        border-radius: 6px;
+    }
+}
+
+@media print {
+    @page {
+        size: a4 portrait;
+        margin: 10mm;
+    }
+
+    .public-quote-topbar,
+    .public-quote-remark {
+        display: none !important;
+    }
+
+    .public-quote-body,
+    .public-quote-stage {
+        background: #fff !important;
+        padding: 0 !important;
+    }
+
+    .qa4-sheet {
+        max-width: none !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

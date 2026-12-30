@@ -1,0 +1,35 @@
+/* The colours of paper (quotations and invoices): those of the theme of the studio, or of SaaS Admin, that made it.
+   The same pairs are in App\Domain\Tenancy\PaperColors, which PDFs written by PHP and emails use. The page of a
+   client has no theme of its own, so the paper says which theme it is in. */
+[data-paper='ivory'] { --paper: #4338ca; --paper-deep: #1e1b4b; }
+[data-paper='cobalt'] { --paper: #0369a1; --paper-deep: #082f49; }
+[data-paper='emerald'] { --paper: #047857; --paper-deep: #022c22; }
+[data-paper='amber'] { --paper: #c2410c; --paper-deep: #431407; }
+[data-paper='crimson'] { --paper: #be123c; --paper-deep: #4c0519; }
+[data-paper='slate'] { --paper: #334155; --paper-deep: #0f172a; }
+[data-paper='lagoon'] { --paper: #0f766e; --paper-deep: #0b3b3a; }
+[data-paper='sage'] { --paper: #4a6b52; --paper-deep: #26382c; }
+[data-paper='sandstone'] { --paper: #84572b; --paper-deep: #3d2b1a; }
+[data-paper='lavender'] { --paper: #6a4bc4; --paper-deep: #2e1f5e; }
+[data-paper='mulberry'] { --paper: #942866; --paper-deep: #4a1036; }
+[data-paper='harbor'] { --paper: #1f5391; --paper-deep: #12233d; }
+[data-paper='evergreen'] { --paper: #256b53; --paper-deep: #14302a; }
+[data-paper='walnut'] { --paper: #964a30; --paper-deep: #3a2a22; }
+[data-paper='midnight'] { --paper: #2f62cf; --paper-deep: #24449a; }
+[data-paper='carbon'] { --paper: #5b6270; --paper-deep: #3b404b; }
+[data-paper='forest-night'] { --paper: #24795a; --paper-deep: #17503c; }
+[data-paper='deep-sea'] { --paper: #177382; --paper-deep: #0f4f5a; }
+[data-paper='aubergine'] { --paper: #7a4fc2; --paper-deep: #4c2d85; }
+[data-paper='ember'] { --paper: #a85417; --paper-deep: #6b3510; }
+
+/* A colour the studio picked itself: --theme-custom comes from its theme file, from the PDF page or from public-quotation.js. */
+[data-paper='custom'] {
+    --paper: var(--theme-custom, #4f46e5);
+    --paper-deep: color-mix(in srgb, var(--paper) 38%, #0b1020);
+}
+
+[data-paper] {
+    --paper-soft: color-mix(in srgb, var(--paper) 8%, #fff);
+    --paper-line: color-mix(in srgb, var(--paper) 14%, #e2e7f0);
+    --paper-light: color-mix(in srgb, var(--paper) 32%, #fff);
+}

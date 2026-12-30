@@ -1,0 +1,131 @@
+[
+  {
+    "key": "p5",
+    "args": [
+      "tests/Feature/FormBuilderWidgetTest.php",
+      "tests/Feature/PublicLeadIntakeTest.php",
+      "tests/Feature/WidgetStudioTest.php",
+      "tests/Feature/LeadIntegrationsHubAndWebhooksTest.php"
+    ],
+    "result": "passed",
+    "tests": 15,
+    "passed": 15,
+    "assertions": 555
+  },
+  {
+    "key": "p7",
+    "args": [
+      "tests/Feature/AuthenticationTest.php",
+      "tests/Feature/MfaEnrollmentTest.php",
+      "tests/Feature/BillingOrderTest.php",
+      "tests/Feature/BillingMandateTest.php",
+      "tests/Feature/SupportNotificationTest.php",
+      "tests/Feature/SupportTicketTest.php",
+      "tests/Feature/SupportWorkflowTest.php",
+      "tests/Security/MembershipAuthorizationTest.php",
+      "tests/Feature/EndToEndWorkflowExtensionsTest.php",
+      "tests/Feature/CrmDashboardTest.php"
+    ],
+    "result": "passed",
+    "tests": 35,
+    "passed": 35,
+    "assertions": 708
+  },
+  {
+    "key": "p2",
+    "args": [
+      "tests/Feature/LeadPipelineTest.php",
+      "tests/Feature/LeadActivityTest.php",
+      "tests/Feature/WorkScheduleTest.php",
+      "tests/Feature/LeadAutoDistributionTest.php",
+      "tests/Feature/LeadDeduplicationAndDirectoryUiTest.php",
+      "tests/Feature/CrmDashboardTest.php",
+      "tests/Api/CrmAuthorizationRaceTest.php"
+    ],
+    "result": "passed",
+    "tests": 31,
+    "passed": 31,
+    "assertions": 759
+  },
+  {
+    "key": "p4",
+    "args": [
+      "tests/Unit/BoqMeasurementTest.php",
+      "tests/Unit/BoqCostingTest.php",
+      "tests/Feature/BoqCatalogueTest.php",
+      "tests/Feature/BoqTemplateTest.php",
+      "tests/Feature/BoqWorkspaceTest.php",
+      "tests/Feature/BoqCalculationTest.php",
+      "tests/Feature/BoqQuotationTest.php",
+      "tests/Snapshot/QuotationDocumentTest.php",
+      "tests/Database/BoqCalculationConcurrencyTest.php",
+      "tests/Database/BoqTemplateConcurrencyTest.php",
+      "tests/Database/BoqQuotationConcurrencyTest.php"
+    ],
+    "result": "passed",
+    "tests": 70,
+    "passed": 70,
+    "assertions": 746
+  },
+  {
+    "key": "p6",
+    "args": [
+      "tests/Feature/WorkspaceSettingsTest.php",
+      "tests/Feature/ClientAppearanceTest.php",
+      "tests/Feature/WorkspaceRbacAndSidebarTest.php",
+      "tests/Feature/AiConnectTest.php"
+    ],
+    "result": "passed",
+    "tests": 34,
+    "passed": 34,
+    "assertions": 465
+  },
+  {
+    "key": "p3",
+    "args": [
+      "tests/Feature/ClientProjectTest.php",
+      "tests/Feature/ClientDocumentTest.php",
+      "tests/Feature/LeadConversionTest.php",
+      "tests/Feature/ProjectContextTest.php",
+      "tests/Database/LeadConversionConcurrencyTest.php"
+    ],
+    "result": "passed",
+    "tests": 32,
+    "passed": 32,
+    "assertions": 375
+  },
+  {
+    "key": "p3extra",
+    "args": [
+      "tests/Feature/LeadDeduplicationAndDirectoryUiTest.php",
+      "tests/Feature/V61UiParityAdditionsTest.php",
+      "--filter=can archive and restore leads|insights on cost reports|v61 boq item drawer"
+    ],
+    "result": "passed",
+    "tests": 3,
+    "passed": 3,
+    "assertions": 139
+  },
+  {
+    "key": "p5extra",
+    "args": [
+      "tests/Feature/V61UiParityAdditionsTest.php",
+      "--filter=v61 call drawer"
+    ],
+    "result": "passed",
+    "tests": 1,
+    "passed": 1,
+    "assertions": 22
+  },
+  {
+    "key": "pdf",
+    "args": [
+      "tests/Feature/QuotationDeliveryTest.php",
+      "--filter=real native Chromium PDF"
+    ],
+    "result": "passed",
+    "tests": 1,
+    "passed": 1,
+    "assertions": 13
+  }
+]

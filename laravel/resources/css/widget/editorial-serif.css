@@ -1,0 +1,100 @@
+/* Olive Editorial Gallery: a magazine page with a wall of picture frames, serif words and thin rules. */
+.pw-shell[data-widget-design='editorial-serif'] {
+    --pw-accent: #4c563c;
+    --pw-btn-ink: #fff;
+    --pw-surface: #f8f9f5;
+    --pw-ink: #182230;
+    --pw-label-ink: #292f21;
+    --pw-head-bg: var(--pw-surface);
+    --pw-head-ink: #292f21;
+    --pw-head-muted: #616856;
+    --pw-badge-ink: #5c6649;
+    --pw-border: #cfd5c5;
+    --pw-stripe: #7f8868;
+    --pw-corner: 0;
+    --pw-width: 700px;
+    --pw-pad: 44px;
+
+    border-top: 7px solid var(--pw-stripe);
+    border-radius: 0;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-head {
+    padding-top: 26px;
+    padding-bottom: 150px;
+    text-align: center;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-badge {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pw-border);
+    letter-spacing: 0.24em;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 34px;
+    font-weight: 400;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-intro {
+    margin-inline: auto;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-head > .pw-art {
+    right: var(--pw-pad);
+    bottom: 14px;
+    left: var(--pw-pad);
+    height: 122px;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 120' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 14h92v92H12zM20 22h76v76H20zM20 78l22-26 16 16 12-12 26 26M70 40a7 7 0 1 0 .1 0'/%3E%3Cpath d='M128 30h64v76h-64zM136 38h48v60h-48zM146 98V66a14 14 0 0 1 28 0v32'/%3E%3Cpath d='M216 14h132v56H216zM224 22h116v40H224zM238 62V46h36v16M274 52h30v10M314 62V36M306 36h16l-4-8h-8z'/%3E%3Cpath d='M216 82h60v24h-60zM288 82h60v24h-60zM228 94h36M318 88a6 6 0 1 0 .1 0'/%3E%3Cpath d='M372 14h64v92h-64zM380 22h48v76h-48zM404 98V62M404 80c-12-2-16-10-16-20 10 2 16 8 16 20zM404 72c0-12 6-20 16-22 0 12-6 20-16 22z'/%3E%3Cpath d='M460 14h48v42h-48zM460 68h48v38h-48zM470 46l10-14 8 9 10-13M472 87h24'/%3E%3C/svg%3E");
+    --pw-art-line: var(--pw-stripe);
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-body {
+    border-top: 1px solid var(--pw-border);
+}
+
+.pw-shell[data-widget-design='editorial-serif'] :is(.pw-step-title, .pw-success-note) {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-step-title {
+    font-size: 21px;
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-control {
+    border-width: 0 0 1px;
+    background-color: color-mix(in srgb, var(--pw-border) 28%, var(--pw-input-bg));
+}
+
+.pw-shell[data-widget-design='editorial-serif'] .pw-submit {
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='editorial-serif'] {
+        --pw-pad: 20px;
+    }
+
+    .pw-shell[data-widget-design='editorial-serif'] .pw-title {
+        font-size: 28px;
+    }
+
+    .pw-shell[data-widget-design='editorial-serif'] .pw-head {
+        padding-bottom: 104px;
+    }
+
+    .pw-shell[data-widget-design='editorial-serif'] .pw-head > .pw-art {
+        height: 80px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='editorial-serif']) {
+    background: #e4e8dc;
+}

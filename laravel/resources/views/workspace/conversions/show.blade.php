@@ -1,0 +1,9 @@
+@component('layouts.panel', ['panel' => $panel, 'account' => $account, 'title' => 'Confirmed project', 'description' => 'Your client and project are linked to the original accepted quotation.'])
+    <x-card :title="$project->name" description="Conversion complete · Confirmed project">
+        <dl class="grid"><div><dt>Client</dt><dd>{{ $client->name }}</dd></div><div><dt>Project</dt><dd>{{ $project->name }}</dd></div><div><dt>Original enquiry</dt><dd>{{ $lead->name }}</dd></div><div><dt>Accepted quotation</dt><dd>{{ $quote['number'] }}</dd></div><div><dt>Converted</dt><dd>{{ \App\Support\DisplayTime::format($createdAt, 'd M Y, g:i a', true) }}</dd></div><div><dt>Project reference</dt><dd><code>{{ \App\Support\ReadableId::project((string) $project->public_id) }}</code></dd></div></dl>
+        <div class="row"><a class="button" href="{{ route('workspace.clients.show', $result['client']) }}">Open client</a><a class="button" href="{{ route('workspace.projects.show', $result['project']) }}">Open project</a>@can(App\Domain\Identity\Permission::EditLeads->value)<a class="button" href="{{ route('workspace.leads.show', $result['lead']) }}">Open original enquiry</a>@endcan
+            @can(App\Domain\Identity\Permission::ViewBoq->value)<a class="button" href="{{ route('workspace.boq.show', $quote['scope']) }}">Open source BOQ</a>@endcan
+            {{-- The quotation opens in the BOQ module for whoever reads BOQs; a salesperson reads it on the lead's own quotation page. --}}
+            @can(App\Domain\Identity\Permission::ViewBoq->value)<a class="button button-primary" href="{{ route('workspace.quotations.show', $result['quotation']) }}">Open quotation</a>@elsecan(App\Domain\Identity\Permission::EditLeads->value)<a class="button button-primary" href="{{ route('workspace.leads.quotation', [$result['lead'], $result['quotation']]) }}">Open quotation</a>@endcan</div>
+    </x-card>
+@endcomponent

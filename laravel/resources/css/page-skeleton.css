@@ -1,0 +1,83 @@
+/* What is seen while a page loads: the line at the top edge (page-progress.js) and the grey outline of
+   the page that is coming (page-skeleton.js). The cards, table and form boxes are the real ones of the
+   theme, so a new look of a card changes its outline with it. */
+.page-progress {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--theme-btn-start, var(--color-brand)), var(--theme-btn-end, var(--color-brand)));
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.page-progress[hidden],
+.panel-loading[hidden] { display: none; }
+
+.panel-skeleton {
+    display: grid;
+    gap: var(--space-5);
+    animation: skeleton-in .18s ease-out;
+}
+
+.sk-bar,
+.sk-pill,
+.sk-tab,
+.sk-field {
+    display: block;
+    background: rgb(var(--shade) / 8%);
+    border-radius: var(--radius-tag);
+    animation: skeleton-breathe 1.4s ease-in-out infinite alternate;
+}
+
+.sk-bar { width: 100%; max-width: 100%; height: 14px; }
+.sk-title { width: 220px; height: 26px; }
+.sk-sub { width: 310px; }
+.sk-name { width: 180px; height: 18px; }
+.sk-sm { width: 42%; }
+.sk-lg { width: 58%; height: 28px; }
+.sk-md { width: 72%; }
+.sk-pill { flex: 0 1 118px; height: var(--control-height); border-radius: var(--control-radius); }
+.sk-tab { flex: 0 1 112px; height: 38px; border-radius: var(--control-radius); }
+.sk-field { height: var(--field-height, 42px); border-radius: var(--control-radius); }
+
+.sk-head,
+.sk-row { display: flex; gap: var(--space-3); align-items: center; }
+.sk-head { justify-content: space-between; flex-wrap: wrap; }
+.sk-copy { display: grid; gap: var(--space-2); min-width: 0; }
+.sk-row { min-width: 0; overflow: hidden; }
+.sk-head > .sk-row { flex: 0 1 380px; justify-content: flex-end; }
+.sk-row > .sk-field { flex: 1 1 0; max-width: 340px; }
+
+.sk-card { display: grid; gap: var(--space-4); align-content: center; min-height: 146px; }
+.sk-box { display: grid; gap: var(--space-4); align-content: start; overflow: hidden; padding: var(--space-5); }
+.sk-box:not(.sk-table) > .sk-bar:nth-child(3n) { width: 88%; }
+.sk-box:not(.sk-table) > .sk-bar:nth-child(3n + 4) { width: 64%; }
+.sk-table { gap: var(--space-8); }
+.sk-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sk-form > .sk-name { grid-column: 1 / -1; }
+.sk-cols { display: flex; gap: var(--space-5); overflow: hidden; }
+.sk-cols > .sk-box { min-width: 0; }
+
+/* Another tab of the same page: only what stands below the row of tabs is replaced by its outline (page-tabs.js). */
+#main [data-page-tabs][aria-busy] ~ :not([data-page-tabs-outline], dialog) { display: none; }
+
+@keyframes skeleton-in { from { opacity: 0; } }
+@keyframes skeleton-breathe { to { opacity: .5; } }
+
+@media (max-width: 700px) {
+    .sk-cols { flex-direction: column; }
+    .sk-cols > .sk-box { flex: 1 1 auto; }
+    .sk-form { grid-template-columns: 1fr; }
+    .sk-head > .sk-row { flex-basis: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-skeleton,
+    .sk-bar,
+    .sk-pill,
+    .sk-tab,
+    .sk-field { animation: none; }
+}

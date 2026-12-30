@@ -1,0 +1,75 @@
+name: Application part checks and explicit day gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      day_close:
+        description: Run the full browser assessment at day close
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    services:
+      mailpit:
+        image: axllent/mailpit:v1.34.0
+        ports: ['1025:1025', '8025:8025']
+      mysql:
+        image: mysql:8.4.13
+        env:
+          MYSQL_ROOT_PASSWORD: ci-disposable-root
+          MYSQL_DATABASE: atelier_test
+          MYSQL_USER: atelier_test
+          MYSQL_PASSWORD: ci-disposable-test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pci-disposable-root"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    defaults:
+      run:
+        working-directory: laravel
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://app.atelier.test:8000
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: atelier_test
+      DB_USERNAME: atelier_test
+      DB_PASSWORD: ci-disposable-test
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+      SESSION_SECURE_COOKIE: 'false'
+      MAIL_MAILER: array
+      ATELIER_REPORT_DIR: artifacts/test-reports/day-02/part-a
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: shivammathur/setup-php@bf6b4fbd49ca58e4608c9c89fba0b8d90bd2a39f
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, intl, sodium, zip, sockets
+          coverage: xdebug
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.18.0'
+          cache: npm
+          cache-dependency-path: laravel/package-lock.json
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: npm ci --ignore-scripts
+      - run: composer validate --strict && composer audit --locked
+      - run: npm audit && npm run lint && npm run contract && npm run build && npm run budgets && npm run duplicates
+      - run: vendor/bin/pint --test && vendor/bin/phpstan analyse --no-progress
+      - run: php artisan migrate --force && XDEBUG_MODE=coverage vendor/bin/pest --log-junit ../artifacts/test-reports/day-02/part-a/ci-pest.xml --coverage-clover ../artifacts/test-reports/day-02/part-a/ci-coverage.xml
+      - if: github.event_name == 'workflow_dispatch' && inputs.day_close
+        run: npx playwright install --with-deps chromium && npm run test:browser
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: day-02-part-a-reports
+          path: artifacts/test-reports/day-02/part-a/

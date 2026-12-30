@@ -1,0 +1,82 @@
+/* Sandstone Villa Frame: the whole card is an arch with a second line inside it, headings in a classic serif. */
+.pw-shell[data-widget-design='sandstone-arch'] {
+    --pw-accent: #6b5340;
+    --pw-btn-ink: #fff;
+    --pw-surface: #faf6f0;
+    --pw-ink: #182230;
+    --pw-label-ink: #2d241c;
+    --pw-head-bg: #f3ece1;
+    --pw-head-ink: #2d241c;
+    --pw-head-muted: #695d52;
+    --pw-badge-ink: #8a5a3b;
+    --pw-border: #cbbba8;
+    --pw-corner: 4px;
+    --pw-width: 540px;
+
+    border: 2px solid var(--pw-border);
+    border-radius: 270px 270px 6px 6px;
+}
+
+.pw-shell[data-widget-design='sandstone-arch']::after {
+    position: absolute;
+    inset: 9px;
+    border: 1px solid var(--pw-border);
+    border-radius: 260px 260px 3px 3px;
+    pointer-events: none;
+    content: '';
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-head {
+    padding: 152px 56px 26px;
+    text-align: center;
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-head > .pw-art {
+    top: 46px;
+    left: calc(50% - 96px);
+    width: 192px;
+    height: 96px;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 110' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 104h208'/%3E%3Cpath d='M80 104V60a30 30 0 0 1 60 0v44M88 104V60a22 22 0 0 1 44 0v44'/%3E%3Cpath d='M140 104v-9h16v-9h16v-9h16v-9h22M24 104V72M24 72c-12-4-14-16-10-28 12 4 16 16 10 28zM24 86c10-2 16-10 16-20-10 0-16 8-16 20zM56 34a10 10 0 1 0 .1 0M56 26v-6M56 62v-4M42 44h-6M70 44h6'/%3E%3C/svg%3E");
+    --pw-art-line: var(--pw-badge-ink);
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-title,
+.pw-shell[data-widget-design='sandstone-arch'] .pw-step-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-title {
+    font-size: 28px;
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-intro {
+    margin-inline: auto;
+}
+
+.pw-shell[data-widget-design='sandstone-arch'] .pw-body {
+    padding-bottom: 38px;
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='sandstone-arch'] {
+        border-radius: 50cqw 50cqw 6px 6px;
+    }
+
+    .pw-shell[data-widget-design='sandstone-arch']::after {
+        border-radius: 48cqw 48cqw 3px 3px;
+    }
+
+    .pw-shell[data-widget-design='sandstone-arch'] .pw-head {
+        padding: 138px 32px 22px;
+    }
+
+    .pw-shell[data-widget-design='sandstone-arch'] .pw-body {
+        padding-inline: 26px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='sandstone-arch']) {
+    background: #e6dccd;
+}

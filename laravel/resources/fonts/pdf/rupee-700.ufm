@@ -1,0 +1,24 @@
+StartFontMetrics 4.1
+Notice Converted by PHP-font-lib
+Comment https://github.com/dompdf/php-font-lib
+EncodingScheme FontSpecific
+Copyright Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+FontName AtelierRupee-Bold
+FontSubfamily Bold
+UniqueID ITFO; Poppins Bold; 4.004b8
+FullName AtelierRupee Bold
+Version 4.004
+PostScriptName Poppins-Bold
+Weight Bold
+ItalicAngle 0
+IsFixedPitch false
+UnderlineThickness 50
+UnderlinePosition -75
+FontHeightOffset 0
+Ascender 1000
+Descender -260
+FontBBox -562 -606 2477 1108
+StartCharMetrics 2
+U 8377 ; WX 598 ; N uni20b9 ; G 1
+EndCharMetrics
+EndFontMetrics

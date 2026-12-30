@@ -1,0 +1,10 @@
+title = "Atelier BOQ Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow SHA-256 digest manifests in test report artifacts"
+paths = [
+    '''artifacts/test-reports/.*/artifact-hashes\.json''',
+]

@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ ($plansUrl ?? null) ? 'Plan changed' : 'This could not be done' }} · Atelier BOQ</title>@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
+<body><main class="content"><div class="card"><div class="card-body stack">@if($plansUrl ?? null)<h1>Refresh this plan</h1><p role="alert">{{ $message }}</p><a class="button" href="{{ $plansUrl }}">Return to plans</a>@else<h1>This could not be done</h1><p role="alert">{{ $message }}</p><a class="button" href="{{ $backUrl ?? url('/') }}">Go back</a>@endif</div></div></main></body></html>

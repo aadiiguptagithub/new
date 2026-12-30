@@ -1,0 +1,341 @@
+/* Date and time fields (resources/js/modules/date-time-picker.js). The field itself looks like every other one (fields.css). */
+.dtp {
+    position: relative;
+    display: block;
+    min-width: 0;
+}
+
+.dtp-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    font-weight: var(--weight-strong);
+    text-align: left;
+    cursor: pointer;
+}
+
+.dtp-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dtp-trigger.is-empty .dtp-text {
+    color: var(--grey-500);
+    font-weight: var(--weight-medium);
+}
+
+.dtp-icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dtp-trigger > .dtp-icon {
+    color: var(--field-accent, var(--info-text));
+}
+
+.dtp-trigger > .dtp-chevron {
+    width: 15px;
+    height: 15px;
+    margin-right: -3px;
+    color: var(--grey-500);
+    stroke-width: 2;
+    transition: transform 0.15s;
+}
+
+.dtp-trigger[aria-expanded='true'] .dtp-chevron {
+    transform: rotate(180deg);
+}
+
+/* The real field stays in the form, only out of sight. */
+.dtp > input.dtp-native[type] {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dtp-error {
+    margin: var(--space-1) 0 0;
+}
+
+/* ---- the calendar ---- */
+.dtp-panel {
+    --dtp-accent: var(--theme-btn-end, var(--info));
+    --dtp-soft: var(--theme-soft, var(--info-bg));
+
+    gap: var(--space-3);
+    width: 316px;
+    padding: var(--space-3);
+}
+
+.dtp-panel[data-kind='datetime-local'] {
+    width: 664px;
+}
+
+.dtp-panel.is-sheet[data-kind] {
+    width: 100%;
+}
+
+.dtp-body {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.dtp-panel[data-kind='datetime-local'] .dtp-body {
+    grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.dtp-calendar,
+.dtp-times {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.dtp-panel[data-kind='datetime-local'] .dtp-times {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--line-soft);
+}
+
+.dtp-calendar-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.dtp-panel :is(.dtp-month, .dtp-today, .dtp-nav, .dtp-day, .dtp-month-choice, .dtp-slot, .dtp-clear) {
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    color: var(--grey-900);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.dtp-panel .dtp-month {
+    margin: 0 auto 0 calc(var(--space-2) * -1);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel .dtp-today {
+    height: 30px;
+    padding: 0 var(--space-2);
+    color: var(--dtp-accent);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel .dtp-nav {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--grey-200);
+    place-items: center;
+}
+
+.dtp-weekdays,
+.dtp-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.dtp-weekdays span {
+    padding: var(--space-1) 0;
+    color: var(--grey-500);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.dtp-panel .dtp-day {
+    height: 36px;
+    font-weight: var(--weight-medium);
+}
+
+/* Six weeks high in every month and in the month list, so the panel never changes its size. */
+.dtp-days {
+    min-height: 226px;
+}
+
+.dtp-calendar.is-months .dtp-weekdays {
+    display: none;
+}
+
+.dtp-calendar.is-months .dtp-days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    min-height: 260px;
+}
+
+.dtp-panel .dtp-month-choice {
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel :is(.dtp-month, .dtp-nav, .dtp-day, .dtp-month-choice, .dtp-clear):hover {
+    background: var(--grey-100);
+}
+
+.dtp-panel .dtp-today:hover {
+    background: var(--dtp-soft);
+}
+
+.dtp-panel .dtp-day.is-outside {
+    color: var(--grey-500);
+}
+
+.dtp-panel .dtp-day.is-today {
+    color: var(--dtp-accent);
+    font-weight: var(--weight-strong);
+    box-shadow: inset 0 0 0 1.5px var(--dtp-accent);
+}
+
+.dtp-panel :is(.dtp-day, .dtp-month-choice).is-selected {
+    background: var(--dtp-accent);
+    color: var(--on-solid);
+    font-weight: var(--weight-strong);
+    box-shadow: none;
+}
+
+.dtp-panel :is(.dtp-nav, .dtp-day, .dtp-month-choice):disabled {
+    background: none;
+    color: var(--grey-300);
+    cursor: not-allowed;
+}
+
+.dtp-caption {
+    color: var(--grey-500);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dtp-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.9rem, 1fr));
+    gap: var(--space-2);
+}
+
+.dtp-panel[data-kind='time'] .dtp-slots {
+    max-height: 236px;
+    padding-right: var(--space-1);
+    overflow: hidden auto;
+}
+
+.dtp-panel .dtp-slot {
+    height: 34px;
+    border: 1px solid var(--line);
+    background: var(--grey-50);
+    color: var(--grey-700);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+}
+
+.dtp-panel .dtp-slot:hover {
+    border-color: var(--grey-400);
+    background: var(--surface);
+}
+
+.dtp-panel .dtp-slot.is-selected {
+    border-color: var(--dtp-accent);
+    background: var(--dtp-soft);
+    color: var(--dtp-accent);
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel .dtp-slot:disabled {
+    border-color: var(--line);
+    background: var(--grey-50);
+    color: var(--grey-500);
+    cursor: not-allowed;
+}
+
+.dtp-other {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    color: var(--grey-600);
+    font-weight: var(--weight-medium);
+}
+
+body[data-panel] .dtp-panel input.dtp-time-input {
+    width: auto;
+    min-height: 34px;
+    padding: 2px var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.dtp-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line-soft);
+}
+
+.dtp-summary {
+    flex: 1;
+    min-width: 0;
+    color: var(--grey-900);
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel .dtp-clear {
+    padding: var(--space-1) var(--space-2);
+    color: var(--grey-500);
+    font-weight: var(--weight-strong);
+}
+
+.dtp-panel :is(.dtp-day, .dtp-slot, .dtp-nav, .dtp-month, .dtp-month-choice, .dtp-today, .dtp-clear):focus-visible {
+    outline: 2px solid var(--dtp-accent);
+    outline-offset: 1px;
+}
+
+.dtp-panel.is-sheet[data-kind] .dtp-body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.dtp-panel.is-sheet[data-kind] .dtp-times {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.dtp-panel.is-sheet[data-kind='datetime-local'] .dtp-times {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line-soft);
+}
+
+/* The chosen moment and "Done" stay in reach while the sheet scrolls. */
+.dtp-panel.is-sheet .dtp-foot {
+    position: sticky;
+    bottom: -14px;
+    margin-bottom: calc(var(--space-3) * -1);
+    padding-bottom: var(--space-3);
+    background: var(--surface);
+}

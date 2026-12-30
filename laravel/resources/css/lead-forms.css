@@ -1,0 +1,404 @@
+/* =========================================================
+   WIDGET DESIGN STUDIO & LEAD FORMS CLEAN UI
+   ========================================================= */
+.ws-studio-layout {
+    display: grid;
+    grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+}
+
+.ws-design-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.ws-design-card {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--grey-50);
+    cursor: pointer;
+}
+
+.ws-design-card:has(input:checked) {
+    border-color: var(--color-accent, var(--theme-link));
+    background: var(--surface);
+    box-shadow: 0 0 0 1.5px var(--color-accent, var(--theme-link));
+}
+
+.ws-design-card:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent, var(--theme-link));
+    outline-offset: 2px;
+}
+
+.ws-design-swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.ws-design-name {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--grey-900);
+    line-height: 1.25;
+}
+
+.ws-color-box {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--grey-50);
+}
+
+.ws-color-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.ws-color-title {
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+    color: var(--grey-900);
+}
+
+.ws-color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.ws-color-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.ws-color-well {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    flex: 0 0 30px;
+    padding: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.ws-color-meta {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+}
+
+.ws-color-label {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--grey-900);
+    line-height: 1.25;
+}
+
+.ws-color-hex {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: var(--text-xs);
+    color: var(--grey-500);
+    text-transform: uppercase;
+}
+
+.ws-color-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.ws-color-status {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--success-text);
+}
+
+/* Single page or step by step, in the preview. */
+.ws-type-switch {
+    display: inline-flex;
+    justify-self: start;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+    padding: var(--space-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-box);
+    background: var(--grey-50);
+}
+
+.ws-type-switch label {
+    position: relative;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-small);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+}
+
+.ws-type-switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.ws-type-switch label:has(input:checked) {
+    background: var(--theme-btn-end);
+    color: var(--on-solid);
+}
+
+.ws-type-switch label:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent, var(--theme-link));
+    outline-offset: 2px;
+}
+
+.ws-canvas-pad {
+    padding: var(--space-6) var(--space-5);
+}
+
+.ws-code-box {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--grey-50);
+}
+
+.ws-code-snippet {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 8px;
+    background: var(--inverse);
+    color: var(--grey-500);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* The address above its button: next to each other they pushed the last action out of the table. */
+.lf-url-cell {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+}
+
+.lf-url-chip {
+    display: inline-block;
+    max-width: 156px;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--grey-50);
+    color: var(--grey-700);
+    font-size: var(--text-xs);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lf-type-cell small {
+    display: block;
+    margin-top: var(--space-1);
+    white-space: nowrap;
+}
+
+small > .ws-design-swatch {
+    width: 9px;
+    height: 9px;
+    margin-inline-end: var(--space-1);
+}
+
+.lf-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 264px;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.lf-editor-section {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--grey-50);
+}
+
+.lf-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.lf-step-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+    color: var(--grey-900);
+}
+
+/* ---- Single page or wizard ---- */
+.lf-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--space-2);
+}
+
+.lf-type-card {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.lf-type-card:has(input:checked) {
+    border-color: var(--color-accent, var(--theme-link));
+    box-shadow: 0 0 0 1.5px var(--color-accent, var(--theme-link));
+}
+
+.lf-type-card:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent, var(--theme-link));
+    outline-offset: 2px;
+}
+
+.lf-type-card svg {
+    width: 62px;
+    fill: none;
+    stroke: var(--grey-500);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.lf-type-card .lf-type-accent {
+    stroke: var(--color-accent, var(--theme-btn-end));
+    stroke-width: 4;
+}
+
+.lf-type-card strong,
+.lf-type-card small {
+    display: block;
+}
+
+.lf-type-card strong {
+    color: var(--grey-900);
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+}
+
+/* ---- Steps of a wizard between its fields ---- */
+.lf-step-row {
+    display: grid;
+    grid-template-columns: auto minmax(120px, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--color-accent, var(--theme-btn-end)) 10%, var(--surface));
+}
+
+.lf-step-row[hidden],
+.lf-field-step[hidden] {
+    display: none;
+}
+
+.lf-step-no {
+    color: var(--grey-900);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+}
+
+.lf-step-row > small {
+    grid-column: 1 / -1;
+}
+
+.lf-step-last > small {
+    grid-column: auto;
+}
+
+.lf-field-step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+}
+
+.lf-field-step select {
+    width: auto;
+    max-width: 190px;
+}
+
+.lf-published-step {
+    margin: var(--space-3) 0 var(--space-1);
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+}
+
+.lf-step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--theme-btn-end);
+    color: var(--on-solid);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+}
+
+@media (width <= 960px) {
+    .ws-studio-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (width <= 640px) {
+    .ws-color-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lf-step-row {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .lf-step-row > .row,
+    .lf-step-last > small {
+        grid-column: 1 / -1;
+    }
+}

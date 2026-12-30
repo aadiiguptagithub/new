@@ -1,0 +1,75 @@
+ATELIER BOQ - PRIVATE HOSTINGER DEPLOYMENT CANDIDATE
+
+Website: https://crm.classifymarketing.com/
+Client company admin: https://crm.classifymarketing.com/app/login
+SaaS owner admin: https://crm.classifymarketing.com/saas-admin/login
+Public questionnaires, widgets and shared quotations: /forms/...
+One application and database; multiple tenant companies and separate panel guards.
+
+UPLOAD AND DATABASE
+1. Create a PHP website for crm.classifymarketing.com in hPanel and enable HTTPS.
+2. Extract the ZIP CONTENTS into the private parent of the site's public_html:
+     private-app/              Laravel, vendor, .env, SQL and private files
+     public_html/              public index.php and built assets only
+     hostinger-preflight.php   CLI-only verification
+   private-app must be OUTSIDE every public document root. Do not upload the ZIP
+   or SQL inside public_html. Keep this package private: it contains customer
+   data, account hashes, private documents and the existing encryption key.
+3. Create a NEW EMPTY database/user in hPanel. Import
+   private-app/database/existing-data.sql through phpMyAdmin or SSH.
+   This is an existing-data migration, not a fresh installation. Stop on import
+   errors. Do not reset the original database, rerun seeds or create new default accounts.
+4. Privately edit private-app/.env with the hosting DB name/user/password.
+   Preserve APP_KEY exactly; key:generate would break imported encrypted values.
+   SINGLE_HOST and all *_HOST values stay crm.classifymarketing.com.
+   APP_ENV=production; APP_DEBUG=false; SESSION_SECURE_COOKIE=true.
+5. Use PHP 8.4+ and required extensions. Set real Linux server paths for
+   BOQ_CHROMIUM_BINARY, COMPANY_SCAN_EXECUTABLE and COMPANY_SCAN_DEFINITIONS.
+   Enable proc_open if the hosting account permits it. Ensure storage and
+   bootstrap/cache are writable by PHP; do not chmod the whole application 777.
+6. From the package parent via SSH, using the account's PHP 8.4 binary:
+     php hostinger-preflight.php
+     cd private-app
+     php artisan migrate:status
+     php artisan migrate --force
+     php artisan config:cache
+     php artisan route:cache
+     php artisan view:cache
+   Production dependencies and built assets are included. npm is not needed.
+7. Review imported pending jobs/outbox entries BEFORE starting queues. Configure
+   and verify real SMTP in SaaS settings and the exact permitted endpoint in
+   PLATFORM_SMTP_ALLOWED_ENDPOINTS. Rebuild config cache after .env changes.
+   Outbound mail is not configured as a working production service by this ZIP.
+   Update published form allowed-origins to https://crm.classifymarketing.com.
+8. Add one custom hPanel cron every minute using absolute paths:
+     cd /YOUR/PRIVATE/PATH/private-app && /PHP84/PATH/php artisan schedule:run
+   Keep QUEUE_SCHEDULED_WORKER=true for the built-in database worker.
+   Do not add a separate queue:work cron. If using a supervised worker instead,
+   disable the scheduled worker and refresh the configuration cache first.
+   Check CLI proc_open, host runtime limits and failed jobs privately.
+9. Use existing account passwords and MFA. No default password is created.
+10. After a verified import and separate private/offsite backup, remove the SQL
+    export and ZIP from the hosting account. Keep private application files private.
+
+RELEASE CHECKS STILL REQUIRED ON HOSTINGER
+Hostinger Web/Cloud uses MariaDB. This snapshot was restore-tested on local
+MySQL 8.4 only. Actual MariaDB import, FKs/checks/generated queue keys, billing
+transactions and concurrency remain unverified. Do not remove constraints to import.
+PDFs require a working Linux Chromium renderer; scanning requires ClamAV with
+fresh signatures. Availability on this specific hosting account is unverified.
+If these cannot run, use compatible VPS hosting or approve a renderer/scanner
+adaptation. The app does not silently bypass scanning or simulate PDF success.
+
+Verify HTTPS, both logins/MFA/password reset, client-versus-SaaS access boundaries,
+company A versus company B isolation, lead/call/visit/BOQ/quotation/revision flow,
+real PDF/email delivery, public form answers, scanning/quarantine, backups/restore,
+CSRF/CSP/private-path protection, scheduler/queue processing and capacity testing.
+Existing Day 7 hosting/load/recovery gates are still pending. A legacy membership
+test's invalid homepage-query assertion also currently expects 422 and receives 200.
+This package is not a full production/security certification or an executed deployment.
+Razorpay and Meta remain disabled/deferred.
+
+COOKIE AND ORIGIN MODEL
+Guards/providers/brokers and tenant policies remain distinct. Cookies have separate
+names and /app versus /saas-admin paths. All surfaces share a browser origin;
+path separation is not cross-origin isolation. Preserve escaping and privileged MFA.

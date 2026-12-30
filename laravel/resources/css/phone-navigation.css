@@ -1,0 +1,234 @@
+/* The side menu as a phone sees it: the same menu in a drawer from the left. */
+body[data-panel] .drawer.mobile-navigation {
+    inset: 0 auto 0 0;
+    width: min(300px, 86vw);
+    border-right: 1px solid var(--line);
+    border-left: 0;
+    background: var(--side);
+}
+
+body[data-panel] .mobile-navigation .drawer-heading {
+    align-items: center;
+    min-height: var(--header-height);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--side);
+}
+
+/* The logo is the title; its words stay for screen readers. */
+.mobile-navigation .drawer-heading h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.mobile-navigation .brand {
+    height: 44px;
+    min-width: 0;
+}
+
+.mobile-navigation .brand.brand-has-photo {
+    width: 170px;
+}
+
+.mobile-navigation .brand-full-logo {
+    object-fit: contain;
+    object-position: left center;
+}
+
+.mobile-navigation .brand-mark {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-box);
+    background: var(--theme-btn-end);
+    color: var(--theme-on-primary);
+}
+
+.mobile-navigation .brand-name {
+    color: var(--sb-brand-ink);
+    font-size: var(--text-lg);
+    line-height: 1.2;
+}
+
+.mobile-navigation .brand small {
+    color: var(--sb-brand-sub);
+    font-size: var(--text-xs);
+}
+
+body[data-panel] .mobile-navigation .drawer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    background: var(--side);
+    scrollbar-color: var(--grey-300) transparent;
+    scrollbar-width: thin;
+}
+
+body[data-panel] .mobile-navigation .navigation {
+    gap: 2px;
+    padding: 10px 10px 14px;
+    overflow: visible;
+}
+
+body[data-panel] .mobile-navigation :is(.nav-top-links, .nav-categories, .nav-quick-links) {
+    gap: 2px;
+}
+
+body[data-panel] .mobile-navigation .nav-heading {
+    margin: 14px 12px 6px;
+    font-size: 10px;
+}
+
+/* Rows as low as in a phone app, still high enough for a thumb. The dots of the tree keep their distance to the
+   names: the spaces of a phone are smaller than those the tree was drawn with. */
+body[data-panel] .mobile-navigation :is(.nav-link, .nav-category-toggle) {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+body[data-panel] .mobile-navigation .nav-tree {
+    gap: 2px;
+    margin: 2px 0 6px 20px;
+}
+
+body[data-panel] .mobile-navigation .nav-tree .nav-link {
+    min-height: 36px;
+    padding: 4px 12px 4px 32px;
+    font-size: 12.5px;
+}
+
+body[data-panel] .mobile-account-actions {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--side);
+}
+
+/* The phone's bottom menu: components/bottom-nav.blade.php */
+.bottom-nav {
+    display: none;
+}
+
+@media screen and (width <= 760px) {
+    .bottom-nav {
+        position: fixed;
+        z-index: 30;
+        inset: auto 0 0;
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        height: calc(var(--bottom-nav) + env(safe-area-inset-bottom));
+        padding: 0 var(--space-1) env(safe-area-inset-bottom);
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 -4px 18px rgb(var(--shade) / 8%);
+    }
+
+    .bottom-nav-link {
+        position: relative;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 3px;
+        min-width: 0;
+        color: var(--grey-600);
+        font-size: 11px;
+        font-weight: var(--weight-medium);
+        line-height: 1.2;
+        text-decoration: none;
+    }
+
+    .bottom-nav-icon {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+    }
+
+    .bottom-nav-icon > .icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .bottom-nav-name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .bottom-nav-link[aria-current='page'] {
+        color: var(--theme-link);
+        font-weight: var(--weight-strong);
+    }
+
+    .bottom-nav-link[aria-current='page']:not(.is-centre)::before {
+        position: absolute;
+        top: -1px;
+        width: 28px;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+        background: var(--theme-link);
+        content: '';
+    }
+
+    /* The middle one is a circle that stands a little above the bar. */
+    .bottom-nav-link.is-centre {
+        align-content: end;
+        padding-bottom: 9px;
+    }
+
+    .bottom-nav-link.is-centre .bottom-nav-icon {
+        position: absolute;
+        top: -20px;
+        width: 54px;
+        height: 54px;
+        border: 4px solid var(--page);
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--theme-btn-start), var(--theme-btn-end));
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--theme-btn-end) 34%, transparent);
+        color: var(--on-solid);
+    }
+
+    .bottom-nav-link.is-centre .bottom-nav-icon > .icon {
+        width: 23px;
+        height: 23px;
+    }
+
+    .bottom-nav-link[data-navigation-pending] {
+        opacity: 0.6;
+    }
+
+    /* The end of a page stays above the menu and its circle, whatever room a panel gives its pages otherwise. */
+    body[data-panel] #main {
+        padding-bottom: calc(var(--bottom-nav) + 36px + env(safe-area-inset-bottom));
+    }
+
+    /* Aura stands above the menu. */
+    .aura-bot {
+        right: var(--space-3);
+        bottom: calc(var(--bottom-nav) + var(--space-3) + env(safe-area-inset-bottom));
+        width: 46px;
+        height: 46px;
+    }
+
+    body[data-panel]:has(.aura-bot):not(:has(.wa-inbox:not([data-solo]))) #main {
+        padding-bottom: calc(var(--bottom-nav) + 46px + var(--space-6) + env(safe-area-inset-bottom));
+    }
+
+    /* While someone types, the keyboard needs the room. */
+    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) :is(.bottom-nav, .aura-bot) {
+        visibility: hidden;
+    }
+}

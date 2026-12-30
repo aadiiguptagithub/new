@@ -1,0 +1,330 @@
+/* =========================================================
+   ACCOUNT & BILLING (MY WORKSPACES, PLAN & BILLING, SECURITY)
+   ========================================================= */
+.ab-workspace-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.ab-workspace-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.ab-gateway-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--grey-50);
+}
+
+.ab-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: var(--space-5);
+    align-items: stretch;
+}
+
+.ab-plan-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ab-plan-card.is-featured {
+    border-color: var(--card-accent, var(--theme-link, var(--info)));
+    background: var(--surface);
+    box-shadow: 0 12px 30px rgb(var(--shade) / 7%);
+}
+
+.ab-plan-card.is-current {
+    border-color: var(--success-line);
+    background: var(--grey-50);
+}
+
+.ab-plan-top {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.ab-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.ab-plan-name {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-strong);
+    color: var(--grey-900);
+}
+
+.ab-plan-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+}
+
+.ab-plan-price {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-strong);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--grey-900);
+}
+
+.ab-plan-period {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--grey-500);
+}
+
+.ab-plan-annual {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    color: var(--card-accent, var(--theme-link, var(--info-text)));
+}
+
+.ab-plan-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.48;
+    color: var(--grey-600);
+}
+
+.ab-plan-features {
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--grey-900);
+}
+
+.ab-plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.ab-plan-features .icon {
+    flex: 0 0 16px;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-top: 2px;
+    color: var(--success-text);
+}
+
+.ab-plan-features .is-off,
+.ab-plan-features .is-off .icon {
+    color: var(--grey-500);
+}
+
+.ab-plan-foot {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+}
+
+.ab-plan-current-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 10px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+}
+
+.ab-plan-cta {
+    width: 100%;
+    justify-content: center;
+}
+
+.ab-session-box {
+    padding: var(--space-4) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--grey-50);
+}
+
+.ab-account-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.admin-devices, .admin-device {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.admin-device {
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--grey-900);
+    overflow-wrap: anywhere;
+}
+
+.admin-device.is-current {
+    border-color: var(--teal-line);
+    background: var(--success-bg);
+}
+
+.admin-device-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.admin-device-title > span {
+    border-radius: 30px;
+    background: var(--success-bg-strong);
+    color: var(--teal-text);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+}
+
+.admin-device small { color: var(--grey-600); line-height: 1.45; }
+.admin-device form { margin-top: var(--space-1); }
+.admin-device .button { white-space: normal; }
+.studio-access:has(.admin-devices) .auth-content { overflow-y: auto; align-items: safe center; }
+.studio-access:has(.admin-devices) .studio-title h1 { font-size: clamp(24px, 2vw, 34px); }
+.studio-access .admin-device { padding: var(--space-3); gap: 3px; }
+.studio-access .admin-device .button { width: 100%; min-height: var(--control-height); }
+
+/* Bank transfer payment in Plan & Billing. */
+.ab-gateway-banner.is-pending {
+    border-color: var(--warning-line);
+    background: var(--warning-bg);
+}
+
+.ab-bank-pay {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.ab-bank-steps {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--grey-600);
+}
+
+.ab-bank-details {
+    display: grid;
+    margin: 0;
+    padding: 2px var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--grey-50);
+}
+
+.ab-bank-details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ab-bank-details > div:last-child {
+    border-bottom: 0;
+}
+
+.ab-bank-details dt {
+    flex: 0 0 auto;
+    font-size: var(--text-xs);
+    color: var(--grey-600);
+}
+
+.ab-bank-details dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.ab-bank-copy {
+    padding: 3px var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    font: inherit;
+    font-size: var(--text-xs);
+    color: var(--grey-700);
+    cursor: pointer;
+}
+
+.ab-bank-copy:hover {
+    border-color: var(--grey-400);
+}
+
+.ab-bank-note {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 10px;
+    background: var(--grey-100);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ab-bank-or {
+    margin: 0;
+    font-weight: var(--weight-strong);
+}
+
+.ab-bank-reason {
+    display: block;
+    margin-top: var(--space-1);
+    max-width: 260px;
+    white-space: normal;
+}

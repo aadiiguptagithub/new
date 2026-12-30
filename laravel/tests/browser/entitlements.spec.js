@@ -1,0 +1,52 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { reportPath } from '../../scripts/report-path.mjs';
+
+test('S02 real owner plan limits, trial, suspend and resume flow preserves accessible responsive UI', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const account = JSON.parse(readFileSync('../.tools/day01-browser.json', 'utf8')).platform;
+    const base = 'http://admin.atelier.test:18080';
+    await page.goto(`${base}/login`);
+    await page.getByLabel('Email address').fill(account.email);
+    await page.getByLabel('Password', { exact: true }).fill(account.password);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await page.goto(`${base}/plans`);
+    await page.getByRole('button', { name: 'New plan', exact: true }).click();
+    const editor = page.getByRole('dialog', { name: 'New plan', exact: true });
+    const name = `Browser limits ${Date.now()}`;
+    await editor.getByLabel('Plan name', { exact: true }).fill(name);
+    await editor.getByLabel('Plan code', { exact: true }).fill(`browser-${Date.now()}`);
+    await editor.getByLabel('Monthly price (₹)', { exact: true }).fill('100.00');
+    await editor.getByLabel('Yearly price (₹)', { exact: true }).fill('1000.00');
+    await editor.getByLabel('Team seats', { exact: true }).fill('3');
+    await editor.getByLabel('Projects', { exact: true }).fill('3');
+    await editor.getByLabel('Storage (GB)', { exact: true }).fill('1');
+    await editor.getByRole('button', { name: 'Create plan', exact: true }).click();
+    await page.getByRole('button', { name: 'Publish latest draft', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Publish latest draft' }).getByRole('button', { name: 'Publish pricing', exact: true }).click();
+    await page.goto(`${base}/subscriptions`);
+    await page.getByRole('button', { name: 'Start company trial', exact: true }).click();
+    const trial = page.getByRole('dialog', { name: 'Start company trial', exact: true });
+    await trial.getByLabel('Company workspace', { exact: true }).selectOption({ label: 'Browser Studio A' });
+    await trial.getByLabel('Published plan', { exact: true }).selectOption({ label: name });
+    await trial.getByRole('button', { name: 'Start trial', exact: true }).click();
+    const row = page.getByRole('row').filter({ hasText: 'Browser Studio A' });
+    await expect(row).toContainText('Trial');
+    await expect(row).toContainText('3 seats');
+    await row.getByRole('button', { name: 'Suspend access', exact: true }).click();
+    await expect(row).toContainText('Suspended');
+    await row.getByRole('button', { name: 'Resume access', exact: true }).click();
+    await expect(row).toContainText('Trial');
+    const layouts = [];
+    for (const width of [1440, 768, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        layouts.push({ width, overflow: false, axeViolations: 0 });
+        await page.screenshot({ path: reportPath(`subscriptions-${width}.png`), fullPage: true });
+    }
+    expect(errors).toEqual([]);
+    writeFileSync(reportPath('subscription-browser-flow.json'), JSON.stringify({ steps:['Verified owner','Create plan with limits','Publish version','Start real trial','Suspend','Resume'],layouts,consoleErrors:errors,paidActivation:'Not exposed or simulated' },null,2));
+});

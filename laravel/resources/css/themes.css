@@ -1,0 +1,320 @@
+/* Every colour of both panels. A theme is a handful of values; all other colours are mixed from them below.
+   To add a theme: a case in app/Domain/Tenancy/ClientTheme.php and one block in part 4 (a dark one also in the list of part 2).
+
+   --theme-btn-*      buttons and other filled areas (white text sits on them)
+   --theme-link       the studio colour as text, icon or line on a card
+   --theme-soft       its quiet background
+   --page, --surface  behind the cards, and the cards
+   --side, --side-ink the menu
+   --grey-50 … 900    from a quiet background to the darkest text; in a dark theme the scale is turned round
+   --success, --warning, --orange, --danger, --info, --teal, --violet, --pink
+                      the filled colour; with -text, -line, -bg and -bg-strong for text, border and background */
+
+/* 1. Light: also for pages outside the panels, and for paper (a quotation stays white in a dark theme). */
+:root,
+.quotation-document {
+    color-scheme: light;
+
+    --shade: 15 23 42; /* shadows */
+    --on-solid: #fff; /* text on a filled colour */
+
+    /* Filled shapes with white text or a white icon on them: each has at least 4.5:1. */
+    --fill-success: #047857;
+    --fill-warning: #b45309;
+    --fill-orange: #c2410c;
+    --fill-danger: #dc2626;
+    --fill-info: #2563eb;
+    --fill-cyan: #0e7490;
+    --fill-teal: #0f766e;
+    --fill-violet: #7c3aed;
+    --fill-grey: #556377;
+
+    /* WhatsApp keeps its own green. */
+    --whatsapp: #128c4b;
+    --inverse: #1e293b; /* dark boxes with white text */
+    --page: #f5f7fa;
+    --surface: #fff;
+    --surface-raised: #fff; /* menus and popups */
+    --grey-50: #f8fafc;
+    --grey-100: #f1f5f9;
+    --grey-200: #e2e8f0;
+    --grey-300: #cbd5e1;
+    --grey-400: #94a3b8;
+    --grey-500: #5b6b82;
+    --grey-600: #475569;
+    --grey-700: #334155;
+    --grey-800: #1e293b;
+    --grey-900: #0f172a;
+    --success: #059669;
+    --success-text: #047857;
+    --success-line: #a7f3d0;
+    --success-bg: #ecfdf5;
+    --success-bg-strong: #d1fae5;
+    --teal: #0d9488;
+    --teal-text: #0f766e;
+    --teal-line: #99f6e4;
+    --teal-bg: #f0fdfa;
+    --teal-bg-strong: #ccfbf1;
+    --warning: #d97706;
+    --warning-text: #855700;
+    --warning-line: #fcd980;
+    --warning-bg: #fffbeb;
+    --warning-bg-strong: #fef3c7;
+    --orange: #ea580c;
+    --orange-text: #9a3412;
+    --orange-line: #fed7aa;
+    --orange-bg: #fff7ed;
+    --orange-bg-strong: #ffedd5;
+    --danger: #dc2626;
+    --danger-text: #b91c1c;
+    --danger-line: #fecaca;
+    --danger-bg: #fef2f2;
+    --danger-bg-strong: #fee2e2;
+    --info: #2563eb;
+    --info-text: #1d4ed8;
+    --info-line: #bfdbfe;
+    --info-bg: #eff6ff;
+    --info-bg-strong: #dbeafe;
+    --violet: #9333ea;
+    --violet-text: #7e22ce;
+    --violet-line: #e9d5ff;
+    --violet-bg: #faf5ff;
+    --violet-bg-strong: #f3e8ff;
+    --pink: #db2777;
+    --pink-text: #be185d;
+    --pink-line: #fbcfe8;
+    --pink-bg: #fdf2f8;
+    --pink-bg-strong: #fce7f3;
+
+    /* Numbers, alerts and charts: the same in every theme. */
+    --tone-blue: #3b82f6;
+    --tone-amber: #f59e0b;
+    --tone-green: #10b981;
+    --tone-rose: #e11d48;
+    --tone-orange: #ea580c;
+    --tone-teal: #0d9488;
+}
+
+:root {
+    /* Outside the panels (sign-in, public pages) nothing sets a studio theme. */
+    --color-ink: #101827;
+    --color-muted: #536071;
+    --color-line: #e7e5e3;
+    --color-bg: #faf8f6;
+    --color-white: var(--surface);
+    --color-brand: #b94308;
+    --color-accent: #e96508;
+    --color-brand-hover: #a33e00;
+    --color-soft: #fff0e4;
+    --color-danger: var(--danger-text);
+    --color-success: var(--success-text);
+    --line: var(--color-line);
+    --line-soft: var(--grey-100);
+    --line-strong: var(--grey-300);
+    --theme-link: var(--color-brand);
+    --theme-link-strong: var(--color-brand-hover);
+}
+
+.quotation-document {
+    --theme-ink: #111827;
+    --theme-muted: #525d70;
+    --theme-link: var(--theme-btn-end);
+    --theme-link-strong: var(--theme-primary);
+    --theme-icon: var(--theme-btn-end);
+    --theme-soft: color-mix(in srgb, var(--theme-btn-end) 9%, #fff);
+}
+
+/* 2. What all dark themes share. */
+:is(body[data-panel], .theme-choice):is(
+    [data-client-theme='midnight'], [data-theme-preset='midnight'],
+    [data-client-theme='carbon'], [data-theme-preset='carbon'],
+    [data-client-theme='forest-night'], [data-theme-preset='forest-night'],
+    [data-client-theme='aubergine'], [data-theme-preset='aubergine'],
+    [data-client-theme='ember'], [data-theme-preset='ember'],
+    [data-client-theme='deep-sea'], [data-theme-preset='deep-sea']
+) {
+    color-scheme: dark;
+
+    --shade: 0 0 0;
+    --inverse: color-mix(in srgb, var(--theme-ink) 16%, var(--surface));
+    --surface-raised: color-mix(in srgb, var(--theme-ink) 4%, var(--surface));
+    --theme-soft: color-mix(in srgb, var(--theme-btn-start) 20%, var(--surface));
+    --theme-icon: var(--theme-link);
+    --theme-link-strong: color-mix(in srgb, var(--theme-link) 70%, #fff);
+    --grey-50: color-mix(in srgb, var(--theme-ink) 4%, var(--surface));
+    --grey-100: color-mix(in srgb, var(--theme-ink) 8%, var(--surface));
+    --grey-200: color-mix(in srgb, var(--theme-ink) 14%, var(--surface));
+    --grey-300: color-mix(in srgb, var(--theme-ink) 24%, var(--surface));
+    --grey-400: color-mix(in srgb, var(--theme-ink) 46%, var(--surface));
+    --grey-500: color-mix(in srgb, var(--theme-ink) 66%, var(--surface));
+    --grey-600: color-mix(in srgb, var(--theme-ink) 75%, var(--surface));
+    --grey-700: color-mix(in srgb, var(--theme-ink) 84%, var(--surface));
+    --grey-800: color-mix(in srgb, var(--theme-ink) 93%, var(--surface));
+    --grey-900: var(--theme-ink);
+    --success-text: #6ee7b7;
+    --whatsapp: #3ddc84;
+    --success-line: color-mix(in srgb, #10b981 42%, var(--surface));
+    --success-bg: color-mix(in srgb, #10b981 13%, var(--surface));
+    --success-bg-strong: color-mix(in srgb, #10b981 22%, var(--surface));
+    --teal-text: #5eead4;
+    --teal-line: color-mix(in srgb, #14b8a6 42%, var(--surface));
+    --teal-bg: color-mix(in srgb, #14b8a6 13%, var(--surface));
+    --teal-bg-strong: color-mix(in srgb, #14b8a6 22%, var(--surface));
+    --warning-text: #fcd34d;
+    --warning-line: color-mix(in srgb, #eab308 42%, var(--surface));
+    --warning-bg: color-mix(in srgb, #eab308 12%, var(--surface));
+    --warning-bg-strong: color-mix(in srgb, #eab308 21%, var(--surface));
+    --orange-text: #fdba74;
+    --orange-line: color-mix(in srgb, #f97316 42%, var(--surface));
+    --orange-bg: color-mix(in srgb, #f97316 13%, var(--surface));
+    --orange-bg-strong: color-mix(in srgb, #f97316 22%, var(--surface));
+    --danger-text: #fca5a5;
+    --danger-line: color-mix(in srgb, #ef4444 46%, var(--surface));
+    --danger-bg: color-mix(in srgb, #ef4444 14%, var(--surface));
+    --danger-bg-strong: color-mix(in srgb, #ef4444 24%, var(--surface));
+    --info-text: #a5c8ff;
+    --info-line: color-mix(in srgb, #3b82f6 46%, var(--surface));
+    --info-bg: color-mix(in srgb, #3b82f6 14%, var(--surface));
+    --info-bg-strong: color-mix(in srgb, #3b82f6 24%, var(--surface));
+    --violet-text: #d8b4fe;
+    --violet-line: color-mix(in srgb, #a855f7 44%, var(--surface));
+    --violet-bg: color-mix(in srgb, #a855f7 14%, var(--surface));
+    --violet-bg-strong: color-mix(in srgb, #a855f7 24%, var(--surface));
+    --pink-text: #f9a8d4;
+    --pink-line: color-mix(in srgb, #ec4899 44%, var(--surface));
+    --pink-bg: color-mix(in srgb, #ec4899 14%, var(--surface));
+    --pink-bg-strong: color-mix(in srgb, #ec4899 24%, var(--surface));
+}
+
+/* The scroll bar of the window belongs to the page itself, not to the body. */
+:root:has(> body:is([data-client-theme='midnight'], [data-client-theme='carbon'], [data-client-theme='forest-night'], [data-client-theme='aubergine'], [data-client-theme='ember'], [data-client-theme='deep-sea'])) {
+    color-scheme: dark;
+}
+
+/* 3. The starting point of every theme: Indigo, also for an unknown value. */
+:where(body[data-panel], .theme-choice) {
+    --page: #f5f6fb;
+    --surface: #fff;
+    --theme-primary: #1e1b4b;
+    --theme-hover: #151338;
+    --theme-btn-start: #5850ec;
+    --theme-btn-end: #4338ca;
+    --theme-btn-hover: #3730a3;
+    --theme-on-primary: #fff;
+    --theme-ink: #111827;
+    --theme-muted: #525d70;
+    --theme-icon: #4f46e5;
+    --theme-soft: #eef2ff;
+    --theme-link: var(--theme-btn-end);
+    --theme-link-strong: var(--theme-primary);
+    --side: #fff;
+    --side-ink: #0f172a;
+    --side-accent: var(--theme-icon);
+    --side-active: var(--theme-soft);
+    --side-active-ink: var(--theme-link-strong);
+    --logo-plate: transparent; /* a dark menu puts the studio logo on a white plate */
+}
+
+/* 4. The themes. */
+
+/* Light */
+:is(body[data-panel][data-client-theme='cobalt'], .theme-choice[data-theme-preset='cobalt']) { --page: #f3f7fb; --theme-primary: #082f49; --theme-hover: #062338; --theme-btn-start: #0a78b8; --theme-btn-end: #0369a1; --theme-btn-hover: #075985; --theme-icon: #0369a1; --theme-soft: #e6f4fd; }
+:is(body[data-panel][data-client-theme='emerald'], .theme-choice[data-theme-preset='emerald']) { --page: #f3f8f6; --theme-primary: #022c22; --theme-hover: #01201a; --theme-btn-start: #05805a; --theme-btn-end: #047857; --theme-btn-hover: #065f46; --theme-icon: #047857; --theme-soft: #e6f7f0; }
+:is(body[data-panel][data-client-theme='amber'], .theme-choice[data-theme-preset='amber']) { --page: #faf7f4; --theme-primary: #431407; --theme-hover: #2f0e05; --theme-btn-start: #cf440e; --theme-btn-end: #c2410c; --theme-btn-hover: #9a3412; --theme-icon: #c2410c; --theme-soft: #fff1e7; }
+:is(body[data-panel][data-client-theme='crimson'], .theme-choice[data-theme-preset='crimson']) { --page: #faf6f7; --theme-primary: #4c0519; --theme-hover: #370312; --theme-btn-start: #d81b4a; --theme-btn-end: #be123c; --theme-btn-hover: #9f1239; --theme-icon: #be123c; --theme-soft: #fff0f3; }
+:is(body[data-panel][data-client-theme='slate'], .theme-choice[data-theme-preset='slate']) { --page: #f4f5f7; --theme-primary: #0f172a; --theme-hover: #0a101d; --theme-btn-start: #475569; --theme-btn-end: #334155; --theme-btn-hover: #1e293b; --theme-icon: #334155; --theme-soft: #e9edf3; }
+:is(body[data-panel][data-client-theme='lagoon'], .theme-choice[data-theme-preset='lagoon']) { --page: #f2f8f8; --theme-primary: #0b3b3a; --theme-hover: #082b2a; --theme-btn-start: #0f7f7a; --theme-btn-end: #0f766e; --theme-btn-hover: #115e59; --theme-icon: #0f766e; --theme-soft: #e0f4f1; }
+:is(body[data-panel][data-client-theme='sage'], .theme-choice[data-theme-preset='sage']) { --page: #f4f6f1; --theme-primary: #26382c; --theme-hover: #1b2920; --theme-btn-start: #5b7f63; --theme-btn-end: #4a6b52; --theme-btn-hover: #3b5742; --theme-icon: #4a6b52; --theme-soft: #e8f0e9; --theme-ink: #1c2620; --theme-muted: #55625a; }
+:is(body[data-panel][data-client-theme='sandstone'], .theme-choice[data-theme-preset='sandstone']) { --page: #f8f4ec; --theme-primary: #3d2b1a; --theme-hover: #2c1f12; --theme-btn-start: #97683a; --theme-btn-end: #84572b; --theme-btn-hover: #6b4622; --theme-icon: #84572b; --theme-soft: #f5eadb; --theme-ink: #2a2118; --theme-muted: #655a4e; }
+:is(body[data-panel][data-client-theme='lavender'], .theme-choice[data-theme-preset='lavender']) { --page: #f8f6fc; --theme-primary: #2e1f5e; --theme-hover: #211645; --theme-btn-start: #7c5fd6; --theme-btn-end: #6a4bc4; --theme-btn-hover: #563aa6; --theme-icon: #6a4bc4; --theme-soft: #f0ebfc; --theme-ink: #1d1830; --theme-muted: #5a5470; }
+:is(body[data-panel][data-client-theme='mulberry'], .theme-choice[data-theme-preset='mulberry']) { --page: #faf5f8; --theme-primary: #4a1036; --theme-hover: #360b27; --theme-btn-start: #a83279; --theme-btn-end: #942866; --theme-btn-hover: #7a1f54; --theme-icon: #942866; --theme-soft: #fbe9f3; --theme-ink: #28131f; --theme-muted: #6a5462; }
+
+/* Light with a dark menu */
+:is(body[data-panel][data-client-theme='harbor'], .theme-choice[data-theme-preset='harbor']) { --page: #f3f6fa; --theme-primary: #12233d; --theme-hover: #0c182b; --theme-btn-start: #2a62a6; --theme-btn-end: #1f5391; --theme-btn-hover: #174273; --theme-icon: #1f5391; --theme-soft: #e5eef8; --side: #12233d; --side-ink: #eef4fc; --side-accent: #9cc3f2; --side-active: color-mix(in srgb, var(--side-ink) 14%, var(--side)); --side-active-ink: var(--side-ink); --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='evergreen'], .theme-choice[data-theme-preset='evergreen']) { --page: #f4f7f5; --theme-primary: #14302a; --theme-hover: #0d211d; --theme-btn-start: #2f7d62; --theme-btn-end: #256b53; --theme-btn-hover: #1c5441; --theme-icon: #256b53; --theme-soft: #e3f1ec; --side: #14302a; --side-ink: #ecf6f2; --side-accent: #93d1b8; --side-active: color-mix(in srgb, var(--side-ink) 14%, var(--side)); --side-active-ink: var(--side-ink); --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='walnut'], .theme-choice[data-theme-preset='walnut']) { --page: #f8f5f2; --theme-primary: #3a2a22; --theme-hover: #291d17; --theme-btn-start: #a9563a; --theme-btn-end: #964a30; --theme-btn-hover: #7a3b26; --theme-icon: #964a30; --theme-soft: #f8eae3; --theme-ink: #261c17; --theme-muted: #66574e; --side: #2b211c; --side-ink: #f7efe9; --side-accent: #e5b39c; --side-active: color-mix(in srgb, var(--side-ink) 14%, var(--side)); --side-active-ink: var(--side-ink); --logo-plate: #fff; --logo-pad: 5px 8px; }
+
+/* Dark */
+:is(body[data-panel][data-client-theme='midnight'], .theme-choice[data-theme-preset='midnight']) { --page: #0d1424; --surface: #151e32; --theme-primary: #24449a; --theme-hover: #1b3478; --theme-btn-start: #3b6fd9; --theme-btn-end: #2f62cf; --theme-btn-hover: #2552b4; --theme-link: #8fb7ff; --theme-ink: #e8edf7; --theme-muted: #a3b2cc; --side: #101829; --side-ink: #e8edf7; --side-accent: #8fb7ff; --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='carbon'], .theme-choice[data-theme-preset='carbon']) { --page: #121214; --surface: #1c1c1f; --theme-primary: #3b404b; --theme-hover: #2d313a; --theme-btn-start: #6b7280; --theme-btn-end: #5b6270; --theme-btn-hover: #4a505c; --theme-link: #cdd3df; --theme-ink: #ededf0; --theme-muted: #ababb4; --side: #17171a; --side-ink: #ededf0; --side-accent: #cdd3df; --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='forest-night'], .theme-choice[data-theme-preset='forest-night']) { --page: #0d1613; --surface: #15211c; --theme-primary: #17503c; --theme-hover: #113d2e; --theme-btn-start: #29825f; --theme-btn-end: #24795a; --theme-btn-hover: #1c6349; --theme-link: #82d8b3; --theme-ink: #e6f0eb; --theme-muted: #a1b7ac; --side: #101b17; --side-ink: #e6f0eb; --side-accent: #82d8b3; --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='deep-sea'], .theme-choice[data-theme-preset='deep-sea']) { --page: #0a1619; --surface: #112327; --theme-primary: #0f4f5a; --theme-hover: #0b3c45; --theme-btn-start: #1b7d8d; --theme-btn-end: #177382; --theme-btn-hover: #115d6a; --theme-link: #7fd6e3; --theme-ink: #e4f1f3; --theme-muted: #9cb7bc; --side: #0d1c20; --side-ink: #e4f1f3; --side-accent: #7fd6e3; --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='aubergine'], .theme-choice[data-theme-preset='aubergine']) { --page: #150f1d; --surface: #20172b; --theme-primary: #4c2d85; --theme-hover: #3a2267; --theme-btn-start: #8a5fd0; --theme-btn-end: #7a4fc2; --theme-btn-hover: #653da8; --theme-link: #cbb0ff; --theme-ink: #f0eaf7; --theme-muted: #b8aac8; --side: #1a1224; --side-ink: #f0eaf7; --side-accent: #cbb0ff; --logo-plate: #fff; --logo-pad: 5px 8px; }
+:is(body[data-panel][data-client-theme='ember'], .theme-choice[data-theme-preset='ember']) { --page: #16110d; --surface: #221a15; --theme-primary: #6b3510; --theme-hover: #52280b; --theme-btn-start: #b25b1c; --theme-btn-end: #a85417; --theme-btn-hover: #8b4411; --theme-link: #f3b581; --theme-ink: #f5ede6; --theme-muted: #c1ae9f; --side: #1b1511; --side-ink: #f5ede6; --side-accent: #f3b581; --logo-plate: #fff; --logo-pad: 5px 8px; }
+
+/* Custom: every value comes from the one colour the studio picked. */
+:is(body[data-panel][data-client-theme='custom'], .theme-choice[data-theme-preset='custom']) {
+    --page: color-mix(in srgb, var(--theme-custom, #4f46e5) 3%, #f5f7fa);
+    --theme-primary: color-mix(in srgb, var(--theme-custom, #4f46e5) 38%, #0b1020);
+    --theme-hover: color-mix(in srgb, var(--theme-custom, #4f46e5) 26%, #070b16);
+    --theme-btn-start: color-mix(in srgb, var(--theme-custom, #4f46e5) 90%, #fff);
+    --theme-btn-end: var(--theme-custom, #4f46e5);
+    --theme-btn-hover: color-mix(in srgb, var(--theme-custom, #4f46e5) 80%, #000);
+    --theme-icon: var(--theme-custom, #4f46e5);
+    --theme-soft: color-mix(in srgb, var(--theme-custom, #4f46e5) 9%, #fff);
+}
+
+/* 5. The names the page styles use, mixed from the theme. */
+:is(body[data-panel], .theme-choice) {
+    --theme-accent: var(--theme-icon);
+    --theme-border: color-mix(in srgb, var(--theme-icon) 24%, var(--surface));
+    --color-ink: var(--theme-ink);
+    --color-muted: var(--theme-muted);
+    --color-line: color-mix(in srgb, var(--theme-icon) 9%, var(--grey-200));
+    --color-bg: var(--page);
+    --color-white: var(--surface);
+    --color-surface: var(--surface);
+    --color-brand: var(--theme-btn-end);
+    --color-brand-hover: var(--theme-btn-hover);
+    --color-accent: var(--theme-accent);
+    --color-soft: var(--theme-soft);
+    --color-danger: var(--danger-text);
+    --color-success: var(--success-text);
+    --line: var(--color-line);
+    --line-soft: color-mix(in srgb, var(--theme-icon) 5%, var(--grey-100));
+    --line-strong: color-mix(in srgb, var(--theme-icon) 12%, var(--grey-300));
+    --panel-brand: var(--theme-btn-end);
+    --panel-accent: var(--theme-accent);
+    --panel-soft: var(--theme-soft);
+    --panel-canvas: var(--page);
+    --panel-surface: var(--surface);
+    --panel-subtle: color-mix(in srgb, var(--theme-soft) 30%, var(--grey-50));
+    --panel-border: var(--color-line);
+    --panel-input-border: color-mix(in srgb, var(--theme-icon) 14%, var(--grey-300));
+    --panel-hover-border: color-mix(in srgb, var(--theme-icon) 46%, var(--grey-400));
+    --panel-shadow: 0 3px 12px rgb(var(--shade) / 5%);
+    --panel-icon-shadow: 0 1px 2px rgb(var(--shade) / 12%);
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--theme-icon) 24%, transparent);
+    --table-head: color-mix(in srgb, var(--theme-soft) 42%, var(--grey-50));
+    --table-head-ink: color-mix(in srgb, var(--theme-ink) 72%, var(--grey-500));
+    --row-hover: color-mix(in srgb, var(--theme-soft) 38%, var(--surface));
+    --row-selected: color-mix(in srgb, var(--theme-soft) 78%, var(--surface));
+}
+
+/* The menu mixes its own greys: it may be dark while the page is light. */
+body[data-panel] :is(.sidebar, .mobile-navigation) {
+    --surface: var(--side);
+    --surface-raised: var(--side);
+    --theme-ink: var(--side-ink);
+    --theme-icon: var(--side-accent);
+    --theme-link: var(--side-accent);
+    --grey-50: color-mix(in srgb, var(--side-ink) 4%, var(--side));
+    --grey-100: color-mix(in srgb, var(--side-ink) 7%, var(--side));
+    --grey-200: color-mix(in srgb, var(--side-ink) 12%, var(--side));
+    --grey-300: color-mix(in srgb, var(--side-ink) 22%, var(--side));
+    --grey-400: color-mix(in srgb, var(--side-ink) 42%, var(--side));
+    --grey-500: color-mix(in srgb, var(--side-ink) 68%, var(--side));
+    --grey-600: color-mix(in srgb, var(--side-ink) 76%, var(--side));
+    --grey-700: color-mix(in srgb, var(--side-ink) 84%, var(--side));
+    --grey-800: color-mix(in srgb, var(--side-ink) 93%, var(--side));
+    --grey-900: var(--side-ink);
+    --theme-muted: var(--grey-500);
+    --color-ink: var(--side-ink);
+    --color-muted: var(--grey-500);
+    --color-line: var(--grey-200);
+    --color-soft: var(--grey-100);
+    --line: var(--grey-200);
+    --panel-surface: var(--side);
+    --panel-subtle: var(--grey-100);
+    --panel-border: var(--grey-200);
+}

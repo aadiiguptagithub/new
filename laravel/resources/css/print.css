@@ -1,0 +1,48 @@
+@media print {
+    .sidebar, .topbar, .button, .aura-bot, dialog, .context-switch {
+    display: none;
+}
+
+    .shell, .auth-page {
+    display: block;
+}
+
+    .content {
+    padding: 0;
+    max-width: none;
+}
+
+    .card {
+    break-inside: avoid;
+    box-shadow: none;
+}
+
+    .table-scroll {
+    overflow: visible;
+}
+
+    table {
+    min-width: 0;
+}
+
+    body {
+    background: white;
+    color: black;
+}
+
+    a {
+    color: black;
+}
+}
+
+@media print {
+    body:has(.sales-quote-document) :is(.workspace-header, .page-heading),
+    body:has(.sales-quote-document) #main > .stack > :not(.sales-quotation-preview, .sales-quote-document),
+    .sales-quotation-facts {
+        display: none;
+    }
+
+    .sales-quotation-preview {
+        display: block;
+    }
+}

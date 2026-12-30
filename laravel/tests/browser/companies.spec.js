@@ -1,0 +1,91 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { reportPath } from '../../scripts/report-path.mjs';
+
+async function signIn(page, base, email, password) {
+    await page.goto(`${base}/login`);
+    await page.getByLabel('Email address').fill(email);
+    await page.getByLabel('Password', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+}
+
+test('Day 2 creates a company, delivers owner setup, starts a trial and revokes suspended access', async ({ page, context }) => {
+    test.setTimeout(120000);
+    const platform = 'http://admin.atelier.test:18080';
+    const workspace = 'http://app.atelier.test:18080';
+    const actor = JSON.parse(readFileSync('../.tools/day01-browser.json', 'utf8')).platform;
+    const suffix = randomBytes(8).toString('hex');
+    const email = `browser-day2-${suffix}@example.test`;
+    const password = randomBytes(18).toString('base64url');
+    const company = `Verification studio ${suffix}`;
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await signIn(page, platform, actor.email, actor.password);
+    await page.goto(`${platform}/plans`);
+    await page.getByRole('button', { name: 'New plan', exact: true }).click();
+    const plan = page.getByRole('dialog', { name: 'New plan' });
+    const planName = `Verified browser plan ${suffix}`;
+    await plan.getByLabel('Plan name').fill(planName);
+    await plan.getByLabel('Plan code').fill(`verified-${suffix}`);
+    await plan.getByLabel('Monthly price (₹)').fill('100.00');
+    await plan.getByLabel('Yearly price (₹)').fill('1000.00');
+    await plan.getByLabel('Team seats').fill('3');
+    await plan.getByLabel('Projects').fill('3');
+    await plan.getByLabel('Storage (GB)').fill('1');
+    await plan.getByRole('button', { name: 'Create plan' }).click();
+    await page.getByRole('button', { name: 'Publish latest draft' }).click();
+    await page.getByRole('dialog', { name: 'Publish latest draft' }).getByRole('button', { name: 'Publish pricing' }).click();
+    await page.goto(`${platform}/companies`);
+    await page.getByRole('button', { name: 'Add company', exact: true }).click();
+    const editor = page.getByRole('dialog', { name: 'Onboard new company' });
+    await editor.getByLabel('Company name').fill(company);
+    await editor.getByLabel('Workspace slug').fill(`browser-day2-${suffix}`);
+    await editor.getByLabel('Owner or primary contact').fill('Verification owner');
+    await editor.getByLabel('Owner email / login ID').fill(email);
+    await editor.getByLabel('Business type').selectOption('architect');
+    await editor.getByLabel('City').fill('Lucknow');
+    await editor.getByLabel('Subscription plan').selectOption({ label: `${planName} · ₹100.00/mo` });
+    await editor.getByRole('button', { name: 'Create and invite' }).click();
+    await expect(page.getByText('The owner invitation was queued.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Queue owner invitation', exact: true })).toBeVisible();
+    await expect(page.getByText(planName, { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Onboarding checklist' })).toBeVisible();
+    const companyUrl = page.url();
+    execFileSync(process.env.ATELIER_PHP || 'php', ['artisan', 'queue:work', 'database', '--queue=notifications', '--stop-when-empty', '--sleep=0', '--no-interaction'], {
+        env: { ...process.env, APP_ENV: 'testing', APP_URL: workspace, MAIL_MAILER: 'smtp', MAIL_HOST: '127.0.0.1', MAIL_PORT: '1025' }, stdio: 'pipe', timeout: 45000,
+    });
+    const mailbox = await fetch(`http://127.0.0.1:8025/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`).then(response => response.json());
+    const messageId = mailbox.messages.find(message => message.Subject === 'Your Atelier BOQ invitation')?.ID;
+    expect(Boolean(messageId)).toBe(true);
+    const message = await fetch(`http://127.0.0.1:8025/api/v1/message/${messageId}`).then(response => response.json());
+    const invite = `${message.HTML} ${message.Text}`.match(/(http:\/\/app\.atelier\.test:18080\/invitations\/[0-9A-HJKMNP-TV-Z]{26})#([a-f0-9]{64})/);
+    expect(Boolean(invite)).toBe(true);
+    const customer = await context.newPage();
+    customer.on('pageerror', error => errors.push(error.message));
+    await customer.goto(invite[1]);
+    await customer.evaluate(token => { location.hash = token; location.reload(); }, invite[2]);
+    await customer.getByLabel('New password', { exact: true }).fill(password);
+    await customer.getByLabel('Confirm password', { exact: true }).fill(password);
+    await customer.getByRole('button', { name: 'Accept invitation' }).click();
+    await expect(customer).toHaveURL(`${workspace}/login`);
+    await signIn(customer, workspace, email, password);
+    await expect(customer.getByLabel('Active workspace context')).toContainText(company);
+
+    await page.goto(`${platform}/subscriptions`);
+    await expect(page.getByRole('row').filter({ hasText: company })).toContainText('Trial');
+    await page.goto(companyUrl);
+    await page.getByRole('button', { name: 'Suspend company', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Reactivate company', exact: true })).toBeVisible();
+    expect((await context.request.get(`${workspace}/api/v1/context`, { headers: { Accept: 'application/json' } })).status()).toBe(401);
+    await page.getByRole('button', { name: 'Reactivate company', exact: true }).click();
+    expect((await context.request.get(`${workspace}/api/v1/context`, { headers: { Accept: 'application/json' } })).status()).toBe(401);
+    await expect(page.getByRole('button', { name: 'Queue owner invitation', exact: true })).toHaveCount(0);
+    expect((await page.locator('.topbar').boundingBox()).height).toBe(72);
+    await page.setViewportSize({ width: 390, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    expect(errors).toEqual([]);
+    await page.screenshot({ path: reportPath('company-owner-browser.png'), fullPage: true });
+});

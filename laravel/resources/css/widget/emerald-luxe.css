@@ -1,0 +1,69 @@
+/* Forest Emerald Studio: the card is the coloured wall, leaves grow over its corner, the form is a sheet laid on it. */
+.pw-shell[data-widget-design='emerald-luxe'] {
+    --pw-accent: #14533e;
+    --pw-btn-ink: #fff;
+    --pw-surface: #f4f9f7;
+    --pw-ink: #182230;
+    --pw-label-ink: #14382c;
+    --pw-head-bg: #14533e;
+    --pw-head-ink: #fff;
+    --pw-head-muted: #dcfce7;
+    --pw-badge-ink: #d1fae5;
+    --pw-border: #c5ddd4;
+    --pw-corner: 14px;
+    --pw-width: 580px;
+
+    border: 0;
+    border-radius: 30px;
+    background: var(--pw-head-bg);
+}
+
+.pw-shell[data-widget-design='emerald-luxe'] .pw-head {
+    padding-top: 34px;
+}
+
+.pw-shell[data-widget-design='emerald-luxe'] .pw-head > .pw-art {
+    top: -26px;
+    right: -22px;
+    width: 210px;
+    height: 210px;
+    transform: rotate(180deg);
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M196 196C150 170 120 130 104 74M196 196c-40-4-84-18-126-54'/%3E%3Cpath d='M104 74c-8-26-2-48 10-66 22 16 36 38 34 66-2 24-12 40-8 62-20-14-30-36-36-62zM114 8c0 40 6 84 26 128M108 38l14 14M110 62l18 14M118 88l16 10M146 50l-26 18M148 76l-22 16M142 100l-16 10'/%3E%3Cpath d='M70 142c-26-2-44-14-60-34 22-14 48-18 72-8 22 9 32 24 52 30-20 12-40 16-64 12zM10 108c40 6 84 14 124 22M36 100l12 14M60 96l12 22M84 102l12 22M40 130l12-16M66 142l12-24M92 142l8-18'/%3E%3C/svg%3E");
+    --pw-art-line: color-mix(in srgb, var(--pw-badge-ink) 60%, transparent);
+}
+
+.pw-shell[data-widget-design='emerald-luxe'] .pw-head > .pw-art::before {
+    background: color-mix(in srgb, var(--pw-badge-ink) 14%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M104 74c-8-26-2-48 10-66 22 16 36 38 34 66-2 24-12 40-8 62-20-14-30-36-36-62zM70 142c-26-2-44-14-60-34 22-14 48-18 72-8 22 9 32 24 52 30-20 12-40 16-64 12z' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.pw-shell[data-widget-design='emerald-luxe'] .pw-body {
+    position: relative;
+    margin: 0 14px 14px;
+    padding-inline: calc(var(--pw-pad) - 14px);
+    border-radius: 20px;
+}
+
+@container pw (width >= 460px) {
+    .pw-shell[data-widget-design='emerald-luxe'] .pw-head > :is(.pw-badge, .pw-title, .pw-intro) {
+        max-width: 68%;
+    }
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='emerald-luxe'] .pw-head > .pw-art {
+        width: 150px;
+        height: 150px;
+        opacity: 0.5;
+    }
+
+    .pw-shell[data-widget-design='emerald-luxe'] .pw-body {
+        margin: 0 8px 8px;
+        padding-inline: 14px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='emerald-luxe']) {
+    background: #dcebe4;
+}

@@ -1,0 +1,524 @@
+/* "Details" opens the rest of a card; only a phone has it, and the small icons in front of a number and a date. */
+.row-more,
+.ld-line-icon {
+    display: none;
+}
+
+/* A table with four or more columns is a list of cards on a phone: the first column is the title, the others stand two in
+   a row under the name of their column. Under a line come the icons of the row and "Details", and what that opens comes
+   last. Nothing scrolls sideways and nothing covers anything. The names come from resources/js/modules/phone-tables.js.
+   Paper-like tables (a quotation) stay tables. */
+@media screen and (width <= 760px) {
+    :is(#main, dialog) :is(.table-scroll, .wd-popup-table):has(> table:not(.table-compact) > thead th:nth-child(4)) {
+        overflow: visible;
+        max-height: none;
+        min-height: 0;
+        background: var(--table-head);
+        cursor: auto;
+    }
+
+    :is(#main, dialog) :is(.table-scroll, .wd-popup-table) > table:not(.table-compact):has(> thead th:nth-child(4)) {
+        display: block;
+        width: 100%;
+        min-width: 0;
+
+        & > :is(thead, tbody, tfoot) {
+            display: block;
+            min-width: 0;
+        }
+
+        & > :is(tbody, tfoot):has(> tr) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+
+        & > tbody + tfoot {
+            padding-top: 0;
+        }
+
+        & > :is(tbody, tfoot) > tr:not(:has(> [colspan]:only-child)) {
+            border: 1px solid var(--card-line);
+            border-radius: 14px;
+            background: var(--surface);
+            box-shadow: 0 1px 4px rgb(var(--shade) / 6%);
+        }
+
+        & > :is(tbody, tfoot) > tr {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 10px var(--space-3);
+            min-width: 0;
+            height: auto;
+            padding: 14px;
+        }
+
+        /* Only "select all" is left of the headings. */
+        & > thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        & > thead:has(input[type='checkbox']) {
+            position: static;
+            width: auto;
+            height: auto;
+            clip-path: none;
+            border-bottom: 1px solid var(--card-line);
+            background: var(--table-head);
+        }
+
+        & > thead:has(input[type='checkbox']) > tr {
+            display: flex;
+            align-items: center;
+        }
+
+        & > thead th:not(:has(input[type='checkbox'])) {
+            display: none;
+        }
+
+        & > thead th:has(input[type='checkbox']) {
+            position: static;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            width: auto;
+            max-width: none;
+            padding: var(--space-2) var(--card-pad);
+            border: 0;
+            background: none;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        & > thead th:has(input[type='checkbox'])::after {
+            position: static;
+            width: auto;
+            height: auto;
+            background: none;
+            transform: none;
+            content: 'Select all';
+        }
+
+        & > :is(tbody, tfoot) > tr > :is(th, td):not([hidden]) {
+            position: static;
+            display: block;
+            box-sizing: border-box;
+            width: auto;
+            min-width: 0;
+            max-width: none;
+            height: auto;
+            padding: 0;
+            border: 0;
+            background: none;
+            box-shadow: none;
+            font-size: var(--text-base);
+            line-height: 1.45;
+            text-align: start;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        & > :is(tbody, tfoot) > tr > [data-label]:not([hidden])::before {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--theme-muted);
+            font-size: var(--text-xs);
+            font-weight: var(--weight-medium);
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            content: attr(data-label);
+        }
+
+        /* The title, the buttons, and a line that belongs to the whole table. */
+        & > :is(tbody, tfoot) > tr > :is(:first-child, [colspan], [data-wide], [data-lead-col='lead'], :last-child:not([data-label])):not([hidden]) {
+            grid-column: 1 / -1;
+        }
+
+        & > tbody > tr > :is(th, td):first-child:not([data-tick], [colspan], [hidden]),
+        & > tbody > tr > [data-tick] + :is(th, td):not([hidden]) {
+            font-size: var(--text-lg);
+            font-weight: var(--weight-strong);
+        }
+
+        /* A box to tick stands in the corner of its card. */
+        & > tbody > tr > :is(th, td)[data-tick]:not([hidden]) {
+            position: absolute;
+            z-index: 1;
+            inset: 14px 0 auto auto;
+            width: 20px;
+        }
+
+        & > tbody > tr > [data-tick] input[type='checkbox'] {
+            display: block;
+            width: 18px;
+            height: 18px;
+            margin: 0 0 0 auto;
+        }
+
+        & > tbody > tr > [data-tick] + :is(th, td):not([hidden]) {
+            grid-column: 1 / -1;
+            padding-right: 30px;
+        }
+
+        & > tbody > tr > [data-blank]:not([data-label]) {
+            display: none;
+        }
+
+        & > tbody > tr > :last-child:not([data-label], [data-blank], :first-child, [colspan]) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            padding-top: 10px;
+            border-top: 1px solid var(--card-line);
+        }
+
+        /* The buttons of a row share its width. */
+        & > tbody > tr > :last-child:not([data-label], [colspan]),
+        & > tbody > tr > :last-child:not([data-label], [colspan]) > :is(div, .row) {
+            --control-small: 32px;
+
+            flex: 1 1 100%;
+            flex-wrap: wrap;
+            gap: var(--space-2) 6px;
+            min-width: 0;
+        }
+
+        & > tbody > tr > :last-child:not([data-label], [colspan]) :is(.button, .ld-action-btn) {
+            flex: 0 1 auto;
+            min-height: 32px;
+            padding: 0 9px;
+            font-size: 11px;
+        }
+
+        /* The rest of a card waits under "Details" (phone-tables.js). */
+        & > tbody > tr:not([data-open]) > :is(th, td)[data-more]:not([hidden]) {
+            display: none;
+        }
+
+        /* The foot of a card: a line, the icons of the row on the left and "Details" on the right. */
+        & > tbody > tr:has(> :is(.row-more, [data-tools]))::before {
+            order: 2;
+            grid-column: 1 / -1;
+            height: 1px;
+            background: var(--card-line);
+            content: '';
+        }
+
+        & > tbody > tr > [data-shown] {
+            order: 1;
+        }
+
+        & > tbody > tr > [data-more]:not([hidden]) {
+            order: 5;
+        }
+
+        & > tbody > tr > [data-tools]:last-child:not([hidden], [data-label], [colspan]) {
+            display: flex;
+            order: 3;
+            grid-column: 1;
+            align-self: center;
+            padding: 0;
+            border: 0;
+        }
+
+        & > tbody > tr > [data-tools]:last-child:not([data-label], [colspan]) .button-icon {
+            flex: none;
+            width: 34px;
+            min-height: 34px;
+            padding: 0;
+            border-color: transparent;
+            border-radius: 999px;
+            background: var(--theme-soft);
+        }
+
+        & > tbody > tr > [data-tools]:last-child:not([data-label], [colspan]) .client-whatsapp {
+            background: var(--success-bg);
+        }
+
+        & .row-more {
+            position: relative;
+            display: inline-flex;
+            order: 4;
+            grid-column: 2;
+            align-self: center;
+            justify-self: end;
+            align-items: center;
+            gap: 9px;
+            height: 34px;
+            padding: 0 14px;
+            border: 1.5px solid var(--theme-link);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--theme-link);
+            font-weight: var(--weight-strong);
+            font-size: var(--text-sm);
+            line-height: 1;
+            font-family: inherit;
+        }
+
+        & .row-more::before {
+            position: absolute;
+            inset: -6px;
+            content: '';
+        }
+
+        & .row-more::after {
+            width: 6px;
+            height: 6px;
+            margin-top: -3px;
+            border: solid currentcolor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+            transition: transform 0.15s ease;
+            content: '';
+        }
+
+        & .row-more[aria-expanded='true'] {
+            background: var(--theme-soft);
+        }
+
+        & .row-more[aria-expanded='true']::after {
+            margin-top: 3px;
+            transform: rotate(225deg);
+        }
+
+        /* Nothing but figures: the name, and under it one strip with all of them. */
+        & > tbody > tr:is([data-figures], [data-brief]) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 7px 0;
+            padding-block: 10px;
+        }
+
+        & > tbody > tr[data-figures] > :is(th, td):first-child:not([hidden]) {
+            flex: 0 0 100%;
+        }
+
+        & > tbody > tr[data-figures] > td[data-label]:is(:not([hidden]), :last-child) {
+            display: flex;
+            flex: 1 1 0;
+            flex-direction: column-reverse;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 2px;
+            padding: 5px 2px;
+            background: var(--table-head);
+            color: var(--theme-ink);
+            font-weight: var(--weight-strong);
+            line-height: 1.25;
+            text-align: center;
+            overflow-wrap: normal;
+        }
+
+        & > tbody > tr[data-figures] > td[data-long]:not([hidden]) {
+            flex-grow: 1.5;
+            font-size: 11px;
+        }
+
+        & > tbody > tr[data-figures] > td[data-label] + td[data-label]:not([hidden]) {
+            border-left: 1px solid var(--card-line);
+        }
+
+        & > tbody > tr[data-figures] > td:nth-child(2) {
+            border-radius: var(--radius-small) 0 0 var(--radius-small);
+        }
+
+        & > tbody > tr[data-figures] > td:last-child {
+            border-radius: 0 var(--radius-small) var(--radius-small) 0;
+        }
+
+        & > tbody > tr[data-figures] > td[data-label]:not([hidden])::before {
+            margin: 0;
+            font-size: 10px;
+            letter-spacing: 0;
+        }
+
+        /* A dashboard list: name and state on the first line, the rest in one small line under it. */
+        & > tbody > tr[data-brief] {
+            align-items: center;
+            gap: 4px 10px;
+        }
+
+        & > tbody > tr[data-brief]::before {
+            flex: 0 0 100%;
+            order: 2;
+            height: 0;
+            margin-top: -4px;
+            content: '';
+        }
+
+        & > tbody > tr[data-brief] > :is(th, td):first-child:not([hidden]) {
+            flex: 1 1 0;
+        }
+
+        & > tbody > tr[data-brief] > [data-state]:is(:not([hidden]), :last-child) {
+            flex: 0 0 auto;
+            order: 1;
+            max-width: 60%;
+        }
+
+        & > tbody > tr[data-brief] > [data-state]:not([hidden])::before {
+            display: none;
+        }
+
+        & > tbody > tr[data-brief] > td:not([data-state], [hidden]) {
+            flex: 0 1 auto;
+            order: 3;
+            font-size: var(--text-sm);
+        }
+
+        & > tbody > tr[data-brief] > td[data-blank]:not([data-state], [hidden]) {
+            display: none;
+        }
+
+        & > tbody > tr[data-brief] > td[data-label]:not([data-state], [hidden])::before {
+            display: inline;
+            margin: 0 4px 0 0;
+        }
+
+        & > tbody > tr[data-brief] > td:last-child:not([data-label], [data-state], [data-blank], [colspan]) {
+            flex: 0 0 auto;
+            order: 4;
+            width: auto;
+            margin-left: auto;
+            padding: 0;
+            border: 0;
+        }
+
+        /* A lead: its parts are parts of the card itself, so that its small icons stand in the foot. */
+        & > tbody > tr > .ld-lead-cell:not([hidden]),
+        & .ld-person-wrap {
+            display: contents;
+        }
+
+        & .ld-person-body {
+            grid-column: 1 / -1;
+            gap: 7px;
+        }
+
+        & .ld-name-link > strong {
+            font-size: var(--text-lg);
+        }
+
+        & .ld-line-icon {
+            display: block;
+            flex: none;
+            width: 16px;
+            height: 16px;
+            color: var(--theme-muted);
+        }
+
+        & .ld-contact-line > .ld-line-icon {
+            margin-right: 3px;
+            color: var(--success-text);
+        }
+
+        /* The mail stands on a line of its own, under the number. */
+        & .ld-contact-line > .ld-email-text {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        /* On the narrowest phones a date and a name take a second line instead of the next column. */
+        & .ld-worked-ago {
+            white-space: normal;
+        }
+
+        & .ld-owner-trigger {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        & .ld-meta-line > .ld-line-icon {
+            margin-left: 3px;
+        }
+
+        & :is(.ld-contact-line, .ld-meta-line) > .ld-dot-sep {
+            display: none;
+        }
+
+        & > tbody > tr > [data-tick] ~ .ld-lead-cell .ld-identity-line {
+            padding-right: 30px;
+        }
+
+        /* How the calls went stands on a line of its own, under the name. */
+        & .ld-identity-line:has(.ld-attempt-chip)::after {
+            flex: 0 0 100%;
+            order: 1;
+            height: 0;
+            margin-top: calc(var(--space-2) * -1);
+            content: '';
+        }
+
+        & .ld-identity-line > :is(.ld-attempt-tip-wrap, .ld-attempt-chip, .ld-outcome-chip) {
+            order: 2;
+        }
+
+        /* A thumb needs more room than the letters of a name. */
+        & th > a:only-child,
+        & :is(.ld-name-link, .sales-name, .software-name) {
+            display: inline-block;
+            margin-block: -5px;
+            padding-block: 5px;
+        }
+
+        & .boq-include {
+            position: relative;
+        }
+
+        & .boq-include::before {
+            position: absolute;
+            inset: -10px;
+            content: '';
+        }
+
+        /* Icons that wait for the mouse on a computer are always in sight here. */
+        & .ld-hover-actions {
+            position: static;
+            order: 3;
+            grid-column: 1;
+            align-self: center;
+            width: max-content;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            box-shadow: none;
+        }
+    }
+
+    /* The lines of a BOQ: quantity and rates stand three in a row. */
+    #main .table-scroll > .boq-item-table > tbody > .boq-data-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        & > :nth-child(3) {
+            grid-column: span 2;
+        }
+
+        & input:not([type='checkbox']) {
+            width: 100%;
+        }
+    }
+
+    /* Two or three columns fit as they are. */
+    :is(#main, dialog) :is(.table-scroll, .wd-popup-table) > table:not(:has(> thead th:nth-child(4))) {
+        min-width: 0;
+    }
+
+    :is(#main, dialog) table:not(.quotation-document *) :is(th, td) {
+        padding: var(--space-2) var(--card-pad);
+    }
+}

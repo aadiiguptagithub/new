@@ -1,0 +1,167 @@
+body[data-panel] .drawer.workspace-search {
+    inset: clamp(14px, 12vh, 110px) 0 auto;
+    width: min(630px, calc(100% - 28px));
+    height: auto;
+    max-height: 78dvh;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background: var(--surface);
+    box-shadow: 0 20px 70px rgb(var(--shade) / 22%);
+}
+
+.workspace-search::backdrop {
+    background: rgb(var(--shade) / 42%);
+}
+
+body[data-panel] .drawer.workspace-search .drawer-heading {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--line);
+}
+
+body[data-panel] .drawer.workspace-search .drawer-body {
+    gap: 0;
+    padding: 0 var(--space-5) var(--space-4);
+}
+
+.workspace-search-field {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    background: var(--surface);
+}
+
+.workspace-search-field > .icon {
+    grid-area: 1 / 1;
+    z-index: 1;
+    margin-inline-start: var(--space-3);
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.workspace-search-field #page-search {
+    grid-area: 1 / 1 / 2 / -1;
+    width: 100%;
+    min-height: 46px;
+    padding-inline: 40px var(--space-3);
+    border: 1px solid var(--ui-input-border);
+    border-radius: var(--control-radius);
+    background: var(--panel-surface, var(--grey-50));
+    color: var(--ui-dark);
+    font: inherit;
+    font-size: var(--field-size, var(--text-base));
+}
+
+.workspace-search-field #page-search:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.workspace-search-group + .workspace-search-group,
+.workspace-search [data-live-search-results]:not(:empty) + .workspace-search-group {
+    margin-block-start: var(--space-3);
+}
+
+.workspace-search-group h3 {
+    margin: var(--space-1) 0 var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+}
+
+.workspace-search .page-search-results {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.workspace-search .page-search-results > a:not([hidden]) {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 42px;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    color: var(--ui-dark);
+    font-size: var(--text-base);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.workspace-search .page-search-results > a:hover,
+.workspace-search .page-search-results > a:focus-visible {
+    background: var(--lav);
+    color: var(--ui-dark);
+}
+
+.workspace-search .page-search-results > a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.workspace-search-result-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: var(--radius-small);
+    background: var(--lav);
+    color: var(--primary);
+}
+
+.workspace-search-result strong,
+.workspace-search-result small {
+    display: block;
+}
+
+.workspace-search-result small,
+.workspace-search-result-arrow {
+    color: var(--muted);
+}
+
+.workspace-search-status {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-base);
+}
+
+.workspace-search-status:not(:empty) {
+    padding: var(--space-2) var(--space-2);
+}
+
+.workspace-search [data-page-search-results]:not([data-filtering]) > a:nth-child(n + 7) {
+    display: none;
+}
+
+@media (width <= 480px) {
+    body[data-panel] .drawer.workspace-search {
+        inset-block-start: 14px;
+        max-height: calc(100dvh - 28px);
+    }
+
+    body[data-panel] .drawer.workspace-search .drawer-heading,
+    body[data-panel] .drawer.workspace-search .drawer-body {
+        padding-inline: var(--space-4);
+    }
+}
+
+body[data-panel='platform'] .drawer.workspace-search {
+    --ui-white: var(--surface);
+    --ui-dark: var(--grey-900);
+    --line: var(--color-line, var(--line));
+    --muted: var(--grey-600);
+    --primary: var(--theme-btn, var(--theme-btn-end));
+    --lav: var(--theme-soft, var(--theme-soft));
+    --ui-input-border: var(--panel-input-border, var(--line));
+
+    max-width: 100%;
+    transition: none;
+}
+
+.drawer.workspace-search .drawer-content { max-height: inherit; }
+.drawer.workspace-search .drawer-body { overflow-y: auto; min-height: 0; }

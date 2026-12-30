@@ -1,0 +1,550 @@
+/* The subscription invoice as paper (views/platform/saas-invoices/paper.blade.php). The sheet is white in every
+   theme; its colour is the theme of SaaS Admin (data-paper, see paper-colors.css). The PDF writer reads this same
+   file, so it uses no size from the panel. */
+.si-paper {
+    --si-ink: #0f172a;
+    --si-text: #1e293b;
+    --si-muted: #55607a;
+    --si-line: #e2e6ee;
+    --si-soft: #f6f7fa;
+    --si-accent: var(--paper);
+    --si-deep: var(--paper-deep);
+    --si-light: var(--paper-light);
+
+    color-scheme: light;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 210mm;
+    min-height: 296mm;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    background: #fff;
+    color: var(--si-text);
+    overflow: hidden;
+    font: 400 13px/1.55 'Outfit Variable', Outfit, Arial, sans-serif;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.si-paper :is(p, dl, dd) {
+    margin: 0;
+}
+
+.si-paper p {
+    color: var(--si-muted);
+}
+
+.si-paper b {
+    font-weight: 600;
+}
+
+.si-paper p:not(.si-void) b {
+    color: var(--si-text);
+}
+
+.si-paper .si-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--si-accent);
+}
+
+/* Letterhead: the logo on white, the document on a dark panel that runs into the corner of the page. */
+.si-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 398px;
+    align-items: stretch;
+    border-top: 6px solid var(--si-accent);
+}
+
+.si-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 30px 48px;
+}
+
+.si-logo {
+    display: block;
+    width: auto;
+    max-width: 260px;
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.si-mark {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: var(--si-accent);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.si-brand-name {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--si-ink);
+}
+
+.si-doc {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 48px 30px 36px;
+    border-bottom-left-radius: 28px;
+    background: var(--si-deep);
+    text-align: right;
+}
+
+.si-head,
+.si-foot {
+    position: relative;
+}
+
+/* Interior line drawing in the dark parts, behind the text. */
+.si-art {
+    position: absolute;
+    z-index: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.si-doc .si-art {
+    left: 14px;
+    height: 100%;
+}
+
+.si-foot .si-art {
+    right: 48px;
+    height: 100%;
+}
+
+.si-doc > :not(.si-art),
+.si-foot > :not(.si-art) {
+    position: relative;
+}
+
+.si-paper .si-title {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.si-paper .si-number {
+    margin: 5px 0 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.si-status {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fbbf24;
+    color: #451a03;
+}
+
+.si-status.is-paid {
+    background: #22c55e;
+    color: #052e16;
+}
+
+.si-status.is-void {
+    background: #fecaca;
+    color: #7f1d1d;
+}
+
+.si-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 32px;
+    padding: 36px 48px 40px;
+}
+
+.si-paper .si-void {
+    padding: 12px 16px;
+    border-left: 4px solid #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.si-parties {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+}
+
+.si-name {
+    display: block;
+    margin: 7px 0 3px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--si-ink);
+}
+
+.si-paper dl > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.si-paper dt {
+    flex: 0 0 auto;
+    color: var(--si-muted);
+}
+
+.si-paper dd {
+    min-width: 0;
+    font-weight: 600;
+    text-align: right;
+    color: var(--si-ink);
+}
+
+.si-facts dl {
+    margin-top: 5px;
+}
+
+.si-facts dl > div {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--si-line);
+}
+
+.si-paper .si-facts-total {
+    border-bottom: 0;
+}
+
+.si-paper .si-facts-total dd {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--si-accent);
+}
+
+.si-paper .si-items {
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.si-paper .si-items :is(th, td) {
+    padding: 12px 14px;
+    border: 0;
+    text-align: left;
+    vertical-align: top;
+    background: transparent;
+    color: var(--si-text);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.si-paper .si-items thead th {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+/* One background for the row, so no hairline shows between the cells in print. */
+.si-paper .si-items thead {
+    background: var(--si-deep);
+    clip-path: inset(0 round 8px);
+}
+
+.si-paper .si-items tbody td {
+    padding: 18px 14px 20px;
+    border-bottom: 1px solid var(--si-line);
+}
+
+.si-paper .si-items .si-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.si-items strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--si-ink);
+}
+
+.si-items small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--si-muted);
+}
+
+.si-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 32px;
+    align-items: start;
+}
+
+.si-payment {
+    padding: 16px 18px 12px;
+    border-left: 4px solid #d97706;
+    border-radius: 0 10px 10px 0;
+    background: var(--si-soft);
+}
+
+.si-payment.is-paid {
+    border-left-color: #16a34a;
+}
+
+.si-payment.is-void {
+    border-left-color: #dc2626;
+}
+
+.si-payment dl {
+    margin-top: 6px;
+    font-size: 12.5px;
+}
+
+.si-payment dl > div {
+    padding: 4px 0;
+}
+
+
+.si-totals dl > div {
+    padding: 7px 16px;
+}
+
+.si-totals .si-net {
+    margin-top: 8px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--si-accent);
+}
+
+.si-paper .si-net dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.si-paper .si-net dd {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.si-paper .si-words {
+    margin-top: 10px;
+    padding: 0 16px;
+    font-size: 12px;
+    text-align: right;
+}
+
+.si-close {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 32px;
+    align-items: end;
+    font-size: 12.5px;
+}
+
+.si-close .si-label {
+    margin-bottom: 4px;
+}
+
+.si-sign {
+    display: grid;
+    grid-template-rows: auto 56px auto;
+    justify-items: center;
+}
+
+.si-sign span {
+    color: var(--si-muted);
+}
+
+.si-sign img {
+    align-self: center;
+    max-width: 180px;
+    max-height: 52px;
+}
+
+.si-sign strong {
+    grid-row: 3;
+    justify-self: stretch;
+    text-align: center;
+    padding-top: 6px;
+    border-top: 1px solid #94a3b8;
+    font-weight: 600;
+    color: var(--si-ink);
+}
+
+/* Foot of the letterhead: who sent it and how to reach them. */
+.si-foot {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) 152px 104px;
+    gap: 28px;
+    padding: 22px 48px 24px;
+    border-top: 4px solid var(--si-accent);
+    background: var(--si-deep);
+    font-size: 12px;
+}
+
+.si-foot strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.si-foot span {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: var(--si-light);
+}
+
+.si-paper .si-foot p {
+    color: #d5dbe6;
+}
+
+@media screen and (width <= 700px) {
+    .si-paper {
+        min-height: 0;
+    }
+
+    .si-head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .si-brand {
+        padding: 20px 18px;
+    }
+
+    .si-logo {
+        height: 46px;
+        max-width: 210px;
+    }
+
+    .si-doc {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 2px 12px;
+        padding: 16px 18px;
+        border-radius: 0;
+        text-align: left;
+    }
+
+    .si-paper .si-title {
+        font-size: 22px;
+    }
+
+    .si-doc .si-art {
+        right: 104px;
+        left: auto;
+        opacity: 0.75;
+    }
+
+    .si-foot .si-art {
+        right: 18px;
+        height: 116px;
+    }
+
+    .si-paper .si-number {
+        grid-row: 2;
+        margin: 0;
+    }
+
+    .si-status {
+        grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .si-body {
+        gap: 24px;
+        padding: 22px 18px 26px;
+    }
+
+    .si-parties,
+    .si-lower,
+    .si-close {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .si-sign {
+        max-width: 210px;
+    }
+
+    .si-foot {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px 18px;
+    }
+}
+
+/* Phones: the one row of the invoice is a small list, each value with its own label. */
+@media screen and (width <= 520px) {
+    .si-paper .si-items,
+    .si-paper .si-items tbody,
+    .si-paper .si-items tr {
+        display: block;
+    }
+
+    .si-paper .si-items thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .si-paper .si-items tbody {
+        border-top: 2px solid var(--si-deep);
+    }
+
+    .si-paper .si-items tbody tr td {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 9px 0;
+    }
+
+    .si-paper .si-items tbody tr td:first-child {
+        display: block;
+    }
+
+    .si-paper .si-items tbody td:not(:first-child)::before {
+        content: attr(data-label);
+        color: var(--si-muted);
+    }
+}
+
+@media print {
+    @page si-invoice {
+        size: a4 portrait;
+        margin: 0;
+    }
+
+    .si-paper {
+        page: si-invoice;
+        max-width: none;
+        border-radius: 0;
+    }
+}

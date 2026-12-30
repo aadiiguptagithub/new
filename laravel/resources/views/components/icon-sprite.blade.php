@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">@foreach(\App\Support\Icons::PATHS as $id => $markup)<symbol id="i-{{ $id }}" viewBox="0 0 24 24">{!! $markup !!}</symbol>@endforeach</svg>

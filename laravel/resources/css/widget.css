@@ -1,0 +1,21 @@
+/* The hosted enquiry form. A visitor opens it from an advert, so it loads this small file instead of the whole app. */
+@import url('./outfit.css');
+@import url('./widget/designs.css');
+
+.pw-page-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    margin: 0;
+    padding: 36px 16px;
+    background: #e9edf3;
+}
+
+@media (width <= 640px) {
+    .pw-page-body {
+        align-items: flex-start;
+        padding: 12px 10px 24px;
+    }
+}

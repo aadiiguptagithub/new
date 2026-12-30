@@ -1,0 +1,107 @@
+/* Swiss Minimal Clean: a floor plan in hairlines, square corners, fields that are only a line. */
+.pw-shell[data-widget-design='minimal'] {
+    --pw-accent: #111827;
+    --pw-btn-ink: #fff;
+    --pw-surface: #fff;
+    --pw-ink: #182230;
+    --pw-label-ink: #111827;
+    --pw-head-bg: #fff;
+    --pw-head-ink: #111827;
+    --pw-head-muted: #525866;
+    --pw-badge-ink: #111827;
+    --pw-border: #d1d5db;
+    --pw-corner: 0;
+    --pw-width: 640px;
+    --pw-pad: 40px;
+
+    border-radius: 0;
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-head {
+    padding-top: 40px;
+    border-bottom: 1px solid var(--pw-border);
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-head > .pw-art {
+    top: 26px;
+    right: 26px;
+    width: 206px;
+    height: 140px;
+    opacity: 0.3;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 142V8h204v134H140M112 142H8M96 8v52M96 86v10H8M212 78h-56M132 78h-36'/%3E%3Cpath d='M112 142a28 28 0 0 1 28-28v28M96 60a26 26 0 0 1 26 26H96M132 78a24 24 0 0 1 24-24v24'/%3E%3Cpath d='M20 20h52v44H20zM20 34h52M26 23h17v8H26zM49 23h17v8H49zM168 34a13 13 0 1 0 .1 0M168 26v-6M168 68v6M147 47h-6M189 47h6M160 108h40v22h-40zM166 108v22M20 112h30v18H20z'/%3E%3Cpath d='M8 0v4M96 0v4M212 0v4'/%3E%3C/svg%3E");
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-badge::before {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    background: currentcolor;
+    content: '';
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-title {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-body {
+    padding-top: 30px;
+}
+
+.pw-shell[data-widget-design='minimal'] :is(.pw-form, .pw-step, .pw-two-col) {
+    gap: 24px;
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-control {
+    min-height: 38px;
+    padding-inline: 0;
+    border-width: 0 0 1px;
+    border-color: color-mix(in srgb, var(--pw-ink) 60%, var(--pw-surface));
+    background-color: transparent;
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-control:focus {
+    border-color: var(--pw-accent);
+    box-shadow: 0 1px 0 var(--pw-accent);
+}
+
+.pw-shell[data-widget-design='minimal'] .pw-progress-bar > i {
+    height: 2px;
+    border-radius: 0;
+}
+
+@container pw (width >= 520px) {
+    .pw-shell[data-widget-design='minimal'] .pw-head > :is(.pw-badge, .pw-title, .pw-intro) {
+        max-width: 60%;
+    }
+
+    .pw-shell[data-widget-design='minimal'] .pw-head {
+        min-height: 194px;
+    }
+}
+
+@container pw (width < 520px) {
+    .pw-shell[data-widget-design='minimal'] {
+        --pw-pad: 24px;
+    }
+
+    .pw-shell[data-widget-design='minimal'] .pw-head {
+        padding-top: 118px;
+    }
+
+    .pw-shell[data-widget-design='minimal'] .pw-head > .pw-art {
+        top: 22px;
+        right: auto;
+        left: var(--pw-pad);
+        width: 118px;
+        height: 80px;
+        opacity: 0.45;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='minimal']) {
+    background: #eceef1;
+}

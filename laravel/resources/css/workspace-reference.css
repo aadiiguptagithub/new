@@ -1,0 +1,356 @@
+/* Extracted V61 presentation components. Regenerate with tools/extract-workspace-reference.cjs; runtime adaptations are in workspace.css. */
+body[data-panel='workspace'] {
+    --line: var(--panel-border, var(--line));
+    --ui-white: var(--surface);
+    --ui-warm: var(--panel-surface, var(--grey-50));
+    --primary: var(--panel-accent, var(--theme-btn-end));
+    --lav: var(--panel-soft, var(--theme-soft));
+    --muted: var(--grey-600);
+    --ui-input-border: var(--panel-input-border, var(--line));
+    --shadow: var(--panel-shadow, 0 3px 12px rgb(var(--shade) / 2%));
+    --ui-slate: var(--inverse);
+    --ui-dark: var(--grey-900);
+    --ui-orange: var(--panel-accent, var(--theme-btn-end));
+    --ui-orange-soft: var(--panel-soft, var(--theme-soft))}
+
+body[data-panel='workspace'] .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--theme-link, var(--theme-link));
+    background: var(--panel-subtle, var(--grey-50));
+    border: 1px solid var(--panel-border, var(--theme-border));
+    border-radius: 30px;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+    letter-spacing: .04em
+}
+
+body[data-panel='workspace'] .empty {
+    padding: 55px var(--space-5);
+    text-align: center;
+    color: var(--grey-500)
+}
+
+body[data-panel='workspace'] .field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0
+}
+
+body[data-panel='workspace'] .pill {
+    font-size: var(--text-xs);
+    color: var(--theme-link-strong, var(--theme-link));
+    border-radius: var(--card-radius);
+    border: 1px solid var(--theme-border, var(--panel-border));
+    padding: var(--space-1) var(--space-2);
+    background: var(--theme-soft, var(--ui-warm));
+    white-space: nowrap
+}
+
+body[data-panel='workspace'] .client-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 840px
+}
+
+body[data-panel='workspace'] .client-person {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-width: 185px
+}
+
+body[data-panel='workspace'] .drawer-body {
+    max-height: none !important;
+    overflow: auto
+}
+
+body[data-panel='workspace'] .table-scroll {
+    overflow: auto hidden;
+    min-height: 160px;
+    scrollbar-width: thin
+}
+
+body[data-panel='workspace'] .page-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-6);
+    align-items: center;
+    position: relative;
+    isolation: isolate
+}
+
+body[data-panel='workspace'] .page-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 1
+}
+
+body[data-panel='workspace'] .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+    border-color: var(--panel-input-border, var(--line));
+    box-shadow: 0 1px 2px rgb(var(--shade) / 2%)
+}
+
+body[data-panel='workspace'] .button-soft {
+    color: var(--theme-link, var(--info-text));
+    background: var(--panel-soft, var(--grey-200));
+    border-color: var(--theme-border, var(--line-strong))
+}
+
+body[data-panel='workspace'] .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--panel-border, var(--line))
+}
+
+body[data-panel='workspace'] .drawer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+    background: linear-gradient(115deg,var(--ui-white),var(--ui-warm));
+    border-bottom: 1px solid var(--panel-border, var(--line-soft));
+    border-color: var(--panel-border, var(--line))
+}
+
+body[data-panel='workspace'] .drawer-footer {
+    display: flex;
+    bottom: 0;
+    flex-shrink: 0;
+    position: static !important;
+    box-shadow: 0 -6px 22px color-mix(in srgb, var(--theme-btn-end) 5%, transparent);
+    flex-wrap: wrap;
+    border-color: var(--panel-border, var(--line))
+}
+
+body[data-panel='workspace'] .empty strong {
+    display: block;
+    color: var(--grey-700);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2)
+}
+
+body[data-panel='workspace'] .empty p {
+    max-width: 360px;
+    margin: 0 auto var(--space-4);
+    line-height: 1.6
+}
+
+body[data-panel='workspace'] .field small {
+    color: var(--grey-500);
+    font-size: var(--text-xs)
+}
+
+body[data-panel='workspace'] .drawer-heading h2 {
+    margin: 0;
+    letter-spacing: -.03em
+}
+
+body[data-panel='workspace'] .drawer-heading p {
+    color: var(--grey-500);
+    margin: var(--space-1) 0 0;
+    line-height: 1.65;
+    max-width: 600px;
+    font-size: var(--text-base)
+}
+
+body[data-panel='workspace'] .client-person strong {
+    display: block;
+    color: var(--grey-800);
+    font-size: var(--text-base)
+}
+
+body[data-panel='workspace'] .page-heading h1 {
+    margin: 0;
+    text-transform: none
+}
+
+body[data-panel='workspace'] .page-heading p {
+    margin: var(--space-2) 0 0;
+    line-height: 1.6;
+    max-width: 760px;
+    font-size: var(--text-base);
+    color: var(--grey-600);
+    margin-top: var(--space-2)
+}
+
+body[data-panel='workspace'] .card-heading :is(h2, h3) {
+    margin: 0;
+    font-weight: var(--weight-title);
+    font-size: var(--text-xl);
+    letter-spacing: -.035em;
+    color: var(--grey-900)
+}
+
+body[data-panel='workspace'] .client-table th {
+    font-weight: var(--weight-strong);
+    text-align: left;
+    font-size: var(--text-sm);
+    padding: var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-subtle, var(--grey-100));
+    color: var(--grey-600);
+    text-transform: none;
+    letter-spacing: 0
+}
+
+body[data-panel='workspace'] .client-table td {
+    vertical-align: middle;
+    color: var(--grey-700);
+    font-size: var(--text-base);
+    padding: var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--line);
+    border-bottom-color: var(--panel-border, var(--line))
+}
+
+body[data-panel='workspace'] .client-table td b {
+    font-weight: var(--weight-strong)
+}
+
+body[data-panel='workspace'] .client-table td small {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--grey-600)
+}
+
+body[data-panel='workspace'] .button-soft:hover {
+    background: var(--panel-soft, var(--grey-200))
+}
+
+body[data-panel='workspace'] .drawer-footer .button {
+    min-width: 110px
+}
+
+body[data-panel='workspace'] .template-workspace .table-scroll {
+    min-height: 0
+}
+
+body[data-panel='workspace'] .page-heading .page-heading-actions {
+    max-width: 66%;
+    flex-shrink: 0
+}
+
+body[data-panel='workspace'] .status.approved {
+    color: var(--success-text);
+    background: var(--success-bg);
+    border-color: var(--success-line)
+}
+
+body[data-panel='workspace'] .status.sent {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: var(--line)
+}
+
+body[data-panel='workspace'] .page-heading>div:first-child {
+    min-width: 0
+}
+
+body[data-panel='workspace'] #main .table-scroll {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto
+}
+
+body[data-panel='workspace'] #main .card:has(> table, > .table-scroll) {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0;
+    overflow: visible
+}
+
+body[data-panel='workspace'] #main :is(.table-scroll, .card)>table {
+    padding: 0 !important;
+    margin: 0 !important;
+    border-spacing: 0;
+    width: 100%
+}
+
+body[data-panel='workspace'] #main[data-v28-view="today-work"] .page-heading {
+    background: radial-gradient(ellipse at 70% 90%,var(--panel-soft, var(--theme-soft)) 0,transparent 37%)
+}
+
+body[data-panel='workspace'] #main .card:has(> .table-scroll)>h3 {
+    margin: 0 !important;
+    padding: var(--space-3) var(--space-6) 0 !important
+}
+
+body[data-panel='workspace'] #main .card:has(> .table-scroll)>.card-heading {
+    padding: var(--space-4) var(--card-pad) !important;
+    margin: 0 !important
+}
+
+body[data-panel='workspace'] #main .card:has(> .table-scroll)+.card {
+    margin-top: var(--space-5) !important
+}
+
+body[data-panel='workspace'] #main .card:has(> .table-scroll)>p.desc {
+    margin: 0 !important;
+    padding: var(--space-3) var(--space-6) 0 !important;
+    padding-bottom: var(--space-3) !important
+}
+
+@media (width <=640px) {
+    body[data-panel='workspace'] :is(.drawer-heading, .drawer-footer) {
+        padding-inline: var(--space-5)
+    }
+
+    body[data-panel='workspace'] .drawer-body {
+        padding: var(--space-4)
+    }
+
+    body[data-panel='workspace'] .page-heading {
+        flex-direction: column;
+        gap: var(--space-4);
+        min-height: 0;
+        margin-bottom: var(--space-5)
+    }
+
+    body[data-panel='workspace'] .page-heading-actions {
+        width: 100%;
+        gap: var(--space-2);
+        justify-content: flex-start
+    }
+
+    body[data-panel='workspace'] .page-heading .page-heading-actions {
+        max-width: 100%;
+        flex-shrink: 1
+    }
+
+    body[data-panel='workspace'] .page-heading-actions .button {
+        flex: 0 1 auto
+    }
+
+    body[data-panel='workspace'] #main .card:has(> .table-scroll)>.card-heading {
+        padding: var(--space-3) var(--card-pad) !important
+    }
+}
+
+@media (width <=900px) {
+    body[data-panel='workspace'] .page-heading {
+        align-items: flex-start
+    }
+}
+
+@media (width <=550px) {
+    body[data-panel='workspace'] .client-table {
+        min-width: 820px
+    }
+}
+

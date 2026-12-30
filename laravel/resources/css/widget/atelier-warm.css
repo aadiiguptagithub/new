@@ -1,0 +1,61 @@
+/* Signature Terracotta: an arched niche in the coloured heading, a cream card that rises into it like a doorway. */
+.pw-shell[data-widget-design='atelier-warm'] {
+    --pw-accent: #c45212;
+    --pw-btn-ink: #fff;
+    --pw-surface: #fffaf6;
+    --pw-ink: #182230;
+    --pw-label-ink: #182230;
+    --pw-head-bg: #c45212;
+    --pw-head-ink: #fff;
+    --pw-head-muted: #fff;
+    --pw-badge-ink: #fff;
+    --pw-border: #ead8cc;
+    --pw-corner: 12px;
+
+    border-radius: 26px;
+}
+
+.pw-shell[data-widget-design='atelier-warm'] .pw-head {
+    padding-top: 34px;
+    padding-bottom: 56px;
+}
+
+.pw-shell[data-widget-design='atelier-warm'] .pw-head > .pw-art {
+    right: 14px;
+    bottom: 22px;
+    width: 196px;
+    height: 166px;
+    opacity: 0.38;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 164V84a60 60 0 0 1 120 0v80M30 164V84a50 50 0 0 1 100 0v80M6 164h190'/%3E%3Cpath d='M80 34v18M64 70a16 16 0 0 1 32 0zM76 74a4 4 0 0 0 8 0'/%3E%3Cpath d='M52 164v-6M108 164v-6M46 158h68v-24a8 8 0 0 0-16 0v6H62v-6a8 8 0 0 0-16 0zM60 128v-14a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v14M62 146h36'/%3E%3Cpath d='M158 164c-10-8-10-22-3-30v-8h14v8c7 8 7 22-3 30zM162 126c0-20-8-28-16-34M162 126c0-26 4-36 14-46M162 126V96M146 92c-2 8 2 13 8 16M176 80c1 9-4 15-11 18'/%3E%3C/svg%3E");
+}
+
+.pw-shell[data-widget-design='atelier-warm'] .pw-body {
+    position: relative;
+    margin-top: -32px;
+    border-radius: 32px 32px 0 0;
+}
+
+.pw-shell[data-widget-design='atelier-warm'] :is(.pw-submit, .pw-back) {
+    border-radius: 999px;
+}
+
+@container pw (width >= 460px) {
+    .pw-shell[data-widget-design='atelier-warm'] .pw-head > :is(.pw-badge, .pw-title, .pw-intro) {
+        max-width: 60%;
+    }
+
+    .pw-shell[data-widget-design='atelier-warm'] .pw-head {
+        min-height: 216px;
+    }
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='atelier-warm'] .pw-head > .pw-art {
+        opacity: 0.16;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='atelier-warm']) {
+    background: #f6e9df;
+}

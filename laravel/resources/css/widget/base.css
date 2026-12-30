@@ -1,0 +1,552 @@
+/* The website enquiry form: the hosted page, the popup on the studio's own website and the previews in the panel all
+   use this file with one design file from this folder. The popup carries both inside its script (WidgetDesigns::css),
+   so nothing here may depend on the rest of the app. Colours come from the --pw-* values a studio can change. */
+.pw-frame {
+    container: pw / inline-size;
+    width: 100%;
+}
+
+.pw-shell {
+    --pw-accent: #c45212;
+    --pw-btn-ink: #fff;
+    --pw-surface: #fff;
+    --pw-ink: #182230;
+    --pw-label-ink: var(--pw-ink);
+    --pw-border: #d9dee6;
+    --pw-head-bg: var(--pw-surface);
+    --pw-head-ink: var(--pw-ink);
+    --pw-head-muted: var(--pw-ink);
+    --pw-badge-ink: var(--pw-accent);
+    --pw-input-bg: #fff;
+    --pw-line: color-mix(in srgb, var(--pw-ink) 22%, var(--pw-surface));
+    --pw-soft: color-mix(in srgb, var(--pw-accent) 9%, var(--pw-surface));
+    --pw-corner: 10px;
+    --pw-width: 560px;
+    --pw-pad: 32px;
+
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--pw-width);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--pw-border);
+    border-radius: 18px;
+    background: var(--pw-surface);
+    color: var(--pw-ink);
+    box-shadow: 0 24px 60px -18px rgb(15 23 42 / 28%);
+    font-family: 'Outfit Variable', Outfit, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.pw-shell[data-widget-font='system'] {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.pw-shell *,
+.pw-shell *::before,
+.pw-shell *::after {
+    box-sizing: border-box;
+}
+
+.pw-main {
+    min-width: 0;
+}
+
+/* ---- Drawings: one shape in --pw-art-fill (::before) and one line drawing in --pw-art-line (::after) ---- */
+.pw-art {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pw-art::before,
+.pw-art::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+}
+
+.pw-art::after {
+    background: var(--pw-art-line, currentcolor);
+    mask: var(--pw-art) center / contain no-repeat;
+}
+
+/* ---- Heading ---- */
+.pw-head {
+    position: relative;
+    padding: 28px var(--pw-pad) 24px;
+    background: var(--pw-head-bg);
+    color: var(--pw-head-ink);
+}
+
+.pw-head > :not(.pw-art) {
+    position: relative;
+}
+
+.pw-shell .pw-badge {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--pw-badge-ink);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.pw-shell .pw-title {
+    margin: 0;
+    color: var(--pw-head-ink);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+    text-wrap: balance;
+}
+
+.pw-shell .pw-intro {
+    max-width: 46ch;
+    margin: 8px 0 0;
+    color: var(--pw-head-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---- Side panel: only the designs that show it ---- */
+.pw-rail {
+    display: none;
+}
+
+.pw-rail-eyebrow {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.pw-shell .pw-rail-title {
+    margin: 10px 0 0;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.pw-rail-list {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+}
+
+.pw-rail-foot {
+    font-size: 12px;
+}
+
+/* ---- Fields ---- */
+.pw-body {
+    display: grid;
+    gap: 16px;
+    padding: 24px var(--pw-pad) 28px;
+    background: var(--pw-surface);
+}
+
+.pw-form,
+.pw-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.pw-step {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pw-two-col {
+    display: grid;
+    gap: 16px;
+}
+
+@container pw (width >= 460px) {
+    .pw-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.pw-shell .pw-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--pw-label-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pw-field > legend {
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.pw-shell .pw-control {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 13px;
+    border: 1px solid var(--pw-line);
+    border-radius: var(--pw-corner);
+    outline: 0;
+    background: var(--pw-input-bg);
+    box-shadow: none;
+    color: var(--pw-ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.4;
+    opacity: 1;
+    -webkit-text-fill-color: currentcolor;
+}
+
+/* iOS zooms into the page when a field has smaller letters than this. */
+@media (width <= 640px) {
+    .pw-shell .pw-control {
+        font-size: 16px;
+    }
+}
+
+.pw-shell textarea.pw-control {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.pw-shell select.pw-control {
+    appearance: none;
+    padding-right: 38px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentcolor 50%),
+        linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+    background-position: calc(100% - 19px) 55%, calc(100% - 14px) 55%;
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+}
+
+.pw-shell .pw-control option {
+    background: var(--pw-input-bg);
+    color: var(--pw-ink);
+}
+
+.pw-shell .pw-control::placeholder {
+    color: color-mix(in srgb, var(--pw-ink) 62%, var(--pw-input-bg));
+    opacity: 1;
+    -webkit-text-fill-color: currentcolor;
+}
+
+.pw-shell .pw-control:focus {
+    border-color: var(--pw-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pw-accent) 20%, transparent);
+}
+
+.pw-shell [aria-invalid='true'].pw-control {
+    border-color: #d92d20;
+}
+
+/* The choices of a step, as cards: two in a row, three when there are three. */
+.pw-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pw-shell .pw-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    margin: 0;
+    padding: 9px 13px;
+    border: 1px solid var(--pw-line);
+    border-radius: var(--pw-corner);
+    background: var(--pw-input-bg);
+    color: var(--pw-ink);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.pw-shell .pw-choice input {
+    appearance: none;
+    flex: none;
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid color-mix(in srgb, var(--pw-ink) 45%, var(--pw-input-bg));
+    border-radius: 50%;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pw-shell .pw-check input {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    margin: 1px 0 0;
+    accent-color: var(--pw-accent);
+}
+
+.pw-shell .pw-choice input:checked {
+    border: 5px solid var(--pw-accent);
+}
+
+.pw-choice:hover {
+    border-color: var(--pw-accent);
+}
+
+.pw-choice:has(input:focus-visible) {
+    outline: 2px solid var(--pw-accent);
+    outline-offset: 2px;
+}
+
+.pw-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+@container pw (width >= 460px) {
+    .pw-choices:has(> :nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pw-choice:nth-child(3):last-child {
+        grid-column: auto;
+    }
+}
+
+.pw-shell .pw-choice:has(input:checked) {
+    border-color: var(--pw-accent);
+    background: color-mix(in srgb, var(--pw-accent) 10%, var(--pw-input-bg));
+    box-shadow: inset 0 0 0 1px var(--pw-accent);
+}
+
+.pw-shell .pw-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    color: var(--pw-label-ink);
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+/* ---- Buttons ---- */
+.pw-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.pw-shell .pw-submit,
+.pw-shell .pw-back {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    margin: 0;
+    padding: 11px 20px;
+    border: 1px solid var(--pw-accent);
+    border-radius: var(--pw-corner);
+    background: var(--pw-accent);
+    box-shadow: none;
+    color: var(--pw-btn-ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    opacity: 1;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.pw-shell .pw-back {
+    flex: none;
+    border-color: var(--pw-line);
+    background: transparent;
+    color: var(--pw-label-ink);
+    font-weight: 500;
+}
+
+.pw-shell :is(.pw-submit, .pw-back):hover {
+    filter: brightness(1.08);
+}
+
+.pw-shell :is(.pw-submit, .pw-back):focus-visible {
+    outline: 2px solid var(--pw-accent);
+    outline-offset: 3px;
+}
+
+.pw-shell .pw-submit[aria-busy='true'] {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* ---- Steps. Without scripts every step is on the page, under its own name. ---- */
+.pw-shell .pw-step-title {
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    color: var(--pw-label-ink);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.pw-progress,
+.pw-shell .pw-back,
+.pw-shell .pw-next {
+    display: none;
+}
+
+@media (scripting: enabled) {
+    [data-wizard] .pw-progress {
+        display: grid;
+        gap: 8px;
+    }
+
+    [data-wizard]:not(.is-first) .pw-back,
+    [data-wizard]:not(.is-last) .pw-next {
+        display: inline-flex;
+    }
+
+    [data-wizard]:not(.is-last) .pw-send,
+    [data-wizard] .pw-step:not(.is-current) {
+        display: none;
+    }
+}
+
+.pw-progress-bar {
+    display: flex;
+    gap: 5px;
+}
+
+.pw-progress-bar > i {
+    flex: 1;
+    height: 4px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--pw-accent) 20%, var(--pw-surface));
+}
+
+.pw-progress-bar > .is-done {
+    background: var(--pw-accent);
+}
+
+.pw-progress-text {
+    margin: 0;
+    color: color-mix(in srgb, var(--pw-label-ink) 78%, var(--pw-surface));
+    font-size: 12px;
+}
+
+/* ---- Messages ---- */
+.pw-shell .pw-error-note {
+    padding: 12px 14px;
+    border: 1px solid #fecaca;
+    border-radius: var(--pw-corner);
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.pw-error-note ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.pw-error-note a {
+    color: inherit;
+}
+
+.pw-thanks {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 26px 0;
+    text-align: center;
+}
+
+.pw-thanks-mark {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--pw-accent);
+}
+
+.pw-thanks-mark::after {
+    width: 22px;
+    height: 11px;
+    margin-top: -7px;
+    border: solid var(--pw-btn-ink);
+    border-width: 0 0 3px 3px;
+    transform: rotate(-45deg);
+    content: '';
+}
+
+.pw-shell .pw-success-note {
+    max-width: 38ch;
+    margin: 0;
+    color: var(--pw-label-ink);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.pw-thanks a {
+    color: var(--pw-label-ink);
+    font-size: 13px;
+}
+
+@container pw (width < 460px) {
+    .pw-shell {
+        --pw-pad: 20px;
+    }
+
+    .pw-shell .pw-title {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-wizard].is-moving .pw-step.is-current {
+        animation: pw-step-in 0.25s ease;
+    }
+
+    @keyframes pw-step-in {
+        from {
+            opacity: 0;
+            transform: translateX(var(--pw-from, 14px));
+        }
+    }
+}

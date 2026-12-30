@@ -1,0 +1,11 @@
+/*
+ * Public website (Home, Features, Integrations, Pricing and the software pages).
+ * theme.css, custom.css, palette.css and integration-info.css are the site design as delivered;
+ * site.css holds what this Blade version adds.
+ */
+@import url('./website/outfit.css');
+@import url('./website/theme.css');
+@import url('./website/custom.css');
+@import url('./website/integration-info.css');
+@import url('./website/site.css');
+@import url('./website/software.css');

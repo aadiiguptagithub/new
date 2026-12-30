@@ -1,0 +1,288 @@
+/* The strip under every table: how many rows there are on the left, the pages on the right.
+   One component draws it everywhere: components/directory-pagination.blade.php. */
+body[data-panel] .table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: 52px;
+    margin: 0;
+    padding: var(--space-2) var(--card-pad);
+    border-top: 1px solid var(--line);
+    background: var(--table-head);
+    color: var(--grey-600);
+    font-size: var(--text-sm);
+}
+
+.directory-pager {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-width: 0;
+    color: var(--grey-600);
+    font-size: var(--text-sm);
+}
+
+.directory-pager-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--control-small);
+}
+
+.directory-pager-range {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.directory-pager-range strong {
+    color: var(--color-ink);
+    font-weight: var(--weight-strong);
+}
+
+.directory-pager-size {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 1px solid var(--line-strong);
+    color: var(--grey-600);
+    font-size: var(--text-sm);
+}
+
+.pager-per-page {
+    width: auto;
+    min-width: 4.4rem;
+    min-height: var(--control-small);
+    padding-block: 2px;
+}
+
+.directory-pager-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.directory-pager-pages {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.pager-page,
+.pager-ellipsis {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-small);
+    color: var(--grey-700);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.pager-ellipsis {
+    min-width: 20px;
+    color: var(--grey-500);
+}
+
+body[data-panel] a.pager-page:hover {
+    background: var(--theme-soft);
+    color: var(--theme-link);
+}
+
+.pager-page.is-active {
+    background: var(--theme-btn-end);
+    color: var(--on-solid);
+    font-weight: var(--weight-strong);
+}
+
+body[data-panel] .pager-nav-btn {
+    gap: var(--space-1);
+    min-height: 32px;
+    padding-inline: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
+    font-size: var(--text-sm);
+}
+
+body[data-panel] .pager-nav-btn[rel='next'],
+body[data-panel] .pager-nav-btn.is-next {
+    padding-inline: var(--space-3) var(--space-2);
+}
+
+.pager-nav-btn .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.pager-nav-btn:not(.is-next) .icon {
+    transform: rotate(180deg);
+}
+
+.pager-nav-btn.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* A list with few rows fills the screen, so its strip sits at the bottom; on a long list the strip stays in view. */
+.main-column {
+    display: flex;
+    flex-direction: column;
+}
+
+body[data-panel] .content {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-block: 0;
+}
+
+.panel-page-body,
+.panel-page-body > .stack {
+    flex: 1 0 auto;
+    align-content: start;
+}
+
+.panel-page-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.panel-page-body[hidden] {
+    display: none;
+}
+
+.panel-page-body :is(.stack, .boq-template-ui):has(> .table-footer .directory-pager, > .card > .table-footer .directory-pager, > .card > .card-body .table-footer .directory-pager, > .boq-template-ui .table-footer .directory-pager) {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-page-body :is(.boq-template-ui, .card:has(.table-footer), .card-body, .ld-ajax-results):has(.table-footer .directory-pager) {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+body[data-panel] .table-footer:has(.directory-pager) {
+    position: sticky;
+    z-index: 6;
+    bottom: 0;
+    margin-top: auto;
+}
+
+/* The strip below something other than a table reaches the edges of its card too. */
+body[data-panel] .card:not(.client-directory, .boq-list, .template-library) > .card-body:not(:has(> :is(.table-scroll, table))) > .table-footer {
+    margin-inline: calc(-1 * var(--card-pad));
+    margin-bottom: calc(-1 * var(--card-pad));
+}
+
+/* A strip that belongs to several cards is a card of its own. */
+body[data-panel] .stack > .table-footer {
+    bottom: var(--space-3);
+    border: 1px solid var(--card-line);
+    border-radius: var(--card-radius);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+}
+
+body[data-panel] :is(.card, .card-body, .wd-card) > .table-footer:last-child {
+    border-radius: 0 0 calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px);
+}
+
+/* On a phone: two low lines. The count and the row choice, below them the pages as one joined bar in the middle. */
+@media (width <= 760px) {
+    /* The bottom menu stays in view there. */
+    body[data-panel] .table-footer:has(.directory-pager) {
+        position: static;
+        min-height: 0;
+        padding-block: 6px;
+    }
+
+    .directory-pager {
+        flex-flow: column nowrap;
+        flex-basis: 100%;
+        align-items: stretch;
+        gap: 6px;
+        font-size: var(--text-xs);
+    }
+
+    .directory-pager-meta {
+        justify-content: space-between;
+        min-height: 26px;
+    }
+
+    .directory-pager-size {
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        font-size: var(--text-xs);
+    }
+
+    body[data-panel] .directory-pager .pager-per-page {
+        min-width: 3.6rem;
+        height: 26px;
+        min-height: 26px;
+        padding-block: 0;
+        font-size: var(--text-sm);
+    }
+
+    .directory-pager-controls {
+        align-self: center;
+        gap: 0;
+        max-width: 100%;
+        padding: 2px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+    }
+
+    .directory-pager-pages {
+        gap: 0;
+    }
+
+    .pager-page,
+    .pager-ellipsis {
+        min-width: 28px;
+        height: 28px;
+        border-radius: 999px;
+    }
+
+    .pager-ellipsis {
+        min-width: 16px;
+    }
+
+    .pager-nav-btn > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    body[data-panel] .pager-nav-btn,
+    body[data-panel] .pager-nav-btn.is-next {
+        min-width: 32px;
+        height: 28px;
+        min-height: 28px;
+        padding: 0;
+        border-color: transparent;
+        border-radius: 999px;
+        background: none;
+        box-shadow: none;
+    }
+
+    .pager-nav-btn .icon {
+        width: 14px;
+        height: 14px;
+    }
+}

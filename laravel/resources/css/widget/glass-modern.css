@@ -1,0 +1,98 @@
+/* Modern Indigo Studio: a glowing wall with a room drawn from its corner, the form is a pane of glass in front of it. */
+.pw-shell[data-widget-design='glass-modern'] {
+    --pw-accent: #3730a3;
+    --pw-btn-ink: #fff;
+    --pw-surface: #f7f8ff;
+    --pw-ink: #182230;
+    --pw-label-ink: #1e1b4b;
+    --pw-head-start: #312e81;
+    --pw-stripe: #4338ca;
+    --pw-head-ink: #fff;
+    --pw-head-muted: #e0e7ff;
+    --pw-badge-ink: #e0e7ff;
+    --pw-border: #c7d2fe;
+    --pw-corner: 14px;
+    --pw-width: 620px;
+
+    border: 0;
+    border-radius: 28px;
+    background: linear-gradient(150deg, var(--pw-head-start), var(--pw-stripe));
+}
+
+.pw-shell[data-widget-design='glass-modern']::before,
+.pw-shell[data-widget-design='glass-modern']::after {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 34%), transparent 68%);
+    content: '';
+}
+
+.pw-shell[data-widget-design='glass-modern']::before {
+    top: -110px;
+    left: -90px;
+    width: 300px;
+    height: 300px;
+}
+
+.pw-shell[data-widget-design='glass-modern']::after {
+    right: -120px;
+    bottom: -130px;
+    width: 380px;
+    height: 380px;
+}
+
+.pw-shell[data-widget-design='glass-modern'] .pw-head {
+    padding-top: 36px;
+    background: none;
+}
+
+.pw-shell[data-widget-design='glass-modern'] .pw-head > .pw-art {
+    top: 14px;
+    right: 20px;
+    width: 176px;
+    height: 160px;
+    opacity: 0.6;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M110 12l92 48v84l-92 48-92-48V60zM110 192v-84M110 108L18 60M110 108l92-48'/%3E%3Cpath d='M36 88l34 18v34l-34-18zM53 97v34M134 160v-22l34-18v22zM134 138l-14-8 34-18 14 8M184 74v30l-14 7V81zM110 60l34 18-34 18-34-18z'/%3E%3C/svg%3E");
+}
+
+.pw-shell[data-widget-design='glass-modern'] .pw-body {
+    position: relative;
+    z-index: 1;
+    margin: 0 18px 18px;
+    padding-inline: calc(var(--pw-pad) - 14px);
+    border: 1px solid rgb(255 255 255 / 60%);
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--pw-surface) 93%, transparent);
+    box-shadow: 0 18px 40px -16px rgb(15 23 42 / 45%);
+}
+
+.pw-shell[data-widget-design='glass-modern'] :is(.pw-control, .pw-choice) {
+    border-color: var(--pw-border);
+    box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--pw-accent) 70%, transparent);
+}
+
+@container pw (width >= 460px) {
+    .pw-shell[data-widget-design='glass-modern'] .pw-head {
+        min-height: 186px;
+    }
+
+    .pw-shell[data-widget-design='glass-modern'] .pw-head > :is(.pw-badge, .pw-title, .pw-intro) {
+        max-width: 64%;
+    }
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='glass-modern'] .pw-head > .pw-art {
+        opacity: 0.2;
+    }
+
+    .pw-shell[data-widget-design='glass-modern'] .pw-body {
+        margin: 0 8px 8px;
+        padding-inline: 14px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='glass-modern']) {
+    background: #e4e6fb;
+}

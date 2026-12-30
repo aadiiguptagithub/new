@@ -1,0 +1,54 @@
+/* Scoped to the integration directory; original card styling is unchanged. */
+#integration-directory .integration-card[hidden], .integration-info-panel[hidden] { display: none !important; }
+.integration-info-button {
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid #255c7e;
+    border-radius: 50%;
+    background: #fff;
+    color: #255c7e;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .18s, color .18s, box-shadow .18s;
+}
+.integration-info-button:hover, .integration-info-button[aria-expanded="true"] {
+    background: #255c7e;
+    color: #fff;
+    box-shadow: 0 3px 12px #255c7e30;
+}
+.integration-info-button:focus-visible, .integration-info-close:focus-visible { outline: 2px solid #255c7e; outline-offset: 3px; }
+.integration-info-panel {
+    position: fixed;
+    z-index: 10000;
+    width: min(370px, calc(100vw - 24px));
+    padding: 18px;
+    border: 1px solid #d9e5eb;
+    border-radius: 16px;
+    background: #fff;
+    color: #142738;
+    box-shadow: 0 12px 44px #102a4326, 0 2px 8px #102a4310;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    font-family: inherit;
+    text-align: left;
+}
+.integration-info-header { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid #e7eef2; }
+.integration-info-logo { width: 42px; height: 42px; object-fit: contain; padding: 6px; border: 1px solid #e5edf1; border-radius: 10px; flex: none; }
+.integration-info-heading { flex: 1; min-width: 0; }
+.integration-info-category { display: block; color: #255c7e; font-size: 11px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; }
+.integration-info-title { margin: 3px 0 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.integration-info-close { border: 0; background: #f1f5f7; color: #38566a; border-radius: 50%; width: 28px; height: 28px; font-size: 20px; line-height: 1; flex: none; cursor: pointer; }
+.integration-info-label { margin: 13px 0 9px; color: #526879; font-size: 12px; font-weight: 600; }
+.integration-info-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.integration-info-points li { position: relative; padding-left: 21px; font-size: 13px; line-height: 1.45; color: #30495b; }
+.integration-info-points li::before { content: ''; position: absolute; left: 1px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #e5f0f5; }
+.integration-info-points li::after { content: ''; position: absolute; left: 5px; top: 5px; width: 4px; height: 7px; border: solid #255c7e; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.integration-info-note { margin: 14px 0 0; padding-top: 11px; border-top: 1px solid #e7eef2; color: #617484; font-size: 11px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .integration-info-button { transition: none; } }

@@ -1,0 +1,12 @@
+{
+    "outfit": {
+        "normal": "outfit-400",
+        "600": "outfit-600",
+        "bold": "outfit-700"
+    },
+    "rupee": {
+        "normal": "rupee-400",
+        "600": "rupee-600",
+        "bold": "rupee-700"
+    }
+}

@@ -1,0 +1,226 @@
+/* Every side drawer of both panels: one size smaller than the page, and short dropdowns as radio buttons
+   (resources/js/modules/choice-list.js). The Aura chat keeps the sizes of the page. */
+body[data-panel] .drawer:not(.ai-copilot-drawer, .mobile-navigation) {
+    --text-xl: 16px;
+    --text-lg: 14px;
+    --text-base: 12.5px;
+    --text-sm: 12px;
+    --text-xs: 11px;
+    --control-height: 36px;
+    --control-large: 38px;
+    --control-pad: 14px;
+    --field-size: var(--text-base);
+    --field-height: var(--control-height);
+
+    font-size: var(--text-base);
+}
+
+body[data-panel] .drawer:not(.mobile-navigation, .workspace-search) .drawer-heading {
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+}
+
+body[data-panel] .drawer:not(.mobile-navigation, .workspace-search) .drawer-heading h2 {
+    font-size: var(--text-xl);
+}
+
+body[data-panel] .drawer-heading p {
+    margin: 2px 0 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+}
+
+body[data-panel] .drawer:not(.mobile-navigation, .workspace-search, .wd-popup) .drawer-body {
+    padding: var(--space-5);
+}
+
+body[data-panel] .drawer .drawer-footer {
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+}
+
+@media (width <= 640px) {
+    body[data-panel] .drawer:not(.mobile-navigation, .workspace-search) .drawer-heading,
+    body[data-panel] .drawer:not(.mobile-navigation, .workspace-search, .wd-popup) .drawer-body,
+    body[data-panel] .drawer .drawer-footer {
+        padding-inline: var(--space-4);
+    }
+}
+
+/* A pop-up window comes up from the bottom of a phone and is as wide as the screen. */
+@media (width <= 760px) {
+    body[data-panel] :is(dialog.sv-confirm-dialog, dialog.dist-modal, dialog.wa-dialog, dialog.pw-dialog, dialog.studio-help-modal) {
+        inset: auto 0 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 28px);
+        margin: 0;
+        border: 0;
+        border-radius: var(--card-radius) var(--card-radius) 0 0;
+    }
+}
+
+/* On a phone a drawer is a screen of its own: a low heading, and the buttons at the end share one line. */
+@media (width <= 760px) {
+    body[data-panel] .drawer:not(.mobile-navigation, .workspace-search) {
+        width: 100%;
+        max-width: 100%;
+        border-left: 0;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation, .workspace-search) .drawer-heading {
+        flex-wrap: nowrap;
+        gap: var(--space-3);
+        min-height: 52px;
+        padding-block: 9px;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-heading > div:first-child {
+        min-width: 0;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-heading .button-icon {
+        flex: none;
+        width: 34px;
+        min-width: 34px;
+        height: 34px;
+        min-height: 34px;
+        padding: 0;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-footer {
+        flex-flow: row wrap;
+        gap: var(--space-2);
+        padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-footer > .row:not([hidden]) {
+        display: contents;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-footer > form:not([hidden]) {
+        display: flex;
+        flex: 1 1 auto;
+        height: auto;
+    }
+
+    body[data-panel] .drawer:not(.mobile-navigation) .drawer-footer .button {
+        flex: 1 1 auto;
+        justify-content: center;
+        width: auto;
+        min-width: 0;
+        min-height: 38px;
+        padding-inline: 10px;
+        white-space: nowrap;
+    }
+}
+
+/* ---- Short dropdowns as radio buttons ---- */
+.has-choices {
+    position: relative;
+}
+
+/* The dropdown itself stays in the form, unseen, where the browser can still point at it. */
+body[data-panel] select.is-choices {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.choice-list[hidden] {
+    display: none;
+}
+
+.choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    min-height: 34px;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--field-line);
+    border-radius: var(--control-radius);
+    background: var(--surface);
+    color: var(--theme-ink);
+    font: inherit;
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+}
+
+.choice > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.choice-dot {
+    flex: none;
+    box-sizing: border-box;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--grey-400);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.choice:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-accent) 18%, transparent);
+}
+
+.choice:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.choice:hover:not(:disabled) {
+    border-color: var(--panel-hover-border);
+    background: color-mix(in srgb, var(--theme-soft) 45%, var(--surface));
+}
+
+.choice[aria-checked='true'] {
+    border-color: var(--field-accent);
+    background: var(--theme-soft);
+    color: var(--theme-link);
+}
+
+.choice[aria-checked='true'] > .choice-dot {
+    border: 4.5px solid var(--field-accent);
+}
+
+.choice-list.is-invalid > .choice:not([aria-checked='true']) {
+    border-color: var(--color-danger);
+}
+
+/* Four or more choices need the whole row of a two-column form. */
+body[data-panel] .drawer :is(.form-grid, [class*='grid'], [class*='fields'], [class*='columns']) > .has-many-choices {
+    grid-column: 1 / -1;
+}
+
+@media (width <= 760px) {
+    .choice-list {
+        gap: 6px;
+    }
+
+    .choice {
+        min-height: 33px;
+        padding-inline: 10px;
+        font-size: 12px;
+    }
+}

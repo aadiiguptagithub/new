@@ -1,0 +1,122 @@
+/*
+ * What the Blade version of the website adds on top of the design's own stylesheets.
+ * The site's content security policy allows no inline styles, so every former style attribute is a class here.
+ */
+
+[hidden] { display: none !important; }
+
+.ws-skip {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 200;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #255c7e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+.ws-skip:focus { top: 12px; }
+
+/* An uploaded logo can have any shape: show all of it. */
+.ws-logo-img { object-fit: contain; background: #fff; }
+
+/* Entrance of the first screen and of the lower blocks. */
+@keyframes ws-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+.ws-enter { animation: ws-enter 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+    .ws-enter { animation: none; }
+}
+
+.ws-grid-lines {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.ws-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ws-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Bar heights of the small chart on the Features page. */
+.ws-h-35 { height: 35%; }
+.ws-h-42 { height: 42%; }
+.ws-h-47 { height: 47%; }
+.ws-h-57 { height: 57%; }
+.ws-h-61 { height: 61%; }
+.ws-h-70 { height: 70%; }
+.ws-h-76 { height: 76%; }
+.ws-h-83 { height: 83%; }
+.ws-h-87 { height: 87%; }
+.ws-h-91 { height: 91%; }
+.ws-h-96 { height: 96%; }
+.ws-h-100 { height: 100%; }
+
+/* Current page in the header, drawer and bottom bar. */
+header nav a.is-active { color: #255c7e; }
+#ws-mobile-drawer a.is-active { background: rgb(37 92 126 / 0.08); color: #255c7e; }
+
+/* Contact and quote forms. */
+.ws-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.ws-form-status {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #166534;
+}
+.ws-form-status.is-error { color: #b91c1c; }
+[data-ws-lead-form].is-sending button[type='submit'] { opacity: 0.6; pointer-events: none; }
+
+/* Message after a form was sent without the script (plain page reload). */
+.ws-flash {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    z-index: 120;
+    max-width: min(92vw, 520px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #14532d;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgb(15 23 42 / 0.25);
+    transform: translateX(-50%);
+}
+.ws-flash.is-error { background: #b91c1c; }
+
+/* Pricing page: billing-cycle switch and plan counts other than four. */
+.ws-cycle-switch { justify-content: center; margin-top: 18px; }
+@media (min-width: 1024px) {
+    .pricing-plans-grid.ws-plans-1 { grid-template-columns: minmax(0, 360px); justify-content: center; }
+    .pricing-plans-grid.ws-plans-2 { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
+    .pricing-plans-grid.ws-plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Questions on the pricing page open and close without a height animation library. */
+[data-ws-faq] [role='region'] { animation: none; }
+[data-ws-faq] button[aria-expanded='true'] > svg { transform: rotate(180deg); }
+
+/* Footer columns share the full width, with or without the "Legal & Help" column from SaaS Admin. */
+@media (min-width: 640px) {
+    .ws-foot-cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 24px; }
+    .ws-foot-cols > :first-child { flex: 1 0 100%; }
+}
+@media (min-width: 1024px) {
+    .ws-foot-cols { flex-wrap: nowrap; gap: 40px; }
+    .ws-foot-cols > :first-child { flex: 0 1 320px; }
+    .ws-foot-cols > :not(:first-child) { flex: none; }
+}
+/* The round contact buttons stand at the right edge: below this width they would cover the last column. */
+@media (min-width: 640px) and (max-width: 1499px) {
+    .ws-foot-cols { padding-right: 60px; }
+}

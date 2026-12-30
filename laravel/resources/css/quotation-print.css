@@ -1,0 +1,16 @@
+/* The quotation alone on a page, to print or save it from the browser (views/workspace/quotations/print.blade.php). */
+@import url('./outfit.css');
+@import url('./paper-colors.css');
+@import url('./quotation-a4.css');
+@import url('./quotation-book.css');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #1f2937;
+    font: 12px/1.5 'Outfit Variable', Outfit, Arial, sans-serif;
+}

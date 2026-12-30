@@ -1,0 +1,301 @@
+/* Both panels on a phone, with the sizes of a phone app: small letters, low buttons, less room around things, and
+   every row of tabs or chips on one line that slides sideways. Tables are in phone-tables.css, the two menus in
+   phone-navigation.css. */
+@media screen and (width <= 760px) {
+    body[data-panel] {
+        --text-xs: 10px;
+        --text-sm: 11px;
+        --text-base: 12px;
+        --text-lg: 13px;
+        --text-xl: 16px;
+        --text-2xl: 17px;
+        --text-figure: 18px;
+        --control-height: 36px;
+        --control-small: 30px;
+        --control-large: 38px;
+        --control-pad: 12px;
+        --field-size: 12.5px;
+        --field-pad: 10px;
+        --card-pad: 12px;
+        --card-space: 12px;
+        --card-bottom: 14px;
+        --space-5: 14px;
+        --space-6: 16px;
+        --space-8: 20px;
+        --icon-size: 16px;
+        --header-height: 52px;
+        --bottom-nav: 56px;
+        --card-radius: 12px;
+        --control-radius: 8px;
+
+        font-size: var(--text-base);
+    }
+
+    /* ---- Head of the page: only the bar with the menu stays in view, the BOQ's own bar scrolls away ---- */
+    .workspace-header {
+        display: contents;
+    }
+
+    body[data-panel] .topbar {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        background: var(--surface);
+    }
+
+    .context-bar {
+        background: var(--surface);
+    }
+
+    body[data-panel] .topbar :is(.header-search, .topbar-ai-btn, .topbar-help-btn, .topbar-notify-btn, .menu-toggle) {
+        width: 34px;
+        min-width: 34px;
+        height: 34px;
+        min-height: 34px;
+    }
+
+    /* Menu and clock on the left, then Aura, search and the bell. Help stands in the side menu. */
+    body[data-panel] .topbar .header-breadcrumb {
+        margin-right: auto;
+    }
+
+    body[data-panel] .topbar .topbar-account {
+        display: contents;
+    }
+
+    body[data-panel] .topbar .topbar-help-btn {
+        display: none;
+    }
+
+    body[data-panel] .topbar .topbar-ai-btn {
+        order: 1;
+    }
+
+    body[data-panel] .topbar .header-search {
+        order: 2;
+        margin-left: 0;
+    }
+
+    body[data-panel] .topbar :is(.notify-menu, .account-menu) {
+        order: 3;
+    }
+
+    body[data-panel] #main .page-heading {
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+    }
+
+    body[data-panel] #main .page-heading p {
+        margin-top: 2px;
+        line-height: 1.45;
+    }
+
+    body[data-panel] #main .page-heading-actions {
+        gap: var(--space-2);
+    }
+
+    /* ---- Number cards ---- */
+    body[data-panel] .kpi-cards {
+        gap: var(--space-2);
+    }
+
+    body[data-panel] .kpi-card {
+        padding: var(--space-2) 10px 10px;
+        border-top-width: 3px;
+    }
+
+    .kpi-card > header {
+        min-height: 26px;
+    }
+
+    .kpi-card .kpi-label {
+        font-size: 11px;
+    }
+
+    .kpi-mark {
+        width: 26px;
+        height: 26px;
+    }
+
+    .kpi-card .kpi-mark .icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .kpi-value {
+        --kpi-size: var(--text-figure);
+
+        min-height: 24px;
+        margin-top: 0;
+    }
+
+    .kpi-card .kpi-note {
+        margin-top: 2px;
+        line-height: 1.35;
+    }
+
+    /* ---- Cards ---- */
+    body[data-panel] #main .card > .card-heading {
+        gap: var(--space-2);
+        min-height: 0;
+        padding: 10px var(--card-pad);
+    }
+
+    /* Title on the left, its buttons on the right; only several buttons need a line of their own. */
+    body[data-panel] #main .card-heading > .table-toolbar {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding: 0;
+    }
+
+    body[data-panel] #main .card-heading > .table-toolbar > div:first-child {
+        flex: 1 1 170px;
+        min-width: 0;
+    }
+
+    body[data-panel] #main .card-heading p {
+        margin-top: 1px;
+        line-height: 1.4;
+    }
+
+    body[data-panel] #main .card-heading .button {
+        --control-height: 32px;
+        --control-pad: 10px;
+    }
+
+    /* ---- Search and filters above a list: the search takes the line, the rest stands two in a row ---- */
+    body[data-panel] #main :is(.taxonomy-filter-bar, .template-search-form, .work-filter-form, .company-directory-filter, .plan-filter-bar, .ledger-filters, .platform-filter-fields, .mp-search-bar, .cr-filter-bar, .client-work-filters) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+        gap: var(--space-2);
+        width: 100%;
+
+        & > * {
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            margin: 0;
+        }
+
+        & > :is(input[type='search'], :has(input[type='search']), :first-child:has(input)) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    body[data-panel] #main .template-search-form {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        & > :is(input[type='search'], :has(input[type='search']), :first-child:has(input)) {
+            grid-column: auto;
+        }
+    }
+
+    body[data-panel] #main .cr-filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body[data-panel] #main .cr-filter-select {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+        text-overflow: ellipsis;
+    }
+
+    body[data-panel] #main .cr-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2);
+    }
+
+    body[data-panel] #main .cr-stat-tile {
+        min-width: 0;
+        padding: var(--space-3);
+    }
+
+    /* ---- Tabs and chips: one line that slides, from edge to edge of the card ---- */
+    body[data-panel] #main :is(nav.analytics-controls, .analytics-controls > .analytics-controls, .boq-desk-tabs, .template-tabs, .intg-cat-tabs, .intg-modal-tabs, .dist-tabs, .work-filter-tabs, .follow-up-buckets, .sv-filter-strip, .company-tabs, .sv-nav-tabs, .lead-detail-tabs, .ltb-right, .sc-filters, .ld-ajax-results > .chip-options:not([hidden])) {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        min-width: 0;
+        max-width: 100%;
+        overflow: auto hidden;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--card-pad);
+        scrollbar-width: none;
+    }
+
+    body[data-panel] #main :is(nav.analytics-controls, .analytics-controls > .analytics-controls, .boq-desk-tabs, .template-tabs, .intg-cat-tabs, .intg-modal-tabs, .dist-tabs, .work-filter-tabs, .follow-up-buckets, .sv-filter-strip, .company-tabs, .sv-nav-tabs, .lead-detail-tabs, .ltb-right, .sc-filters, .ld-ajax-results > .chip-options) > * {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+
+    body[data-panel] #main :is(.analytics-chip, .sv-filter-pill, .follow-up-chip, .chip, .dist-tab, .ltb-pill-btn) {
+        min-height: 30px;
+        padding: 0 11px;
+        font-size: 12px;
+        line-height: 1;
+    }
+
+    body[data-panel] #main :is(.boq-desk-tab, .intg-cat-tab, .ld-stage-pill, .sv-nav-tab) {
+        font-size: 12.5px;
+    }
+
+    /* A sliding line must not make the page wider. */
+    body[data-panel] #main .stack {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* ---- Tools above the lead list: the search takes the first line, view and the rest slide on the second ---- */
+    .ltb-bar {
+        gap: var(--space-2);
+        padding: 10px var(--card-pad);
+    }
+
+    body[data-panel] #main .ltb-left {
+        display: contents;
+    }
+
+    .ltb-search {
+        flex: 1 1 100%;
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        height: 34px;
+    }
+
+    body[data-panel] #main .ltb-bar > .ltb-right {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .ltb-view-trigger {
+        max-width: 56vw;
+    }
+
+    .ltb-view-trigger > [data-lead-view-label] {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* A small menu of the bar opens from the bottom, like a menu of a phone app. */
+    .ltb-bar .ltb-popover {
+        position: fixed;
+        z-index: 60;
+        inset: auto 0 0;
+        min-width: 0;
+        max-width: none;
+        max-height: 72dvh;
+        padding: var(--space-3) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom));
+        overflow: auto;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 0 0 100vmax rgb(var(--shade) / 42%);
+    }
+}

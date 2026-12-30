@@ -1,0 +1,578 @@
+/* The quotation as a small book: cover, items (quotation-a4.css) and the closing page with the terms.
+   The PDF writer reads this file too, so it uses no colour or size from the panel. */
+.qa4-book {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 210mm;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.qa4-book :is(.qa4-cover, .qa4-closing) :is(p, dl, dd, ol) {
+    margin: 0;
+}
+
+/* ---- Cover ---- */
+.qa4-sheet.qa4-cover {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.qa4-cover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 118px;
+    padding: 20px 44px;
+    box-sizing: border-box;
+}
+
+.qa4-cover-logo {
+    display: block;
+    flex: 0 0 auto;
+    max-width: 230px;
+    max-height: 74px;
+    object-fit: contain;
+}
+
+.qa4-cover-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--qa4-accent);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.qa4-cover-studio {
+    display: grid;
+    gap: 2px;
+    text-align: right;
+}
+
+.qa4-cover-studio strong {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--qa4-ink);
+}
+
+.qa4-cover-studio span {
+    font-size: 13px;
+    color: var(--qa4-muted);
+}
+
+.qa4-cover-banner {
+    aspect-ratio: 16 / 9;
+    background: var(--qa4-deep);
+}
+
+.qa4-cover-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.qa4-cover-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 262px;
+    min-height: 164px;
+    color: #fff;
+}
+
+.qa4-cover-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 28px 26px 44px;
+    background: var(--qa4-deep);
+}
+
+.qa4-cover-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #ffffffc7;
+}
+
+.qa4-cover-name {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: #fff;
+}
+
+.qa4-cover-name.is-long {
+    font-size: 21px;
+    line-height: 1.28;
+}
+
+.qa4-sheet:is(
+    [data-quote-template='terracotta'],
+    [data-quote-template='gallery'],
+    [data-quote-template='obsidian'],
+    [data-quote-template='olive'],
+    [data-quote-template='forest']
+) :is(.qa4-cover-name, .qa4-closing-title) {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 400;
+}
+
+.qa4-cover-size {
+    font-size: 13px;
+    color: #ffffffd9;
+}
+
+.qa4-cover-total {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 24px 28px;
+    background: var(--qa4-accent);
+}
+
+.qa4-cover-total span {
+    font-size: 12.5px;
+    color: #ffffffe6;
+}
+
+.qa4-cover-total strong {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+.qa4-cover-people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 44px;
+    padding: 32px 44px 26px;
+}
+
+.qa4-cover-people > div {
+    padding-left: 16px;
+    border-left: 3px solid var(--qa4-accent);
+}
+
+.qa4-cover-label {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 12px;
+    color: var(--qa4-muted);
+}
+
+.qa4-cover-people strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--qa4-ink);
+}
+
+.qa4-cover-people p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--qa4-muted);
+}
+
+.qa4-cover-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    margin: 0 44px !important;
+    border-top: 1px solid var(--qa4-line);
+    border-bottom: 1px solid var(--qa4-line);
+}
+
+.qa4-cover-facts > div {
+    padding: 14px 14px 15px;
+    border-left: 1px solid var(--qa4-line);
+}
+
+.qa4-cover-facts > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.qa4-cover-facts dt {
+    font-size: 12px;
+    color: var(--qa4-muted);
+}
+
+.qa4-cover-facts dd {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--qa4-ink);
+}
+
+.qa4-cover-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: auto;
+    padding: 18px 44px 22px;
+    font-size: 12px;
+    color: var(--qa4-muted);
+}
+
+.qa4-cover-foot span:last-child {
+    flex: 0 0 auto;
+    font-weight: 600;
+    color: var(--qa4-ink);
+}
+
+/* ---- Items page: what stands next to the totals ---- */
+.qa4-spaces dl {
+    margin: 0;
+}
+
+.qa4-spaces dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--qa4-line);
+    font-size: 12px;
+}
+
+.qa4-spaces dt {
+    color: var(--qa4-muted);
+}
+
+.qa4-spaces dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.qa4-words {
+    margin: 12px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--qa4-ink);
+}
+
+.qa4-words span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--qa4-muted);
+}
+
+/* ---- Closing page ---- */
+.qa4-closing-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--qa4-accent);
+}
+
+.qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) .qa4-closing-head {
+    margin: 0 -36px;
+    padding: 28px 36px 24px;
+    background: var(--qa4-deep);
+}
+
+.qa4-closing-head .qa4-eyebrow {
+    letter-spacing: 0.02em;
+    font-size: 12px;
+}
+
+.qa4-closing-title {
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.qa4-closing-head p {
+    font-size: 12px;
+    text-align: right;
+    color: var(--qa4-muted);
+}
+
+.qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) .qa4-closing-head :is(.qa4-eyebrow, .qa4-closing-title, p) {
+    color: #fff;
+}
+
+.qa4-terms-list {
+    counter-reset: term;
+    padding: 0;
+    list-style: none;
+}
+
+.qa4-terms-list li {
+    counter-increment: term;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--qa4-line);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--qa4-ink);
+    break-inside: avoid;
+}
+
+.qa4-terms-list li::before {
+    content: counter(term, decimal-leading-zero);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--qa4-accent);
+}
+
+.qa4-accept {
+    margin-top: auto;
+    padding: 20px 24px 22px;
+    border-radius: 10px;
+    background: var(--qa4-accent-soft);
+    break-inside: avoid;
+}
+
+.qa4-accept-lead p {
+    font-size: 13px;
+    color: var(--qa4-ink);
+}
+
+.qa4-accept .qa4-signatures {
+    margin-top: 0;
+    padding-top: 10px;
+}
+
+.qa4-accept .qa4-sig-line {
+    display: flex;
+    align-items: flex-end;
+    height: 74px;
+    padding-bottom: 6px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--qa4-muted);
+}
+
+.qa4-sig-line img {
+    display: block;
+    max-width: 190px;
+    max-height: 62px;
+    object-fit: contain;
+}
+
+.qa4-contact {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 96px;
+    gap: 28px;
+    padding: 20px 24px;
+    border-radius: 10px;
+    background: var(--qa4-deep);
+    color: #ffffffd9;
+    font-size: 12.5px;
+    break-inside: avoid;
+}
+
+.qa4-contact strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.qa4-contact span {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.qa4-contact img {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    width: 92px;
+}
+
+@media screen and (width <= 820px) {
+    .qa4-cover-head {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .qa4-cover-band {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .qa4-cover-title,
+    .qa4-cover-total {
+        padding: 18px 16px;
+    }
+
+    .qa4-cover-people {
+        padding: 22px 16px;
+        gap: 20px 24px;
+    }
+
+    .qa4-cover-facts {
+        margin: 0 16px !important;
+    }
+
+    .qa4-cover-foot {
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding: 16px;
+    }
+
+    .qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) .qa4-closing-head {
+        margin: 0 -16px;
+        padding: 20px 16px;
+    }
+}
+
+@media screen and (width <= 560px) {
+    .qa4-book {
+        gap: 14px;
+    }
+
+    .qa4-cover-logo {
+        max-width: 120px;
+        max-height: 52px;
+    }
+
+    .qa4-cover-mark {
+        width: 44px;
+        height: 44px;
+        font-size: 21px;
+    }
+
+    .qa4-cover-studio strong {
+        font-size: 16px;
+    }
+
+    .qa4-cover-name {
+        font-size: 23px;
+    }
+
+    .qa4-cover-people,
+    .qa4-contact {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .qa4-cover-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+    }
+
+    .qa4-cover-facts > div {
+        padding: 11px 0;
+        border-left: 0;
+    }
+
+    .qa4-closing-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .qa4-accept .qa4-signatures {
+        gap: 4px;
+    }
+
+    .qa4-closing-head p {
+        text-align: left;
+    }
+
+    .qa4-contact {
+        gap: 14px;
+        padding-right: 116px;
+    }
+}
+
+/* On paper the cover fills its page to the edge; the other pages keep the margin and count themselves. */
+@page quotation {
+    @bottom-right {
+        content: 'Page ' counter(page) ' of ' counter(pages);
+        font: 8pt 'Outfit Variable', Outfit, Arial, sans-serif;
+        color: #5a6475;
+    }
+}
+
+@page quotation-cover {
+    margin: 0;
+
+    @bottom-right {
+        content: none;
+    }
+}
+
+@media print {
+    .qa4-book {
+        display: block;
+        max-width: none;
+    }
+
+    .qa4-sheet {
+        page: quotation;
+        padding: 18px 1px 0 !important;
+        break-before: page;
+    }
+
+    .qa4-sheet:is([data-quote-template='formal'], [data-quote-template='gallery']) {
+        padding: 20px 24px !important;
+    }
+
+    .qa4-sheet:is([data-quote-template='signature'], [data-quote-template='terracotta'], [data-quote-template='forest']) {
+        padding: 0 1px 0 20px !important;
+    }
+
+    .qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) {
+        padding: 0 22px 16px !important;
+    }
+
+    .qa4-sheet:is([data-quote-template='executive'], [data-quote-template='obsidian']) :is(.qa4-header, .qa4-closing-head) {
+        margin: 0 -22px;
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .qa4-sheet.qa4-cover {
+        page: quotation-cover;
+        width: 210mm;
+        height: 296.6mm;
+        padding: 0 !important;
+        break-before: auto;
+        break-after: page;
+    }
+
+    .qa4-sheet.qa4-closing {
+        min-height: 276mm !important;
+    }
+
+    .qa4-milestones,
+    .qa4-room-row,
+    .qa4-item-row {
+        break-inside: avoid;
+    }
+
+    .qa4-room-row {
+        break-after: avoid;
+    }
+}

@@ -1,0 +1,58 @@
+/* Sizes shared by every page of both panels. Colours and the studio themes are in themes.css, the look of
+   cards in cards.css and kpi-cards.css, of fields and dropdowns in fields.css, of the calendar in
+   date-time-picker.css and of the loading outline in page-skeleton.css. */
+:root {
+    /* Letters. */
+    --text-xs: 11.5px; /* labels, tags, table headings */
+    --text-sm: 12.5px; /* helper text, second lines, dense tables */
+    --text-base: 13px; /* body, fields, buttons, menu */
+    --text-lg: 15px; /* card titles */
+    --text-xl: 18px; /* page titles */
+    --text-2xl: 22px; /* large figures inside a card */
+    --text-figure: 24px; /* number cards */
+
+    /* How heavy: change it here and every page follows. */
+    --weight-medium: 450; /* buttons, labels, menu, tags */
+    --weight-strong: 500; /* names, amounts, table headings */
+    --weight-title: 550; /* page and card titles, large figures */
+
+    /* Buttons, fields and dropdowns share these heights, so they line up in one row. */
+    --control-height: 40px;
+    --control-small: 34px; /* inside table rows */
+    --control-large: 44px; /* the main button of a form */
+    --control-pad: 16px;
+
+    /* Heading, text and first table column of a card start on one line. */
+    --bottom-nav: 60px;
+    --card-pad: 20px;
+
+    /* Distances. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px; /* only inside cards */
+    --space-6: 24px;
+    --space-8: 32px;
+    --card-space: var(--space-5);
+    --card-bottom: var(--space-6);
+    --sidebar: 13.25rem;
+    --header-height: 4rem;
+
+    /* Icons: one size and one line. */
+    --icon-size: 18px;
+    --icon-stroke: 1.75;
+
+    /* Corners, from small to large. Pills and circles keep 999px and 50%. */
+    --radius-tag: 6px; /* tags, small marks */
+    --radius-small: 8px; /* icon squares, small buttons, notes */
+    --control-radius: 9px; /* buttons, fields, dropdowns, tabs */
+    --radius-box: 12px; /* boxes inside a card, popups */
+    --card-radius: 14px; /* cards and drawers */
+}
+
+@media (width <= 640px) {
+    :root {
+        --card-pad: 16px;
+    }
+}

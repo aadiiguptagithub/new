@@ -1,0 +1,85 @@
+/* Obsidian & Champagne Gold: everything centred inside a double gold frame, under an art-deco fan. */
+.pw-shell[data-widget-design='obsidian-gold'] {
+    --pw-accent: #b8892d;
+    --pw-btn-ink: #17120a;
+    --pw-surface: #181c24;
+    --pw-ink: #f8fafc;
+    --pw-label-ink: #e2e8f0;
+    --pw-head-bg: #12161d;
+    --pw-head-ink: #f8fafc;
+    --pw-head-muted: #cbd5e1;
+    --pw-badge-ink: #eab308;
+    --pw-border: #2e3646;
+    --pw-input-bg: #0e1218;
+    --pw-corner: 3px;
+    --pw-width: 580px;
+
+    border-radius: 6px;
+    background: linear-gradient(var(--pw-head-bg), var(--pw-surface) 55%);
+}
+
+.pw-shell[data-widget-design='obsidian-gold']::before,
+.pw-shell[data-widget-design='obsidian-gold']::after {
+    position: absolute;
+    z-index: 1;
+    inset: 10px;
+    border: 1px solid var(--pw-badge-ink);
+    border-radius: 2px;
+    opacity: 0.75;
+    pointer-events: none;
+    content: '';
+}
+
+.pw-shell[data-widget-design='obsidian-gold']::after {
+    inset: 14px;
+    opacity: 0.3;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-head {
+    padding-top: 118px;
+    background: none;
+    text-align: center;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-head > .pw-art {
+    top: 26px;
+    left: calc(50% - 115px);
+    width: 230px;
+    height: 80px;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -5 240 89' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M120 80V8M120 80L88 14M120 80l32-66M120 80L62 30M120 80l58-50M120 80L46 52M120 80l74-28'/%3E%3Cpath d='M46 52a78 78 0 0 1 148 0M62 60a60 60 0 0 1 116 0M80 67a42 42 0 0 1 80 0M98 74a23 23 0 0 1 44 0'/%3E%3Cpath d='M4 80h232M4 76h26M210 76h26M120 2l4 5-4 5-4-5z'/%3E%3C/svg%3E");
+    --pw-art-line: var(--pw-badge-ink);
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-title {
+    font-weight: 400;
+    font-size: 28px;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-intro {
+    margin-inline: auto;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-body {
+    padding-top: 6px;
+    padding-bottom: 40px;
+    background: none;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-submit {
+    letter-spacing: 0.04em;
+}
+
+.pw-shell[data-widget-design='obsidian-gold'] .pw-control {
+    color-scheme: dark;
+}
+
+@container pw (width < 460px) {
+    .pw-shell[data-widget-design='obsidian-gold'] {
+        --pw-pad: 28px;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='obsidian-gold']) {
+    background: #0b0e13;
+}

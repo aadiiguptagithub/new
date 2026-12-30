@@ -1,0 +1,405 @@
+/* Workspace dashboard. The charts share their marks with reference-home.css, which the SaaS dashboard uses too. */
+.wd {
+    --panel-border: var(--card-line);
+
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+}
+
+.wd-card, .wd .card { overflow: hidden; }
+
+/* Header. Its parts have fixed places and widths, so nothing moves when the view, the period or the member changes. */
+.wd-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-4) var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    background: linear-gradient(100deg, var(--theme-soft), color-mix(in srgb, var(--theme-soft) 30%, var(--surface)));
+    border: 1px solid var(--card-outline);
+    border-radius: var(--card-radius);
+}
+
+.wd-head-copy { min-width: 0; }
+.wd-head h1 { margin: 0; overflow: hidden; color: var(--theme-ink); text-overflow: ellipsis; white-space: nowrap; }
+.wd-head p { margin: var(--space-1) 0 0; overflow: hidden; font-size: var(--text-base); color: var(--theme-muted); text-overflow: ellipsis; white-space: nowrap; }
+.wd-controls, .wd-actions, .wd-filters, .wd-card-tools { display: flex; align-items: center; gap: var(--space-3); }
+.wd-card-tools { flex-wrap: wrap; }
+.wd-actions { justify-content: flex-end; }
+
+/* With a choice of views there is a second line: the views on its left, the filters on its right. */
+.wd-head.has-views { grid-template-columns: minmax(0, 1fr) auto; }
+.wd-head.has-views .wd-controls { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; }
+.wd .wd-filters select { width: 158px; max-width: none; text-overflow: ellipsis; }
+.wd .wd-filters select[name='member'] { width: 200px; }
+
+.wd-segments {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--card-outline);
+    border-radius: var(--control-radius);
+}
+
+.wd-segments :is(a, button) {
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    color: var(--theme-muted);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-small);
+    cursor: pointer;
+}
+
+.wd-segments :is(a, button):hover { color: var(--theme-ink); }
+.wd-segments :is(a[aria-current], button[aria-pressed='true']) { font-weight: var(--weight-strong); color: var(--theme-link); background: var(--theme-soft); }
+.wd-segments :is(a, button):focus-visible { outline: 2px solid var(--theme-link); outline-offset: 1px; }
+.wd-segments-small :is(a, button) { padding: var(--space-1) var(--space-3); font-size: var(--text-xs); }
+
+.wd select {
+    min-height: var(--control-height);
+    max-width: 180px;
+    padding-block: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+}
+
+.wd .wd-select-main { border-color: color-mix(in srgb, var(--theme-link) 45%, var(--surface)); }
+.wd .wd-card-period select {
+    min-height: var(--control-small);
+    padding: 3px var(--space-6) 3px var(--space-3);
+    background-position: right 7px center;
+    font-size: var(--text-xs);
+    border-radius: var(--radius-small); }
+
+button.wd-pill { font-family: inherit; cursor: pointer; }
+button.wd-pill:hover { border-color: var(--theme-link); }
+.wd-pill-blue { color: var(--info-text); background: var(--info-bg); border-color: var(--line); }
+
+/* What needs attention now */
+.wd-alerts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+
+.wd-alert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-3) var(--space-3);
+    color: var(--theme-ink);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--wd-tone) 6%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--wd-tone) 38%, var(--surface));
+    border-radius: var(--radius-box);
+}
+
+.wd-alert-amber { --wd-tone: var(--tone-amber); }
+.wd-alert-orange { --wd-tone: var(--tone-orange); }
+.wd-alert-rose { --wd-tone: var(--tone-rose); }
+.wd-alert-teal { --wd-tone: var(--tone-teal); }
+.wd-alert-green { --wd-tone: var(--tone-green); }
+button.wd-alert { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.wd-alert:hover { background: color-mix(in srgb, var(--wd-tone) 13%, var(--surface)); }
+.wd-alert-icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; color: color-mix(in srgb, var(--wd-tone) 80%, var(--grey-800)); background: color-mix(in srgb, var(--wd-tone) 18%, var(--surface)); border-radius: var(--radius-small); }
+.wd-alert-icon .icon { width: var(--icon-size); height: var(--icon-size); }
+.wd-alert-copy { flex: 1; min-width: 0; }
+.wd-alert-copy strong { display: block; font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.3; }
+.wd-alert-copy small { display: block; margin-top: 2px; font-size: var(--text-xs); line-height: 1.35; color: var(--theme-muted); }
+.wd-alert-count { flex: none; min-width: 28px; padding: 3px var(--space-2); font-size: var(--text-sm); text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--wd-tone) 20%, var(--surface)); border-radius: 999px; }
+.wd-alert .wd-alert-go { flex: none; width: 14px; height: 14px; margin-left: calc(var(--space-1) * -1); color: color-mix(in srgb, var(--wd-tone) 80%, var(--grey-800)); }
+
+/* Nothing waits: the card steps back, so the eye goes to the ones that do. */
+.wd-alert.is-clear { background: var(--surface); border-color: var(--card-line); }
+.wd-alert.is-clear .wd-alert-count { background: var(--grey-100); }
+
+/* Rows of cards */
+.wd-row { display: grid; gap: var(--space-5); }
+.wd-row > * { min-width: 0; }
+.wd-row-wide { grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); }
+.wd-row-half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Three small tables side by side. The heads share one height, so the lines of all three stay level. */
+.wd-row-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wd-row-trio > .wd-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.wd-row-trio .wd-card-head { column-gap: var(--space-2); padding-inline: var(--space-3); }
+.wd-row-trio .wd-card-head > :first-child { flex-basis: 140px; }
+.wd-row-trio .wd-card-tools { flex-wrap: nowrap; gap: var(--space-2); }
+.wd .wd-row-trio .wd-card-period select { padding-inline: var(--space-2) var(--space-6); }
+.wd-row-trio .wd-table { table-layout: fixed; width: 100%; min-width: 0; }
+.wd .wd-row-trio .wd-table :is(th, td) { padding: var(--space-2) var(--space-1); text-align: right; }
+.wd .wd-row-trio .wd-table :is(th, td):first-child { width: 37%; padding-left: var(--space-3); text-align: left; }
+.wd .wd-row-trio .wd-table :is(th, td):last-child { width: 18%; padding-right: var(--space-3); }
+.wd-row-trio .wd-source { gap: var(--space-2); }
+.wd-row-charts { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+.wd-row-charts:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.wd-stack { display: grid; gap: var(--space-5); }
+.wd-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--card-pad) var(--space-4); }
+.wd-card-head > :first-child { flex: 1 1 210px; min-width: 0; }
+.wd-card-head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-lg); font-weight: var(--weight-title); letter-spacing: -.01em; color: var(--theme-ink); }
+.wd-card-head h2 .icon { width: var(--icon-size); height: var(--icon-size); color: var(--theme-link); }
+.wd-card-head p { margin: 3px 0 0; font-size: 12px; color: var(--theme-muted); }
+.wd-link, .wd-card-foot a { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--theme-link); text-decoration: none; }
+.wd-link:hover, .wd-card-foot a:hover { text-decoration: underline; }
+.wd-card-foot { padding: var(--space-3) var(--card-pad); border-top: 1px solid var(--card-line); }
+.wd-none { margin: 0; padding: var(--space-5) var(--space-5) var(--space-6); font-size: var(--text-sm); color: var(--theme-muted); }
+
+/* Tables */
+.wd-tall { max-height: 432px; overflow-y: auto; }
+.wd .wd-table { font-variant-numeric: tabular-nums; }
+.wd .wd-table :is(th, td) { padding: var(--space-3) var(--space-4); font-size: var(--text-base); border-bottom: 1px solid var(--card-line); }
+.wd .wd-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+.wd .wd-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--space-3);
+    font-size: var(--text-xs);
+}
+
+.wd .wd-table tbody th { font-weight: var(--weight-strong); white-space: normal; color: var(--theme-ink); background: none; }
+.wd .wd-table tbody th :is(a, .wd-open) { display: inline-flex; align-items: center; gap: var(--space-2); color: inherit; text-decoration: none; }
+.wd .wd-table tbody th :is(a, .wd-open):hover { color: var(--theme-link); text-decoration: underline; }
+.wd .wd-table tbody th .wd-open { max-width: 100%; padding: 0; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+/* The name is the button, the whole line is its target. */
+.wd-table tbody tr:has(.wd-open) { position: relative; cursor: pointer; }
+.wd-open::after { position: absolute; inset: 0; content: ''; }
+.wd-open:focus-visible { outline: none; }
+.wd-open:focus-visible::after { outline: 2px solid var(--theme-link); outline-offset: -2px; border-radius: var(--radius-tag); }
+.wd .wd-table tbody th :is(a, .wd-open) .icon { width: 13px; height: 13px; color: var(--theme-muted); }
+.wd .wd-table tbody th small { display: block; margin-top: 3px; font-size: var(--text-xs); font-weight: 400; color: var(--theme-muted); }
+.wd .wd-table :is(th, td):last-child:not(:first-child) { text-align: right; }
+.wd .wd-table tbody td:last-child { font-weight: var(--weight-strong); }
+.wd .wd-table .is-picked > :is(th, td) { background: var(--row-selected); }
+.wd-table-loose { min-width: 600px; }
+.wd-source { display: inline-flex; align-items: center; gap: var(--space-3); }
+.wd-dot { width: 9px; height: 9px; background: var(--grey-400); border-radius: 50%; }
+.wd-source-whatsapp { background: var(--success); }
+.wd-source-instagram { background: var(--danger); }
+:is(.wd-source-meta, .wd-source-facebook) { background: var(--info); }
+.wd-source-organic_website { background: var(--teal); }
+.wd-source-google_ads { background: var(--warning); }
+.wd-source-referral { background: var(--violet); }
+.wd-when, .wd-table .badge { white-space: nowrap; }
+.wd-tag { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--theme-ink); background: color-mix(in srgb, var(--theme-soft) 75%, var(--surface)); border-radius: 999px; }
+.wd-tag-dot::before { flex: none; width: 6px; height: 6px; content: ''; background: var(--theme-btn-start); border-radius: 50%; }
+
+/* Site visit status: the four steps of a visit keep one colour each, in the boxes and in the table */
+.wd-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0 var(--space-5) var(--space-4); list-style: none; }
+.wd-boxes li { padding: var(--space-3) var(--space-1) var(--space-2); text-align: center; background: color-mix(in srgb, var(--wd-tone) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--wd-tone) 28%, var(--surface)); border-radius: var(--radius-box); }
+.wd-boxes strong { display: block; font-size: var(--text-xl); font-weight: var(--weight-strong); line-height: 1.15; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--wd-tone) 52%, var(--grey-900)); }
+.wd-boxes span { display: block; margin-top: 3px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--theme-muted); }
+.wd-boxes li:has(button) { padding: 0; }
+.wd-boxes button { width: 100%; padding: var(--space-3) var(--space-1) var(--space-2); font: inherit; background: none; border: 0; border-radius: var(--radius-box); cursor: pointer; }
+.wd-boxes button:hover { background: color-mix(in srgb, var(--wd-tone) 9%, transparent); }
+.wd-boxes button:focus-visible { outline: 2px solid var(--wd-tone); outline-offset: -2px; }
+:is(.wd-box-scheduled, .wd-count-scheduled) { --wd-tone: var(--grey-500); }
+:is(.wd-box-confirmed, .wd-count-confirmed) { --wd-tone: var(--tone-teal); }
+:is(.wd-box-done, .wd-count-done) { --wd-tone: var(--tone-blue); }
+:is(.wd-box-reported, .wd-count-reported) { --wd-tone: var(--tone-green); }
+.wd-box-way { --wd-tone: var(--tone-amber); }
+.wd-box-due { --wd-tone: var(--tone-rose); }
+.wd .wd-visitors { table-layout: fixed; }
+.wd .wd-visitors :is(th, td) { padding: var(--space-2) 3px; text-align: center; }
+.wd .wd-visitors :is(th, td):first-child { padding-left: var(--space-5); text-align: left; }
+.wd .wd-visitors :is(th, td):last-child:not(:first-child) { padding-right: var(--space-4); text-align: center; }
+.wd .wd-visitors thead th { font-size: var(--text-xs); letter-spacing: 0; }
+.wd-visitors thead th:not(:first-child) { width: 46px; }
+.wd-visitors thead th:last-child { width: 64px; }
+.wd-person { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.wd-face { display: grid; flex: none; place-items: center; width: 32px; height: 32px; font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--theme-link); background: var(--theme-soft); border: 1px solid var(--card-outline); border-radius: 50%; }
+.wd-person-copy { flex: 1; min-width: 0; }
+.wd .wd-table tbody th .wd-person-name { display: block; overflow: hidden; font-size: var(--text-sm); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.wd-person progress { display: block; width: min(100%, 130px); height: 4px; margin-top: var(--space-1); }
+.wd-count { display: inline-block; min-width: 26px; padding: 3px var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-strong); color: var(--grey-500); border-radius: var(--radius-small); }
+.wd-count[class*='wd-count-'] { color: color-mix(in srgb, var(--wd-tone) 50%, var(--grey-900)); background: color-mix(in srgb, var(--wd-tone) 13%, var(--surface)); }
+
+/* Charts */
+.wd .db-card-head h2 { font-size: var(--text-lg); }
+.wd-readout { align-self: flex-end; margin: 0 0 var(--space-1); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--theme-muted); border: 1px solid var(--card-line); border-radius: var(--radius-small); }
+.wd-readout :is(strong, b) { color: var(--theme-ink); }
+.wd-trend .db-trend-svg { max-height: 240px; }
+.wd-dot-second { background: var(--tone-amber); }
+.wd-line-second { stroke: var(--tone-amber); stroke-width: 2; stroke-linejoin: round; }
+.wd-trend .db-line-primary { stroke-linejoin: round; }
+.wd-point-second { fill: var(--tone-amber); stroke: var(--on-solid); stroke-width: 2; }
+.wd-trend .db-point-primary { stroke: var(--on-solid); }
+/* Points show only on the month that is read, the lines carry the rest. */
+.wd-trend .db-trend-node circle { opacity: 0; }
+.wd-trend .db-trend-node:is(:hover, :focus, .is-selected) circle { opacity: 1; }
+.wd-part-first { background: var(--tone-teal); stroke: var(--tone-teal); }
+.wd-part-second { background: var(--tone-blue); stroke: var(--tone-blue); }
+.wd-part-third { background: var(--tone-amber); stroke: var(--tone-amber); }
+.wd-part-fourth { background: var(--grey-400); stroke: var(--grey-500); }
+.wd-bar { fill: var(--theme-link); }
+.wd-bar-empty { fill: color-mix(in srgb, var(--theme-link) 22%, var(--on-solid)); }
+
+/* Today's tasks and first steps */
+.wd-tasks { display: grid; gap: var(--space-3); margin: 0; padding: 0 var(--space-5) var(--space-4); list-style: none; }
+.wd-tasks a { display: flex; gap: var(--space-3); padding: var(--space-3); font-size: var(--text-base); line-height: 1.4; color: var(--theme-ink); text-decoration: none; background: var(--grey-50); border: 1px solid var(--card-line); border-radius: var(--control-radius); }
+.wd-tasks a:hover { background: color-mix(in srgb, var(--theme-soft) 60%, var(--surface)); border-color: var(--card-outline); }
+.wd-tasks a > span { min-width: 0; overflow-wrap: anywhere; }
+.wd-tasks small { display: block; margin-top: 2px; font-size: var(--text-xs); color: var(--theme-muted); }
+.wd-tasks .is-late { font-weight: var(--weight-strong); color: var(--danger-text); }
+.wd-check { display: grid; flex: none; place-items: center; width: 17px; height: 17px; margin-top: 1px; background: var(--surface); border: 1.5px solid var(--grey-400); border-radius: var(--radius-tag); }
+.wd-tasks .is-done a { color: var(--theme-muted); }
+.is-done .wd-check { color: var(--on-solid); background: var(--theme-btn-start); border-color: var(--theme-link); }
+.wd-check .icon { width: 12px; height: 12px; stroke-width: var(--icon-stroke); }
+
+/* A salesperson's own progress */
+.wd-steps { display: grid; gap: var(--space-4); margin: 0; padding: var(--space-1) var(--space-5) var(--space-5); list-style: none; }
+.wd-steps li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 40px 52px; gap: var(--space-3); align-items: center; font-size: var(--text-sm); color: var(--theme-ink); }
+.wd-steps :is(b, small) { text-align: right; font-variant-numeric: tabular-nums; }
+.wd-steps small { color: var(--theme-muted); }
+.wd-steps progress { width: 100%; height: 12px; }
+.wd progress { overflow: hidden; appearance: none; background: var(--grey-200); border: 0; border-radius: 4px; }
+.wd progress::-webkit-progress-bar { background: var(--grey-200); }
+.wd progress::-webkit-progress-value { background: var(--theme-btn-start); border-radius: 0 4px 4px 0; }
+.wd progress::-moz-progress-bar { background: var(--theme-btn-start); border-radius: 0 4px 4px 0; }
+
+/* Popups. Their height is fixed, so the frame stays still while the rows load and when a filter changes. */
+body[data-panel='workspace'] dialog.wd-popup {
+    display: none;
+    width: min(920px, calc(100vw - 32px));
+    max-width: none;
+    height: min(660px, calc(100dvh - 48px));
+    margin: auto;
+    inset: 0;
+    border: 0;
+    border-radius: var(--card-radius);
+    box-shadow: 0 24px 60px rgb(var(--shade) / 24%);
+}
+
+body[data-panel='workspace'] dialog.wd-popup-wide { width: min(1240px, calc(100vw - 32px)); height: min(780px, calc(100dvh - 48px)); }
+body[data-panel='workspace'] dialog.wd-popup[open] { display: block; }
+dialog.wd-popup::backdrop { background: rgb(var(--shade) / 46%); backdrop-filter: blur(2px); }
+body[data-panel='workspace'] .wd-popup .drawer-heading { padding: var(--space-4) var(--space-6) var(--space-4); }
+body[data-panel='workspace'] .wd-popup .drawer-heading h2 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-title); letter-spacing: -.01em; color: var(--theme-ink); }
+body[data-panel='workspace'] .wd-popup .drawer-heading p { max-width: none; margin: 3px 0 0; font-size: var(--text-sm); color: var(--theme-muted); }
+body[data-panel='workspace'] .wd-popup .drawer-body { display: flex; padding: 0; overflow: hidden; }
+.wd-popup-fragment { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; transition: opacity 120ms; }
+.wd-popup-fragment[aria-busy]:has(.wd-popup-foot) { opacity: .55; }
+.wd-popup-fragment > [role='status'] { margin: auto; }
+.wd-popup-body { flex: 1; min-height: 0; padding: var(--space-4) var(--space-6); overflow-y: auto; background: var(--grey-50); }
+.wd-popup-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); padding: var(--space-3) var(--space-6); border-top: 1px solid var(--card-line); }
+.wd-popup-foot p { flex: 1; min-width: 130px; margin: 0; font-size: var(--text-sm); color: var(--theme-muted); }
+.wd-popup-banner { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); color: var(--theme-link); background: var(--theme-soft); border: 1px solid var(--card-outline); border-radius: var(--radius-box); }
+
+.wd-row-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.wd-row-item { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--card-line); border-radius: var(--radius-box); }
+.wd-row-item:has(.wd-row-copy a):hover { background: color-mix(in srgb, var(--theme-soft) 45%, var(--surface)); border-color: var(--card-outline); }
+.wd-row-icon { display: grid; flex: none; place-items: center; width: 34px; height: 34px; color: var(--theme-link); background: var(--theme-soft); border-radius: var(--control-radius); }
+.wd-row-icon .icon { width: var(--icon-size); height: var(--icon-size); }
+.wd-row-copy { flex: 1; min-width: 0; }
+.wd-row-copy strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); font-size: var(--text-base); font-weight: var(--weight-strong); color: var(--theme-ink); overflow-wrap: anywhere; }
+.wd-row-copy a { color: inherit; text-decoration: none; }
+.wd-row-copy a::after { position: absolute; inset: 0; content: ''; }
+.wd-row-copy a:focus-visible { outline: none; }
+.wd-row-copy a:focus-visible::after { outline: 2px solid var(--theme-link); border-radius: var(--radius-box); }
+.wd-row-copy small { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--theme-muted); }
+.wd-row-copy p { margin: 3px 0 0; font-size: var(--text-sm); color: var(--theme-muted); overflow-wrap: anywhere; }
+.wd-row-copy .wd-row-remark { font-style: italic; }
+.wd-row-side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.wd-row-side .badge { flex: none; }
+/* The pill of quick icons of the leads list, always in sight here, above the link that covers the line. */
+.wd-row-actions { position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 3px 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+
+.wd-popup-filters { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-6) 0; }
+.wd .wd-popup-filters select, .wd-popup .wd-popup-filters select {
+    width: 180px;
+    max-width: none;
+    min-height: var(--control-height); }
+.wd-popup-boxes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--card-line); }
+.wd-popup-boxes li { padding: var(--space-2) var(--space-4); text-align: left; }
+.wd-popup-boxes span { margin: 0 0 3px; font-size: var(--text-xs); color: color-mix(in srgb, var(--wd-tone) 52%, var(--grey-900)); }
+.wd-popup-table { overflow-x: auto; background: var(--surface); border: 1px solid var(--card-line); border-radius: var(--radius-box); }
+.wd .wd-visits { min-width: 940px; }
+.wd-point { display: flex; align-items: center; gap: var(--space-1); margin-top: 3px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--theme-link); text-decoration: none; }
+.wd-point:hover { text-decoration: underline; }
+.wd-point .icon { flex: none; width: 12px; height: 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Grows in the middle of the page instead of sliding in from the side. */
+    dialog.wd-popup, dialog.wd-popup[open] { transform: none; }
+    @starting-style { dialog.wd-popup[open] { opacity: 0; transform: scale(.98); } }
+}
+
+/* Without the arrow the titles stay on one line. The whole card is the link anyway. */
+@media (width <= 1640px) {
+    .wd-alert .wd-alert-go { display: none; }
+}
+
+/* On a small laptop the title keeps to one line beside the period; below that the sources take a line of their own. */
+@media (width <= 1440px) {
+    .wd-row-trio .wd-card-head h2 { font-size: var(--text-base); }
+    .wd-row-trio .wd-card-head p { font-size: var(--text-xs); }
+}
+
+@media (width <= 1340px) {
+    .wd-row-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wd-row-trio > :first-child { grid-column: 1 / -1; }
+}
+
+@media (width <= 1280px) {
+    .wd-alerts { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+    .wd-row-charts, .wd-row-charts:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wd-row-charts > :first-child { grid-column: 1 / -1; }
+    .wd-row-charts > :nth-child(2):last-child { grid-column: 1 / -1; }
+}
+
+@media (width <= 1180px) {
+    .wd-row-wide, .wd-row-half { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width <= 700px) {
+    .wd, .wd-row, .wd-stack { gap: var(--space-4); }
+    .wd-head, .wd-head.has-views { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) var(--space-4); }
+    /* Two lines are kept free, whether the text needs them or not. */
+    .wd-head p { min-height: 2lh; white-space: normal; }
+    .wd-head.has-views .wd-controls { grid-row: auto; }
+    .wd-controls { flex-wrap: wrap; }
+    .wd-controls, .wd-filters, .wd-actions { width: 100%; }
+    .wd-controls > .wd-segments { width: 100%; }
+    .wd-controls > .wd-segments a { flex: 1; padding-inline: var(--space-2); text-align: center; }
+    .wd .wd-filters select, .wd-actions > .button { flex: 1 1 0; width: auto; min-width: 0; }
+    /* A screen of its own, as every drawer on a phone. */
+    body[data-panel='workspace'] :is(dialog.wd-popup, dialog.wd-popup-wide) { width: 100%; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+    .wd-popup-body, .wd-popup-foot, .wd-popup-boxes { padding: var(--space-3) var(--space-4); }
+    .wd-popup-filters { gap: var(--space-2); padding: var(--space-3) var(--space-4) 0; }
+    .wd-popup-filters > * { flex: 1 1 0; min-width: 0; }
+    .wd .wd-popup-filters select, .wd-popup .wd-popup-filters select { flex: 1 1 0; width: 100%; min-width: 0; }
+    /* Filters, boxes and rows scroll as one; the buttons stay. */
+    .wd-popup-fragment { overflow-y: auto; }
+    .wd-popup-fragment > .wd-popup-body { flex: 1 0 auto; overflow: visible; }
+    .wd-popup-fragment > .wd-popup-foot { position: sticky; z-index: 2; bottom: 0; gap: var(--space-2); padding-block: 10px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); }
+    .wd-popup-boxes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); }
+    .wd-popup-boxes li { grid-column: span 2; padding: var(--space-2) var(--space-3); }
+    .wd-popup-boxes li:nth-child(n + 4) { grid-column: span 3; }
+    .wd-popup-foot p { flex-basis: 100%; }
+    .wd-popup-foot .button { flex: 1; }
+    .wd-row-item { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+    .wd-row-copy { flex-basis: calc(100% - 46px); }
+    .wd-row-side { margin-left: 46px; }
+    .wd-segments { max-width: 100%; overflow-x: auto; }
+    .wd-alerts { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    .wd-row-trio, .wd-row-charts, .wd-row-charts:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); }
+    .wd .wd-table:not(.wd-visitors) :is(th, td) { padding-inline: var(--space-3); }
+    .wd-card-head p { font-size: var(--text-sm); }
+    .wd-card-head { padding-bottom: var(--space-2); }
+    .wd-card-head:not(:has(.wd-card-tools)) { flex-wrap: nowrap; align-items: flex-start; }
+    .wd-card-head:not(:has(.wd-card-tools)) > :first-child { flex-basis: 0; }
+    .wd-card-head > :is(.wd-pill, .wd-link, .button) { flex: none; }
+    .wd-tall { max-height: none; }
+    .wd .wd-table tbody th > .wd-open { display: flex; justify-content: space-between; width: 100%; }
+    .wd-face { width: 28px; height: 28px; }
+    .wd-person { gap: var(--space-2); }
+    .wd-person progress { width: 100%; }
+    .wd-table [data-figures] .wd-count { min-width: 0; padding: 0; font-size: inherit; background: none; }
+    .wd-steps li { grid-template-columns: minmax(0, 1fr) 40px 52px; gap: var(--space-1) var(--space-2); }
+    .wd-steps li > span { grid-column: 1 / -1; }
+    .wd-donut .db-donut-layout { grid-template-columns: 114px minmax(0, 1fr); }
+}

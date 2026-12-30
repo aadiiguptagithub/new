@@ -1,0 +1,47 @@
+@import url('./analytics.css');
+@import url('./workspace-reference.css');
+@import url('./workspace.css');
+@import url('./boq-builder.css');
+@import url('./boq-list.css');
+@import url('./boq-desk.css');
+@import url('./work-schedule.css');
+@import url('./lead-detail.css');
+@import url('./team-call.css');
+@import url('./site-visit-client.css');
+@import url('./site-visit-settings.css');
+@import url('./sales-reference.css');
+@import url('./boq-templates.css');
+@import url('./integrations.css');
+@import url('./lead-distribution.css');
+@import url('./panel-search.css');
+@import url('./whatsapp.css');
+
+body[data-panel='workspace'] a[href] {
+    /* Keep this theme rule consistent across component hover states. */
+    text-decoration-line: none !important;
+}
+
+body[data-panel='workspace'] a[href]:not(:where(.button, .nav-link, [aria-current], .follow-up-chip, .analytics-chip, .badge, .client-whatsapp, .sc-filter-pill)) {
+    color: var(--theme-ink, var(--color-ink));
+}
+
+body[data-panel='workspace'] a[href]:focus-visible {
+    outline: 2px solid var(--theme-link);
+    outline-offset: 3px;
+}
+
+[data-ai-connect-form] .field > small.muted {
+    color: var(--grey-600);
+}
+
+@media (width <= 640px) {
+    body[data-panel='workspace'] .header-clock-icon {
+        display: none;
+    }
+}
+
+@media (width <= 360px) {
+    body[data-panel='workspace'] .header-clock small {
+        display: none;
+    }
+}

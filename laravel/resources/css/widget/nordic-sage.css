@@ -1,0 +1,73 @@
+/* Nordic Sage & Linen: a broad linen frame, a chair in front of the sun, soft filled fields without lines. */
+.pw-shell[data-widget-design='nordic-sage'] {
+    --pw-accent: #23534e;
+    --pw-btn-ink: #fff;
+    --pw-surface: #f3f7f5;
+    --pw-ink: #182230;
+    --pw-label-ink: #163532;
+    --pw-head-bg: #e3efe9;
+    --pw-head-ink: #163532;
+    --pw-head-muted: #496662;
+    --pw-badge-ink: #23534e;
+    --pw-border: #b8d1c9;
+    --pw-corner: 16px;
+    --pw-width: 620px;
+
+    border: 10px solid var(--pw-border);
+    border-radius: 38px;
+}
+
+.pw-shell[data-widget-design='nordic-sage'] .pw-head {
+    display: grid;
+    align-content: center;
+}
+
+.pw-shell[data-widget-design='nordic-sage'] .pw-head > .pw-art {
+    top: 14px;
+    right: 10px;
+    width: 92px;
+    height: 92px;
+    opacity: 0.45;
+
+    --pw-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 172h156'/%3E%3Cpath d='M60 172l14-46M138 172l-16-42M66 152h66M54 92l18 40h58l10-12M54 92c-3-8 6-13 11-6l20 38M130 132l12-34M112 98h38'/%3E%3Cpath d='M160 172V64c0-28-52-28-56-2M90 76a14 14 0 0 1 28 0zM150 172h20'/%3E%3C/svg%3E");
+    --pw-art-line: var(--pw-badge-ink);
+}
+
+.pw-shell[data-widget-design='nordic-sage'] .pw-head > .pw-art::before {
+    background: color-mix(in srgb, var(--pw-badge-ink) 20%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='92' cy='104' r='74' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.pw-shell[data-widget-design='nordic-sage'] .pw-control,
+.pw-shell[data-widget-design='nordic-sage'] .pw-choice {
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--pw-border) 38%, var(--pw-input-bg));
+}
+
+.pw-shell[data-widget-design='nordic-sage'] .pw-choice:has(input:checked),
+.pw-shell[data-widget-design='nordic-sage'] .pw-control:focus {
+    border-color: var(--pw-accent);
+    background-color: var(--pw-input-bg);
+}
+
+.pw-shell[data-widget-design='nordic-sage'] :is(.pw-submit, .pw-back) {
+    border-radius: 999px;
+}
+
+@container pw (width >= 500px) {
+    .pw-shell[data-widget-design='nordic-sage'] .pw-head {
+        min-height: 200px;
+        padding-left: 210px;
+    }
+
+    .pw-shell[data-widget-design='nordic-sage'] .pw-head > .pw-art {
+        inset: auto auto 10px 14px;
+        width: 180px;
+        height: 180px;
+        opacity: 1;
+    }
+}
+
+.pw-page-body:has(.pw-shell[data-widget-design='nordic-sage']) {
+    background: #e9efec;
+}

@@ -1,0 +1,29 @@
+/* "Log call" of the BOQ team and the site visit team: the look of the lead's call panel, made of plain radio buttons. */
+.team-call-form :is(.v61-conn-tab, .v61-outcome-chip) {
+    position: relative;
+    margin: 0;
+}
+
+.team-call-form .v61-conn-tab:has(:checked) {
+    background: var(--surface);
+    color: var(--grey-900);
+    box-shadow: 0 1px 3px rgb(var(--shade) / 8%);
+}
+
+.team-call-form .v61-outcome-chip:has(:checked) {
+    border-color: var(--theme-link, var(--info));
+    background: var(--theme-soft, var(--info-bg));
+    color: var(--theme-link, var(--info-text));
+    font-weight: var(--weight-strong);
+}
+
+.team-call-form :is(.v61-conn-tab, .v61-outcome-chip):has(:focus-visible) {
+    outline: 2px solid var(--theme-link);
+    outline-offset: 2px;
+}
+
+/* Only the answers of the chosen side are shown. */
+.team-call-form:has([value='picked']:checked) [data-team-call='not_picked'],
+.team-call-form:has([value='not_picked']:checked) [data-team-call='picked'] {
+    display: none;
+}

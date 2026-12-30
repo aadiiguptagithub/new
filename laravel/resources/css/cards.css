@@ -1,0 +1,116 @@
+/* The one card of both panels: one background, 14px corners, a quiet line and a light shadow.
+   Change the look of every card here; the number cards add their coloured top line in kpi-cards.css. */
+body[data-panel] {
+    /* The studio's own colour, for lines and icons on cards. */
+    --card-accent: var(--theme-icon, var(--theme-accent, var(--info)));
+    --card-outline: color-mix(in srgb, var(--card-accent) 24%, var(--surface));
+    --card-tint: color-mix(in srgb, var(--card-accent) 13%, var(--surface));
+    --card-line: color-mix(in srgb, var(--card-accent) 7%, var(--line));
+    --card-shadow: 0 1px 3px rgb(var(--shade) / 4%);
+}
+
+body[data-panel] :is(.card, .wd-card, .theme-choice) {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--card-line);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+}
+
+body[data-panel] .theme-choice:has(input:checked) {
+    border-color: var(--theme-link);
+}
+
+/* A table runs from edge to edge of its card; whatever else is in the same card keeps the card's padding. */
+body[data-panel] .card:not(.client-directory, .boq-list, .template-library) > .card-body:has(> :is(.table-scroll, table)) {
+    gap: 0;
+    padding: 0;
+}
+
+body[data-panel] .card:not(.client-directory, .boq-list, .template-library) > .card-body:has(> :is(.table-scroll, table)) > :where(:not(.table-scroll, table, .table-footer, dialog, [hidden])) {
+    margin: var(--card-pad) var(--card-pad) 0;
+}
+
+body[data-panel] .card:not(.client-directory, .boq-list, .template-library) > .card-body:has(> :is(.table-scroll, table)) > :where(:not(.table-scroll, table, .table-footer, dialog, [hidden])):is(:last-child, :has(+ :is(.table-scroll, table))) {
+    margin-bottom: var(--card-pad);
+}
+
+body[data-panel] .card-body > :is(.table-scroll, table):not(:first-child) {
+    border-top: 1px solid var(--line);
+}
+
+/* The first and last column of a table line up with the heading above it. */
+body[data-panel] :where(.card, .card-body, .wd-card) > :is(.table-scroll, .wd-tall, table) :is(th, td):first-child {
+    padding-inline-start: var(--card-pad);
+}
+
+body[data-panel] :where(.card, .card-body, .wd-card) > :is(.table-scroll, .wd-tall, table) :is(th, td):last-child {
+    padding-inline-end: var(--card-pad);
+}
+
+/* One line that leads somewhere else: components/link-card.blade.php */
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--card-pad);
+}
+
+.link-card-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-box);
+    background: var(--theme-soft);
+    color: var(--theme-link);
+}
+
+.link-card-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.link-card-copy > * {
+    margin: 0;
+}
+
+.link-card-copy > h2 {
+    font-size: var(--text-base);
+}
+
+.link-card-copy > p {
+    font-size: var(--text-sm);
+}
+
+.link-card > .button {
+    flex: none;
+}
+
+@media (width <= 640px) {
+    .link-card {
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    .link-card-copy {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .link-card > .button {
+        flex: 1 1 100%;
+    }
+}
+
+@media print {
+    body[data-panel] :is(.card, .wd-card, .theme-choice) {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+
+/* A form that only carries hidden values takes no room. */
+.card-body > form:not(:has(> :not([type='hidden']))) {
+    display: none;
+}

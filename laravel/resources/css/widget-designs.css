@@ -1,0 +1,107 @@
+/* The ten website form designs (one file each in ./widget) and the browser window they are previewed in. */
+@import url('./widget/designs.css');
+@import url('./widget/popup.css');
+
+/* The browser window around the preview: a visitor sees the popup on the studio's own website, so its colours are fixed too. */
+.ws-browser-stage {
+    border: 1px solid #d7dfe9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #eef2f7;
+}
+
+.ws-site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    background: #fff;
+    border-bottom: 1px solid #dde4ee;
+}
+
+.ws-site-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.ws-site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.ws-site-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #c45212;
+    color: #fff;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgb(15 23 42 / 12%);
+}
+
+.ws-browser-stage[data-widget-design='minimal'] .ws-site-cta { background: #111827; }
+.ws-browser-stage[data-widget-design='split'] .ws-site-cta { background: #1e293b; }
+
+.ws-browser-stage[data-widget-design='obsidian-gold'] .ws-site-cta {
+    background: #b8892d;
+    color: #17120a;
+}
+
+.ws-browser-stage[data-widget-design='emerald-luxe'] .ws-site-cta { background: #14533e; }
+.ws-browser-stage[data-widget-design='nordic-sage'] .ws-site-cta { background: #23534e; }
+.ws-browser-stage[data-widget-design='royal-navy'] .ws-site-cta { background: #142d4e; }
+.ws-browser-stage[data-widget-design='sandstone-arch'] .ws-site-cta { background: #6b5340; }
+.ws-browser-stage[data-widget-design='glass-modern'] .ws-site-cta { background: #3730a3; }
+.ws-browser-stage[data-widget-design='editorial-serif'] .ws-site-cta { background: #4c563c; }
+
+/* The colour dot beside the name of a design; saved colours come from the studio's palettes.css. */
+.ws-design-swatch[data-ws-swatch='atelier-warm'] { background: #c45212; }
+.ws-design-swatch[data-ws-swatch='minimal'] { background: #111827; }
+.ws-design-swatch[data-ws-swatch='split'] { background: #1e293b; }
+.ws-design-swatch[data-ws-swatch='obsidian-gold'] { background: #b8892d; }
+.ws-design-swatch[data-ws-swatch='emerald-luxe'] { background: #14533e; }
+.ws-design-swatch[data-ws-swatch='nordic-sage'] { background: #23534e; }
+.ws-design-swatch[data-ws-swatch='royal-navy'] { background: #142d4e; }
+.ws-design-swatch[data-ws-swatch='sandstone-arch'] { background: #6b5340; }
+.ws-design-swatch[data-ws-swatch='glass-modern'] { background: #3730a3; }
+.ws-design-swatch[data-ws-swatch='editorial-serif'] { background: #4c563c; }
+
+/* A design in small: the real form at three tenths of its size, cut off at the bottom. */
+.ws-design-thumb {
+    grid-column: 1 / -1;
+    display: block;
+    height: 104px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #e5e9ef;
+    pointer-events: none;
+}
+
+.ws-design-thumb .pw-frame {
+    display: block;
+    width: 333.4%;
+    padding: 34px 40px;
+    transform: scale(0.3);
+    transform-origin: 0 0;
+}
+
+:where(.ws-design-thumb) :is(.pw-shell, .pw-main, .pw-head, .pw-title) {
+    display: block;
+}

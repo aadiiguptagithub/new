@@ -1,0 +1,265 @@
+/* BOQ desk: requests list, BOQ Maker assignment, quotation review and client remarks */
+.boq-desk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--card-pad);
+}
+
+.boq-desk-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: var(--space-1) var(--space-4);
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    text-decoration: none;
+}
+
+.boq-desk-tab[aria-current='page'] {
+    border-color: var(--theme-link);
+    background: color-mix(in srgb, var(--theme-btn-end) 8%, transparent);
+    color: var(--theme-link);
+}
+
+.boq-desk-assign {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.boq-desk-select {
+    flex: 1 1 170px;
+    min-width: 0;
+    max-width: 260px;
+    min-height: var(--control-height);
+}
+
+.boq-desk-warning {
+    display: block;
+    margin: var(--space-1) 0 0;
+    color: var(--color-danger);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+}
+
+.boq-desk-maker-line {
+    margin: 0 0 var(--space-2);
+}
+
+/* Quotation approval card and client remarks */
+.quotation-review,
+.quotation-remarks,
+.lead-quotation-answer,
+.lead-quotation-versions {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+}
+
+.quotation-review-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.quotation-review-head h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+}
+
+.quotation-review-line {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+
+.quotation-review-stale {
+    color: var(--color-danger);
+    font-weight: var(--weight-strong);
+}
+
+.quotation-review-remark {
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border-inline-start: 3px solid var(--theme-link);
+    border-radius: var(--radius-tag);
+    background: color-mix(in srgb, var(--theme-btn-end) 6%, transparent);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.quotation-review-actions {
+    gap: var(--space-2);
+}
+
+.quotation-remark-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.quotation-remark-item {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-small);
+}
+
+.quotation-remark-body {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.quotation-remark-meta {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+/* The quotation as whoever handles the lead reads it */
+.lead-quotation-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+}
+
+.lead-quotation-facts dt {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-strong);
+}
+
+.lead-quotation-facts dd {
+    margin: 2px 0 0;
+    font-size: var(--text-base);
+    font-weight: var(--weight-strong);
+    overflow-wrap: anywhere;
+}
+
+.lead-quotation-version-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lead-quotation-version {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-small);
+    font-size: var(--text-base);
+}
+
+.lead-quotation-version.is-current {
+    border-color: var(--theme-link);
+    background: color-mix(in srgb, var(--theme-btn-end) 5%, transparent);
+}
+
+@media (width <= 700px) {
+    .boq-desk-select {
+        max-width: none;
+        min-height: var(--control-height);
+    }
+
+    .boq-desk-assign {
+        grid-column: 1 / -1;
+    }
+
+    .quotation-review,
+    .quotation-remarks,
+    .lead-quotation-answer,
+    .lead-quotation-versions {
+        padding: var(--space-3);
+    }
+
+    .quotation-review-actions .button {
+        flex: 1 1 100%;
+    }
+}
+
+/* A lead's page in the BOQ module: section tabs and what the salesperson gathered */
+.boq-lead-sections {
+    padding: 0;
+}
+
+.boq-lead-sections .icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-inline-end: var(--space-2);
+}
+
+.boq-lead-section-count {
+    margin-inline-start: var(--space-2);
+    padding: 0 var(--space-2);
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    line-height: 18px;
+}
+
+.boq-brief-questionnaire {
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--panel-border);
+}
+
+.boq-brief-questionnaire-title {
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+}
+
+.boq-brief-remark-kind {
+    display: block;
+    font-size: var(--text-sm);
+}
+
+.boq-brief-remark-answer {
+    margin-top: 2px;
+}
+
+/* "Existing client" note on a lead and on its BOQ page */
+.returning-client {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    border-inline-start: 4px solid var(--color-warning, var(--warning));
+}
+
+.returning-client-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.returning-client-title {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.returning-client-projects {
+    margin: 0;
+    padding-inline-start: var(--space-5);
+}
+
+.returning-client-note {
+    margin: 0;
+}

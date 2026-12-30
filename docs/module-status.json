@@ -1,0 +1,1356 @@
+{
+  "schema": 1,
+  "liveScreenFollowup20261205": {
+    "evidence": "artifacts/test-reports/live-screens-2026-12-05/verification.json",
+    "workspaceLegacyScreens": 36,
+    "platformLegacyScreens": 26,
+    "mysqlTests": 45,
+    "assertions": 1219,
+    "focusedBrowserPages": 11,
+    "moduleAcceptanceChanged": false
+  },
+  "boqBuilderReferenceFollowup20261205": {
+    "source": "4d54303",
+    "evidence": "artifacts/test-reports/day-04/boq-builder-reference/verification.json",
+    "mysqlTests": 23,
+    "assertions": 622,
+    "browserWidths": [1440, 768, 390],
+    "moduleAcceptanceChanged": false
+  },
+  "clientDemoFollowup20261205": {
+    "source": "f00bfe7",
+    "tenant": "01M8TZT12WQ4DAD1SQPQXFKN9X",
+    "evidence": "artifacts/test-reports/client-demo-2026-12-05/verification.json",
+    "mysqlTests": 23,
+    "assertions": 612,
+    "focusedBrowserChecks": 10,
+    "moduleAcceptanceChanged": false,
+    "day7Complete": false
+  },
+  "localDemoData": {
+    "date": "2026-12-01",
+    "company": "01M8NZ82YMDVHHAQWVAACP1D3H",
+    "plan": "DEMO Studio Paid",
+    "scope": "Owner-approved local synthetic cash and operations data; no real money or Razorpay certification",
+    "evidence": "artifacts/test-reports/day-02/saas-demo-data/summary.md",
+    "browserResultGroups": 10,
+    "duplicateProvisioning": "prevented",
+    "moduleAcceptanceChanged": false
+  },
+  "exportedAt": "2026-11-29T08:53:01.787Z",
+  "state": {
+    "F01": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "V61 and unchanged Super Admin inventory/hash/architecture checks, lockfiles, strict Composer validation and API contract lint pass. All four Actions pins verified against official tags. Local CI-equivalent commands executed; remote GitHub Actions has not run."
+    },
+    "F02": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Real MySQL migration rollback/reapply, transactions, composite FK rejection, concurrent lock competition, durable retry across worker processes, indexes and EXPLAIN pass. No Redis drivers or packages installed."
+    },
+    "F03": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Both reference comparisons and 183 screen/viewport renders passed. Keyboard/mobile/print, axe, sticky header, filter drafts and backdrop dismissal verified. Shared assets stay within gzip budgets.",
+      "history": [
+        {
+          "done": true,
+          "checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "outcome": "pass",
+          "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+          "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+          "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+          "owner": "Codex",
+          "notes": "V61 reusable shell, context, navigation, chip filters, switch drawer, badges, tables and forms. Five Chromium tests pass with axe, keyboard/Escape, responsive 1440/768/390px and print checks. ESLint, Stylelint, zero duplication and budgets pass. JS 598 / CSS 3221 bytes gzip. Safe CSS coverage reviewed; dynamic/auth states preserved."
+        },
+        {
+          "done": true,
+          "checks": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "859c6b67ad55cf2f2593343f908c70ab3f42f900",
+          "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+          "evidence": "artifacts/test-reports/day-02/ui-refresh/verification.json",
+          "owner": "Codex",
+          "notes": "Implementation retained. D2-A UI-01–06 modifies layout/drawer/typography; only responsive/keyboard/print and V61 visual checks await D2-GATE. Historical Day 1 pass retained in history and unchanged original reports. Current lint/build/duplication and asset budgets pass: JS 617 / CSS 3766 bytes gzip. No new full-browser pass claimed. Loading follow-up 019bfee: 19 Pest / 165 assertions and 2 targeted cold-load/sidebar Chromium tests pass; font preload and fast local runtime verified. See artifacts/test-reports/day-02/loading-fix/verification.json. Existing full D2-GATE responsive/reference acceptance remains pending. Full presentation UI 859c6b6: 61 screens, 17 HTTP/415 assertions and 183 viewport checks in 2 targeted browser tests pass; core reference tokens matched. Pending-backend chips explicit. Full day gate remains pending."
+        }
+      ]
+    },
+    "F04": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Actual password and Fortify TOTP enrollment/login on both panels, recovery reuse denial, reset/verification expiry and replay, CSRF, normalized rate limits, absolute expiry, isolated cookie tampering and sensitive revocation pass. Encrypted verification/reset notifications delivered through database worker to loopback Mailpit."
+    },
+    "F05": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows x64; PHP 8.4.28; Xdebug 3.5.3; MySQL 8.4.13.1; Node 24.18.0; Chromium; database cache/session/queue; local Mailpit 1.34.0",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Actor-only workspace directory/switch, scoped opaque membership endpoint/policy, independent full role matrix, tenant A/B denial/suspension and cross-context write/delete rejection pass. Real MySQL composite session FK; tenant-namespaced cache and queued job finally cleanup pass. Future exports/files remain absent (404), not implemented or certified."
+    },
+    "S02": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "9807b42dc998748c14d4073c76bd77a770bfc6c1",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-02/part-b/verification.json",
+      "owner": "Codex",
+      "notes": "Immutable plan versions, subscription lifecycle and quota regressions verified. The 30 November follow-up connected company, plan, subscription and settlement records and verified a local Free owner sign-in. See the connected company evidence in docs/day-02.md. Hosted Razorpay remains pending under Day 3.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "93ca3dcdfe241f06754033028e08f914eab83c8b",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-02/part-a/verification.json",
+          "owner": "Codex",
+          "notes": "D2-A complete: catalogue/policies/exact INR monthly-yearly snapshots/publish/archive/history/UI/API with real MySQL concurrency and 70 tests / 535 assertions passing. S02.1 partial: no subscription consumers yet; D2-B must verify retained subscription version references and implement entitlements/lifecycle/limits. All whole-module checks remain pending; no live checkout."
+        }
+      ]
+    },
+    "S01": {
+      "visualRegressionEvidence": "artifacts/test-reports/day-02/v4-layout-pass/final/browser.xml",
+      "buttonStyleEvidence": "artifacts/test-reports/day-02/v4-button-parity/browser.xml",
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Verified company creation, owner invitations, scoped memberships and revocation. The 30 November follow-up adds the five-section onboarding drawer with profile, plan assignment, real directory and onboarding evidence in docs/day-02.md.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "S04": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Verified private company document upload and ClamAV. Four onboarding slots now use the same storage quota, quarantine, scanning and authorized download pipeline. See docs/day-02.md for follow-up evidence.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "B06": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Scheduled and targeted workspace notices, owner-only staff onboarding and changes, append-only application audit records and redacted CSV export.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "B07": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Day 2 baseline verified. Settings follow-up added three CAPTCHA sign-in providers, Razorpay Live configuration, legal branding and a verified local MySQL restore drill. Hosted providers and the A05 release recovery gate remain pending. See docs/day-02.md.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "S03": {
+      "dashboardUiEvidence": "artifacts/test-reports/day-02/dashboard-v4/browser/browser.xml",
+      "renewalUiEvidence": "artifacts/test-reports/day-02/renewals-v4/browser/browser.xml",
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "a899b59d3db1d19b107d12b11a68b8a0edc5d7a5",
+      "environment": "Windows x64, PHP 8.4.28, MySQL 8.4.13, Chromium, ClamAV 1.5.5 and loopback Mailpit",
+      "evidence": "artifacts/test-reports/day-02/remaining/verification.json",
+      "owner": "Codex",
+      "notes": "Authorized dashboard counters, bounded work and date filters, MySQL indexes and repeatable renewal/expiry commands.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "B01": {
+      "done": false,
+      "checks": [
+        false,
+        true,
+        true
+      ],
+      "outcome": "blocked",
+      "commit": "3a39a6b90f43678c0f99a13ee689eee6a67c1a25",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/mandates/verification.json",
+      "owner": "Codex",
+      "notes": "Server-priced checkout, duplicate prevention and merchant-bound test key rotation passed locally. Hosted Razorpay checkout and first checkout without a workspace remain pending.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            true,
+            true
+          ],
+          "outcome": "blocked",
+          "commit": "db9e08af46b44876846a6f532cdff7b61ac5fe3e",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/part-c/verification.json",
+          "owner": "Codex",
+          "notes": "Server-priced order creation, receipt reconciliation, capture checks and the real MySQL capture race passed with provider fixtures. Hosted Razorpay test checkout was not run."
+        },
+        {
+          "done": false,
+          "checks": [
+            false,
+            true,
+            true
+          ],
+          "outcome": "blocked",
+          "commit": "38ef41e988d29c27325e998f516758969bf4cdb4",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/payment-regression/verification.json",
+          "owner": "Codex",
+          "notes": "Public plans and Customer Admin upgrade existing free workspaces. Server pricing, duplicate checkout and receipt reconciliation passed locally. Hosted Razorpay sandbox and first checkout without a workspace remain pending."
+        }
+      ]
+    },
+    "B02": {
+      "done": false,
+      "checks": [
+        true,
+        true,
+        false
+      ],
+      "outcome": "blocked",
+      "commit": "3a39a6b90f43678c0f99a13ee689eee6a67c1a25",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/mandates/verification.json",
+      "owner": "Codex",
+      "notes": "Linked recurring test mandate verification, duplicate protection, grace and expiry, and approved test key rotation fix D3-RG-002 passed locally. Hosted subscription authorization and reconciliation remain pending.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            true,
+            true,
+            false
+          ],
+          "outcome": "blocked",
+          "commit": "db9e08af46b44876846a6f532cdff7b61ac5fe3e",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/part-c/verification.json",
+          "owner": "Codex",
+          "notes": "Raw signature, durable inbox, duplicate and out-of-order handling, bounded retry and single capture grant passed locally. Recurring mandates and sandbox certification are pending."
+        },
+        {
+          "done": false,
+          "checks": [
+            true,
+            true,
+            false
+          ],
+          "outcome": "blocked",
+          "commit": "38ef41e988d29c27325e998f516758969bf4cdb4",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/payment-regression/verification.json",
+          "owner": "Codex",
+          "notes": "Signed inbox, retries, duplicate delivery and the late signed Checkout callback passed on MySQL. Recurring mandates and hosted sandbox remain pending."
+        },
+        {
+          "done": false,
+          "checks": [
+            true,
+            true,
+            false
+          ],
+          "outcome": "blocked",
+          "commit": "8d88fddf5b4db4914325cea400e36a7e21fe1c11",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/mandates/verification.json",
+          "owner": "Codex",
+          "notes": "Local test mandate linking, verified recurring capture, duplicate prevention and grace/expiry passed. Hosted Razorpay enrollment and reconciliation remain unverified. Key rotation finding D3-RG-002 is open."
+        }
+      ]
+    },
+    "B03": {
+      "done": false,
+      "checks": [
+        true,
+        false,
+        true
+      ],
+      "outcome": "blocked",
+      "commit": "f5288ede6bf6a6827932f397d512d8dc330f72de",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-d/verification.json",
+      "owner": "Codex",
+      "notes": "Numbered subscription invoices and payment ledger, approved manual and provider refund controls, finance permissions and concurrent refund caps verified locally. The hosted Razorpay refund check remains pending.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        },
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "38ef41e988d29c27325e998f516758969bf4cdb4",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "artifacts/test-reports/day-03/payment-regression/verification.json",
+          "owner": "Codex",
+          "notes": "Partial implementation. Finance can record and review Cash, Bank Transfer and UPI and see verified Razorpay captures. Private scanned screenshots, duplicate checks and approval were tested. Invoices and refunds remain pending."
+        }
+      ]
+    },
+    "B05": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "bc88fcb4c29d62c44e9d08ddf62dbf3a41b1386a",
+      "environment": "Windows, PHP 8.4.28, MySQL 8.4 and Chromium",
+      "evidence": "artifacts/test-reports/day-03/part-e/verification.json",
+      "owner": "Codex",
+      "notes": "SaaS finance totals, date and cycle filters, audited CSV, authorization, timezone boundaries, pagination and query budget verified with MySQL and focused Chromium.",
+      "history": [
+        {
+          "done": false,
+          "checks": [
+            false,
+            false,
+            false
+          ],
+          "outcome": "pending",
+          "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+          "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+          "evidence": "docs/day-01.md",
+          "owner": "Codex",
+          "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+        }
+      ]
+    },
+    "C02": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "170a6c67d387247b3ce1dd0de0daf847bbd11c31",
+      "environment": "Windows x64; PHP 8.4.28; MySQL 8.4.13.1; Node 24.18.0; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-f/summary.md",
+      "owner": "Antigravity",
+      "notes": "D3-F verified: manual lead creation, table/search/pagination (no board), interested/callback priority, custom statuses & immutable history, transition/conversion guards, and dependent attribution filters. 9 Pest tests (198 assertions), Larastan (0 errors), Pint, ESLint, Vite build, and asset budgets pass."
+    },
+    "C03": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows x64; PHP 8.4.28; MySQL 8.4.13.1; Node 24.18.0; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-g/summary.md",
+      "owner": "Antigravity",
+      "notes": "D3-G (C03.1-3) and D3-H (C03.4) verified: Call/WhatsApp links, multi-paginator Q&A/notes/activity preservation, open follow-up/visit rescheduling with history and ownership checks, revision/idempotency conflicts, and inline call questionnaire. 10 Pest tests (224 assertions), Larastan (0 errors), and Pint pass."
+    },
+    "C04": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows x64; PHP 8.4.28; MySQL 8.4.13.1; Node 24.18.0; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-i/summary.md",
+      "owner": "Antigravity",
+      "notes": "D3-I verified: stateless public widget lead intake on forms_host with Origin allowlist, consent, interested flag, attribution validation, request-key idempotency, public-crm rate limits, and expiring/revocable questionnaire share tokens. 12 Pest tests (265 assertions), Larastan (0 errors), and Pint pass."
+    },
+    "C12": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows x64; PHP 8.4.28; MySQL 8.4.13.1; Node 24.18.0; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-j/summary.md",
+      "owner": "Antigravity",
+      "notes": "D3-J verified: versioned lead forms and questionnaire templates, optimistic revision locks, normal widget URLs with desktop/mobile preview, iframe CSP frame-ancestors allowlist, numeric pixel_id validation without public leakage, HTML escaping, and role/tenant isolation. 13 Pest tests (303 assertions), Larastan (0 errors), and Pint pass."
+    },
+    "C01": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows x64; PHP 8.4.28; MySQL 8.4.13.1; Node 24.18.0; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-03/part-k/summary.md",
+      "owner": "Antigravity",
+      "notes": "D3-K verified: accurate pipeline counters, due/scope/kind filters, task rescheduling assignees, viewer denial (403), tenant isolation, and CRM query budget (<=5 CRM queries). 14 Pest tests (333 assertions), Larastan (0 errors), and Pint pass."
+    },
+    "C05": {
+      "templateUiFollowup20261207": {
+        "outcome": "locally_verified",
+        "sourceCommit": "b6e1bee843b538e3414d340a74091b511e28a596",
+        "evidence": "artifacts/test-reports/boq-templates-2026-12-07/verification.json",
+        "notes": "V61 Project/Room/Work template library and editor; persisted metadata/publication/default pricing; independent copy, work-package composition and lead BOQ apply. 16 MySQL tests / 379 assertions and synthetic Chromium pass. Existing C05 completion and day gates retained."
+      },
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "f63848e8e179484c732812d3e39e4ec1e0f0e4c6",
+      "environment": "Windows; PHP 8.4.28; Laravel 13.44.1; MySQL 8.4; database sessions/cache/locks/queues",
+      "evidence": "artifacts/test-reports/day-04/part-b/verification.json",
+      "owner": "Codex",
+      "notes": "D4-A retained; D4-B nested room/work groups, ordering, pinned rate versions, scope picker, independent clone/apply, tenant isolation and indexed pagination locally verified. 20 MySQL tests / 562 assertions; Larastan 0 errors; Pint, scoped ESLint, build/budgets and focused synthetic Chromium pass. Day 4 gate remains pending; D4-C not started.",
+      "revalidatedAt": "2026-12-04",
+      "revalidatedCommit": "61623d7d228e6f11db816f48952415ee97d97d84",
+      "revalidatedEvidence": "artifacts/test-reports/day-04/security/verification.json"
+    },
+    "C06": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "6dcb685f705be787700edf93b580083d3e9884e0",
+      "environment": "Windows; PHP 8.4.28; Laravel v13.44.1; MySQL 8.4.13.1; database cache/session/queue; BCMath; Chromium",
+      "evidence": "artifacts/test-reports/day-04/part-d/verification.json",
+      "owner": "Codex",
+      "notes": "D4-C/D4-D verified locally: decimal measurements/formulas, units and multi-row multiplier; waste and exact costing order; immutable rate/calculation snapshots and MySQL replay/stale parallel saves. 63 tests/722 assertions, real HTTP/MySQL browser 1440/768/390px, Pint, Larastan0, ESLint/build/budgets and Composer checks pass. C07/C08 and full Day 4 gate pending; Sentry MCP unavailable. Existing working-tree prerequisites and data preserved.",
+      "revalidatedAt": "2026-12-04",
+      "revalidatedCommit": "61623d7d228e6f11db816f48952415ee97d97d84",
+      "revalidatedEvidence": "artifacts/test-reports/day-04/security/verification.json"
+    },
+    "C07": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "72ee3dfe71448aa1949d7ce5c8e5504fc2b719b9",
+      "environment": "Windows; PHP8.4; Laravel13; existing MySQL; Chromium; database drivers",
+      "owner": "Codex",
+      "evidence": "artifacts/test-reports/day-04/part-e/verification.json",
+      "notes": "18 tests/320 assertions, exact totals/charges, immutable lead-owned versions, tenant/policy/replay checks, 4 BOQ queries at 1/50 lines, real browser/CSV/print pass. Day 4 gate remains pending.",
+      "revalidatedAt": "2026-12-04",
+      "revalidatedCommit": "61623d7d228e6f11db816f48952415ee97d97d84",
+      "revalidatedEvidence": "artifacts/test-reports/day-04/security/verification.json"
+    },
+    "C08": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "61623d7d228e6f11db816f48952415ee97d97d84",
+      "environment": "Windows; PHP8.4/Laravel13; existing MySQL; native Chromium/Mailpit; database drivers",
+      "evidence": "artifacts/test-reports/day-04/part-g/verification.json",
+      "owner": "Codex",
+      "notes": "Numbering/snapshots/revisions/final gate and immutable commercial PDF/print pass. Actual database-queued PDF/SMTP/share flow verified. Owner-approved subscription/context/quota/dedup fixes independently re-reviewed; full local Day4 gate passed. 261 unique backend cases/3444 assertions after scoped rechecks;8specs13browsercases;Pint/Larastan0/audits/ZAP/Sentry verified. No project conversion or project invoice/payment schedule/terms. C09/C10 remain pending."
+    },
+    "C09": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "0c4b938620197d739188ad084e1f2a41704f9ea1",
+      "environment": "Windows; PHP8.4/Laravelv13.44.1; existing MySQL, database-backed drivers",
+      "evidence": "artifacts/test-reports/day-05/part-a/verification.json",
+      "owner": "Codex",
+      "notes": "D5-A locally verified: current accepted sent quote gate, explicit client link/create and one confirmed project; 20 independent attempts converge; rollback/tenant/role/quota/idempotency/history verified. 28 unique cases/319assertions, action/policy line coverage100%, HTTP/browser responsive conversion pass. C10/D5-B and full Day5 gate pending; Meta deferred."
+    },
+    "C10": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "ba92f5504a9980af0cad26c6dacb8843de8c94e0",
+      "environment": "Windows; PHP8.4/Laravel13; existing MySQL3307, database cache/locks/sessions/queues; native Chromium/ClamAV and isolated loopback SMTP",
+      "evidence": "artifacts/test-reports/day-05/security/verification.json",
+      "owner": "Codex",
+      "notes": "Tenant-owned directories/context/metadata/private upload/quarantine/scan/signed download/archive30dayretention and quota/audit verified."
+    },
+    "C11": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "ba92f5504a9980af0cad26c6dacb8843de8c94e0",
+      "environment": "Windows; PHP8.4/Laravel13; existing MySQL3307, database cache/locks/sessions/queues; native Chromium/ClamAV and isolated loopback SMTP",
+      "evidence": "artifacts/test-reports/day-05/security/verification.json",
+      "owner": "Codex",
+      "notes": "Owner-only validated company/project/property/pricing/tax/branding settings and export; immutable prior quotations retained; assistance disabled."
+    },
+    "B04": {
+      "supportCoreEvidence": "artifacts/test-reports/day-02/saas-support/phpunit-final.xml",
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "ba92f5504a9980af0cad26c6dacb8843de8c94e0",
+      "environment": "Windows; PHP8.4/Laravel13; existing MySQL3307, database cache/locks/sessions/queues; native Chromium/ClamAV and isolated loopback SMTP",
+      "evidence": "artifacts/test-reports/day-05/security/verification.json",
+      "owner": "Codex",
+      "notes": "One durable both-panel thread; assignment/priority/revision, explicit unread cursor, idempotent messages, polling draft preservation, close/reopen and email failure controls verified."
+    },
+    "M01": {
+      "done": false,
+      "checks": [
+        false,
+        false,
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+    },
+    "M02": {
+      "done": false,
+      "checks": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "Not started. Day 1 local acceptance is verified; later business work remains on its assigned roadmap day."
+    },
+    "M04": {
+      "saasLifecycleEmailEvidence": "artifacts/test-reports/day-02/saas-support/phpunit-final.xml",
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "ba92f5504a9980af0cad26c6dacb8843de8c94e0",
+      "environment": "Windows; PHP8.4/Laravel13; existing MySQL3307, database cache/locks/sessions/queues; native Chromium/ClamAV and isolated loopback SMTP",
+      "evidence": "artifacts/test-reports/day-05/security/verification.json",
+      "owner": "Codex",
+      "notes": "Transactional notification outbox, real database workers, restart/backoff/ambiguous SMTP handling, durable generated job keys and fair idempotent scheduler/lock contention verified; Meta dependency expressly deferred."
+    },
+    "M03": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "bf0348549d999843dbc80b8e43028c89219750c7",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-06/security/verification.json",
+      "owner": "Codex",
+      "notes": "Day6 verified5December2026:347uniqueMySQL/5637assertions,8spec/13browser, reviewed approved fixes, scoped security/runtime/query/lock evidence. Four historical PHP clones reviewed baseline warning. Hosted Razorpay/Meta deferred; no deployment."
+    },
+    "A01": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "bf0348549d999843dbc80b8e43028c89219750c7",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-06/security/verification.json",
+      "owner": "Codex",
+      "notes": "Day6 verified5December2026:347uniqueMySQL/5637assertions,8spec/13browser, reviewed approved fixes, scoped security/runtime/query/lock evidence. Four historical PHP clones reviewed baseline warning. Hosted Razorpay/Meta deferred; no deployment."
+    },
+    "A02": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "bf0348549d999843dbc80b8e43028c89219750c7",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-06/security/verification.json",
+      "owner": "Codex",
+      "notes": "Day6 verified5December2026:347uniqueMySQL/5637assertions,8spec/13browser, reviewed approved fixes, scoped security/runtime/query/lock evidence. Four historical PHP clones reviewed baseline warning. Hosted Razorpay/Meta deferred; no deployment."
+    },
+    "A03": {
+      "done": true,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "outcome": "pass",
+      "commit": "bf0348549d999843dbc80b8e43028c89219750c7",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-06/security/verification.json",
+      "owner": "Codex",
+      "notes": "Day6 verified5December2026:347uniqueMySQL/5637assertions,8spec/13browser, reviewed approved fixes, scoped security/runtime/query/lock evidence. Four historical PHP clones reviewed baseline warning. Hosted Razorpay/Meta deferred; no deployment."
+    },
+    "A04": {
+      "done": false,
+      "checks": [
+        false,
+        false,
+        false
+      ],
+      "outcome": "in-progress",
+      "commit": "c66728348667636801aa9681bc14aad5879624e0",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-07/local-release-evidence/verification.json",
+      "owner": "Codex",
+      "notes": "Latency gate still failed; cohost contention measured; no50/200VU/burst/soak capacity pass."
+    },
+    "A05": {
+      "done": false,
+      "checks": [
+        false,
+        false,
+        false
+      ],
+      "outcome": "in-progress",
+      "commit": "c66728348667636801aa9681bc14aad5879624e0",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-07/local-release-evidence/verification.json",
+      "owner": "Codex",
+      "notes": "Independent local encrypted restore component verified;70business tables/817rows, source/credentials/cleanup preserved. Full part acceptance pending predecessor/offsite/staging."
+    },
+    "A06": {
+      "done": false,
+      "checks": [
+        false,
+        false,
+        false
+      ],
+      "outcome": "in-progress",
+      "commit": "c66728348667636801aa9681bc14aad5879624e0",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-07/local-release-evidence/verification.json",
+      "owner": "Codex",
+      "notes": "Local94unique cases/1745assertions, suite and source inventory prepared; full release acceptance/sign-off pending. No production readiness claim."
+    },
+    "Q01": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q02": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q03": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q04": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q05": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q06": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q07": {
+      "done": false,
+      "checks": [
+        true
+      ],
+      "outcome": "pending",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Day 1 subset executed: 40 Pest tests / 361 assertions and 5 Chromium tests overall, zero failures/skips. See v61-verification.json. This is not a blanket pass for later business/provider/release scenarios."
+    },
+    "Q08": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "Q09": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "Q10": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T01": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "PHP 8.4.28 / Composer 2.8.4"
+    },
+    "T02": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Node 24.18.0 / npm 11.16.0"
+    },
+    "T03": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "MySQL 8.4.13.1"
+    },
+    "T04": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "Laravel 13.44.1 and Fortify 1.44.0 implemented/tested; Sanctum API token delivery remains assigned to Day 6."
+    },
+    "T05": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Pest 4.7.8"
+    },
+    "T06": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Playwright Chromium; Pest Browser 4.3.1 installed"
+    },
+    "T07": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Laravel Pint; locked dependency inventory"
+    },
+    "T08": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Larastan 3.15.0 / PHPStan"
+    },
+    "T09": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "ESLint / Stylelint; locked npm inventory"
+    },
+    "T10": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "jscpd; locked npm inventory"
+    },
+    "T11": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T12": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T13": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Redocly CLI; locked npm inventory"
+    },
+    "T14": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Gitleaks 8.30.1"
+    },
+    "T15": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T16": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T17": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T18": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Mailpit 1.34.0"
+    },
+    "T19": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    },
+    "T20": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "Git checkpoint committed and all four GitHub Actions pins verified against official tags. Local CI-equivalent checks passed; remote GitHub Actions has not executed."
+    },
+    "T21": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "Composer and npm locked dependency audits"
+    },
+    "T22": {
+      "done": true,
+      "checks": [
+        true
+      ],
+      "outcome": "pass",
+      "commit": "42d2ab49b3a3640f6b7362b69f9e3ffeb5b8cee2",
+      "environment": "Windows local Day 1 only",
+      "evidence": "artifacts/test-reports/day-01/v61-verification.json",
+      "owner": "Codex",
+      "notes": "Executed and reviewed for implemented Day 1 scope. Later provider, capacity and production certification is not implied.",
+      "version": "MySQL 8.4 EXPLAIN / Chromium CSS coverage"
+    },
+    "T23": {
+      "done": false,
+      "checks": [
+        false
+      ],
+      "outcome": "pending",
+      "commit": "3c6b8a8d7d938f250cad0cb32ed3dd1635af4c4d",
+      "environment": "Windows; PHP 8.4.28; MySQL 8.4.13.1; database cache/session/queue",
+      "evidence": "docs/day-01.md",
+      "owner": "Codex",
+      "notes": "No blanket completion claim. See daily evidence and remaining acceptance work."
+    }
+  },
+  "dayGates": {
+    "D2-GATE": {
+      "status": "verified",
+      "implementationPartsComplete": true,
+      "remediationsVerified": [
+        "D2-AI-001",
+        "D2-AI-002",
+        "D2-AI-003",
+        "D2-AI-004",
+        "D2-ENV-001",
+        "D2-ZAP-001"
+      ],
+      "awaiting": [],
+      "evidence": "artifacts/test-reports/day-02/security/reverification-2026-11-29/verification.json",
+      "previousEvidence": "artifacts/test-reports/day-02/security/sentry-follow-up/verification.json",
+      "verifiedAtUtc": "2026-11-29T08:07:47.769Z"
+    },
+    "D1-GATE": {
+      "status": "verified",
+      "securityRecheck": "local-verified",
+      "evidence": "artifacts/test-reports/day-01/security/reverification-2026-11-29/security-summary.md"
+    },
+    "D3-GATE": {
+      "status": "pending",
+      "implementationPartsComplete": true,
+      "nextPart": "Hosted provider verification when Test credentials are supplied; explicitly deferred while D6-A proceeds",
+      "latestRegression": "artifacts/test-reports/day-03/part-e/verification.json",
+      "awaiting": [
+        "Hosted Razorpay Test checkout and real capture/webhook evidence",
+        "Hosted recurring mandate lifecycle verification",
+        "Hosted partial/full refund reconciliation"
+      ],
+      "evidence": "artifacts/test-reports/day-03/part-c/verification.json",
+      "previousRegression": "artifacts/test-reports/day-03/part-d/verification.json",
+      "fixedFindings": [
+        "D3-RG-002"
+      ],
+      "ownerApprovedProviderDeferral": {
+        "date": "2026-12-04",
+        "decision": "Explicit owner approval to defer hosted Razorpay and start Day6 because credentials are unavailable",
+        "gateway": "disabled",
+        "hostedCheckout": "not-run",
+        "recurringMandate": "not-run",
+        "hostedRefund": "not-run",
+        "providerCalls": 0,
+        "localBillingTests": 16,
+        "localBillingAssertions": 369,
+        "evidence": "artifacts/test-reports/day-03/provider-recheck-2026-12-04/local-billing.xml",
+        "readiness": "artifacts/test-reports/day-03/provider-recheck-2026-12-04/readiness-local.json",
+        "moduleCompletionChanged": false
+      },
+      "localAssessmentEvidence": "artifacts/test-reports/day-05/security/verification.json",
+      "latestApiRecheck": "artifacts/test-reports/day-06/part-a/verification.json"
+    },
+    "D5-GATE": {
+      "status": "verified",
+      "scope": "Owner-authorized Day5 excluding explicitly deferred Meta M01/M02",
+      "implementationPartsCompleteForAuthorizedScope": true,
+      "completedParts": [
+        "D5-A",
+        "D5-B",
+        "D5-C",
+        "D5-D",
+        "D5-E",
+        "D5-F",
+        "D5-J"
+      ],
+      "deferredParts": [
+        "D5-G",
+        "D5-H",
+        "D5-I"
+      ],
+      "remediationsVerified": [
+        "D5-SEC-01",
+        "D5-SEC-02"
+      ],
+      "awaiting": [],
+      "warnings": [
+        "4 historical PHP duplication blocks; threshold0 command remains nonzero"
+      ],
+      "evidence": "artifacts/test-reports/day-05/security/verification.json",
+      "verifiedAtUtc": "2026-12-04T12:08:36.502Z",
+      "next": "Day6 only after explicit owner authorization"
+    },
+    "D6-GATE": {
+      "status": "verified",
+      "date": "2026-12-05",
+      "sourceCommit": "bf0348549d999843dbc80b8e43028c89219750c7",
+      "scope": "Local delivered non-Meta scope; existing explicit hosted Razorpay deferral preserved",
+      "evidence": "artifacts/test-reports/day-06/security/verification.json",
+      "backendCases": 347,
+      "browserCases": 13,
+      "unresolvedCriticalHighMedium": 0,
+      "nextPart": "Day7 requires explicit owner authorization"
+    }
+  }
+}

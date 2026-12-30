@@ -1,0 +1,482 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/todays-work",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/todays-work",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/leads",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/leads",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/site-visits",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/site-visits",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/clients",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/clients",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/projects",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/projects",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/reports/cost-margins",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/reports/cost-margins",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/archive",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/archive",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-distribution",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-distribution",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/boq-builder",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/boq-builder",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/quotations",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/quotations",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/rate-catalogue",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/rate-catalogue",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/catalogue/categories",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/catalogue/categories",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/boq-templates",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/boq-templates",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-forms",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-forms",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/call-questionnaires",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/call-questionnaires",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-forms/popup-designer",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/lead-forms/popup-designer",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/integrations",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/integrations",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/company-profile",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/company-profile",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/workspace",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/workspace",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/lead-statuses",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/lead-statuses",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/appearance",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/appearance",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/team-and-roles",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/team-and-roles",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/ai-connect",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/settings/ai-connect",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/account/billing",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/account/billing",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/account/security",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/account/security",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/help",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/help",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/tickets",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/tickets",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/announcements",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/support/announcements",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/leads/{fixture}",
+    "width": 1440,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  },
+  {
+    "route": "/leads/{fixture}",
+    "width": 390,
+    "status": 200,
+    "overflow": false,
+    "main": true,
+    "issues": []
+  }
+]
