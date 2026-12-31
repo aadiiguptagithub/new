@@ -11,6 +11,73 @@
     display: none;
 }
 
+/* Shared Calls list styles (used on both mobile and desktop /calls page). */
+.calls-list-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+
+.calls-list-chips .m-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--grey-700);
+    font-size: 13px;
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.calls-list-chips .m-chip.is-active {
+    border-color: var(--theme-link);
+    background: color-mix(in srgb, var(--theme-link) 12%, var(--surface));
+    color: var(--theme-link);
+    font-weight: var(--weight-strong);
+}
+
+.calls-list-card {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.calls-list-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.calls-list-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.calls-list-meta {
+    margin-top: 4px;
+    color: var(--grey-600);
+    font-size: 12px;
+}
+
+.calls-list-remark {
+    margin: 6px 0 0;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
 @media screen and (width <= 767px) {
     body[data-panel] {
         --text-xs: 11px;
@@ -472,11 +539,19 @@
         white-space: nowrap;
     }
 
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .table-scroll > table:not(:has(tbody input[type='checkbox']:checked)) > thead:has(input[type='checkbox']) {
+        display: none;
+    }
+
     body[data-panel='workspace'] #main[data-v28-view='leads'] .table-scroll > table > thead:has(input[type='checkbox']) th {
         padding: 2px 6px;
         font-size: 12px;
         min-height: 0;
         height: 28px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-attempt-chip.is-zero {
+        display: none;
     }
 
     body[data-panel='workspace'] #main[data-v28-view='leads'] .table-scroll > table > tbody:has(> tr) {
@@ -821,8 +896,88 @@
     }
 
     body[data-panel='workspace'] #main[data-v28-view='work'] .table-scroll > table > tbody > tr.ld-row {
-        padding: 10px 12px;
-        gap: 6px 8px;
+        padding: 7px 10px;
+        gap: 3px 8px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .ld-row .ld-quick-icon,
+    body[data-panel='workspace'] #main[data-v28-view='work'] .ld-row .row-more {
+        min-height: 30px;
+        height: 30px;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='work'] .ld-row .ld-quick-icon {
+        width: 30px;
+    }
+
+    /* ---- Step 3B: Call Outcome Bottom Sheet (< 768px) — large chips + keyboard-safe Save ---- */
+    body[data-panel='workspace'] dialog.call-outcome-drawer[open] {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        inset: auto 0 var(--kb-offset, 0px);
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(92dvh - var(--kb-offset, 0px));
+        margin: 0;
+        border-radius: var(--m-r-sheet) var(--m-r-sheet) 0 0;
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer[open] > .drawer-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding-bottom: 0;
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer .v61-call-form {
+        padding-bottom: 12px;
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer .v61-conn-tab {
+        min-height: 48px;
+        font-size: 14px;
+        font-weight: var(--weight-strong);
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer .v61-outcome-chip {
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 13px;
+        border-radius: var(--m-r-chip);
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer[open] .v61-call-footer {
+        position: sticky;
+        z-index: 10;
+        bottom: 0;
+        flex: none;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--m-2);
+        margin: 8px calc(var(--m-3) * -1) 0;
+        padding: 10px var(--m-3) calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: 0 -4px 16px rgb(var(--shade) / 10%);
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer .v61-call-footer .button {
+        min-height: 46px;
+        flex: 1 1 auto;
+        padding-inline: 10px;
+        font-size: 13px;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    body[data-panel='workspace'] dialog.call-outcome-drawer .v61-call-footer [data-call-submit] {
+        flex: 2 1 auto;
+    }
+
+    /* ---- Step 3B: Calls List (< 768px) ---- */
+    body[data-panel='workspace'] #main:has([data-calls-page]) .page-heading {
+        display: none;
     }
 
     /* Menu and clock on the left, then Aura, search and the bell. Help stands in the side menu. */

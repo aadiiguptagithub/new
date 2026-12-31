@@ -383,6 +383,7 @@ Route::middleware(['panel.auth', 'panel.verified', 'tenant', 'throttle:versioned
     Route::get('/crm-overview', CrmDashboardController::class)->name('crm.overview');
     Route::get('/dashboard', CrmDashboardController::class)->name('crm.dashboard');
     Route::get('/follow-ups', [LiveWorkspaceController::class, 'work'])->name('follow-ups.index');
+    Route::get('/calls', \App\Http\Controllers\Workspace\CallsController::class)->name('calls.index');
     Route::post('/follow-ups', [LeadActivityController::class, 'scheduleFromWork'])->middleware('throttle:crm-write')->name('follow-ups.store');
     Route::patch('/follow-ups/{lead}/{task}/snooze', [LeadActivityController::class, 'snooze'])->where(['lead' => FriendlyUrl::PATTERN, 'task' => FriendlyUrl::PATTERN])->middleware('throttle:crm-write')->name('follow-ups.snooze');
     Route::get('/todays-work', [LiveWorkspaceController::class, 'work'])->name('work.friendly');

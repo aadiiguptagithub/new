@@ -206,6 +206,9 @@ class UiCatalogue
                     'preview' => false,
                 ];
                 $groups[$screen['group']][] = $this->link('Worked Leads', 'history', 'workspace.worked-leads.index', 'workspace.worked-leads.*');
+                if ($this->hasWorkspaceOrRolePermission($panel, $role, Permission::EditLeads)) {
+                    $groups[$screen['group']][] = $this->link('Calls', 'phone', 'workspace.calls.index', 'workspace.calls.*');
+                }
 
                 continue;
             }

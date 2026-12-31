@@ -87,7 +87,9 @@ final class BottomNav
             if ($item = $pick(['Follow-ups & Tasks'], 'Follow-ups', 'calendar')) {
                 $items[] = $item;
             }
-            // Calls tab intentionally omitted until Step 3.
+            if ($item = $pick(['Calls'], 'Calls', 'phone')) {
+                $items[] = $item;
+            }
             // Reports intentionally lives under More.
         }
         // BOQ / Estimator / BOQ Lead (without leads.edit)

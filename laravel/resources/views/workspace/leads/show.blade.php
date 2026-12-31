@@ -1212,7 +1212,7 @@
         {{-- Phone-only sticky 4-column thumb action bar (replaces bottom nav on Lead Detail) --}}
         <nav class="mobile-lead-action-bar" aria-label="Quick lead actions">
             @if($lead->phone)
-                <a class="button m-action-btn is-call-cta" href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $lead->phone) }}"><x-icon name="phone" /><span>Call</span></a>
+                <button type="button" class="button m-action-btn is-call-cta" data-dialog-open="call-outcome" data-dial-phone="{{ $lead->phone }}"><x-icon name="phone" /><span>Call</span></button>
             @else
                 <button type="button" class="button m-action-btn is-call-cta" data-dialog-open="call-outcome"><x-icon name="phone" /><span>Call</span></button>
             @endif

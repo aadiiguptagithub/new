@@ -79,6 +79,10 @@
     class="stack v61-call-form"
     data-submit-once
     data-v61-call-form
+    data-call-tenant="{{ app(\App\Domain\Tenancy\TenantContext::class)->id() }}"
+    data-call-user="{{ auth()->id() ?? '' }}"
+    data-call-lead="{{ $lead->public_id }}"
+    data-call-drawer-url="{{ route('workspace.leads.call.drawer', ['lead' => $lead->public_id, 'from' => $fromPage ?? 'detail']) }}"
     @if(in_array($fromPage ?? '', ['followups', 'work', 'worked', 'dashboard', 'visits', 'boq', 'clients'], true)) data-panel-mutation @endif
     data-templates="{{ json_encode($presetTemplates, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}"
 >
@@ -197,6 +201,16 @@
                     <span class="v61-chip-check" @if($fKey !== $defaultFollowUp) hidden @endif aria-hidden="true"><x-icon name="check" class="icon-inline" /></span>
                     {{ $fLabel }}
                 </button>
+                @if($fKey === '1h')
+                    <button
+                        type="button"
+                        class="chip v61-outcome-chip mobile-only-item"
+                        data-call-followup-evening
+                        aria-pressed="false"
+                    >
+                        Evening
+                    </button>
+                @endif
             @endforeach
         </div>
         <div class="field" data-call-followup-custom hidden>
@@ -388,6 +402,7 @@
 
     <div class="row v61-call-footer">
         <x-button type="button" data-dialog-close>Cancel</x-button>
+        <x-button type="button" data-call-discard-draft hidden>Discard draft</x-button>
         <x-button primary type="submit" data-call-submit>Save call log</x-button>
     </div>
 </form>

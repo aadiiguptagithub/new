@@ -616,13 +616,13 @@ it('forbids a manager (even with ManageTeam/ManageCompany) from revoking an owne
     expect(MobileAccessToken::query()->whereKey($ownerTok['model']->id)->exists())->toBeTrue();
 });
 
-it('builds permission-driven mobile bottom navigation without Calls or Reports tabs', function () {
+it('builds permission-driven mobile bottom navigation with Calls gated by leads.edit and without Reports', function () {
     $link = static fn (string $label, string $href): array => [
         'label' => $label, 'icon' => 'home', 'href' => $href, 'current' => false, 'preview' => false,
     ];
     $groups = [
         'Overview' => [$link('Dashboard', '/'), $link('Today’s Work', '/todays-work')],
-        'Sales' => [$link('Leads', '/leads'), $link('My Leads', '/leads'), $link('Follow-ups & Tasks', '/follow-ups'), $link('Reports & Analytics', '/reports')],
+        'Sales' => [$link('Leads', '/leads'), $link('My Leads', '/leads'), $link('Follow-ups & Tasks', '/follow-ups'), $link('Calls', '/calls'), $link('Reports & Analytics', '/reports')],
         'BOQ' => [$link('BOQ Builder', '/boq-builder'), $link('Estimates & BOQ', '/boqs'), $link('Quotations', '/quotations')],
         'Visits' => [$link('Site Visits', '/site-visits'), $link('Active Site Reviews', '/site-visits/reviews')],
     ];
@@ -632,9 +632,9 @@ it('builds permission-driven mobile bottom navigation without Calls or Reports t
         'short',
     );
 
-    expect($labelsFor('owner'))->toBe(['Home', 'Leads', 'Follow-ups'])
-        ->and($labelsFor('manager'))->toBe(['Home', 'Leads', 'Follow-ups'])
-        ->and($labelsFor('sales'))->toBe(['Today', 'Leads', 'Follow-ups'])
+    expect($labelsFor('owner'))->toBe(['Home', 'Leads', 'Follow-ups', 'Calls'])
+        ->and($labelsFor('manager'))->toBe(['Home', 'Leads', 'Follow-ups', 'Calls'])
+        ->and($labelsFor('sales'))->toBe(['Today', 'Leads', 'Follow-ups', 'Calls'])
         ->and($labelsFor('site_visitor'))->toBe(['Today', 'Visits'])
         ->and($labelsFor('site_visitor_lead'))->toBe(['Today', 'Visits', 'Reviews'])
         ->and($labelsFor('estimator'))->toBe(['Work', 'BOQs', 'Quotes'])
@@ -643,6 +643,6 @@ it('builds permission-driven mobile bottom navigation without Calls or Reports t
 
     foreach (['owner', 'manager', 'sales', 'site_visitor', 'site_visitor_lead', 'estimator', 'boq_lead', 'viewer'] as $role) {
         $tabs = $labelsFor($role);
-        expect($tabs)->not->toContain('Calls')->not->toContain('Reports');
+        expect($tabs)->not->toContain('Reports');
     }
 });

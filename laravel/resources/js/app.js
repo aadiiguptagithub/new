@@ -30,6 +30,7 @@ import { initializePhotoShrink } from './modules/photo-shrink';
 import { initializeVisitLiveTrack } from './modules/visit-live-track';
 import { initializeOfflineBanner } from './modules/offline-banner';
 import { initializeTimelineFilter } from './modules/timeline-filter';
+import { initializeCallDrafts } from './modules/call-draft';
 
 initializeSelectMenus();
 initializeChoiceLists();
@@ -40,6 +41,7 @@ initializePhotoShrink();
 initializeVisitLiveTrack();
 initializeOfflineBanner();
 initializeTimelineFilter();
+initializeCallDrafts(loadDrawerFragment);
 
 document.querySelectorAll('.password-eye').forEach((button) => {
     const input = button.previousElementSibling;

@@ -40,7 +40,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>{{ $title }} · {{ $titleSuffix }}</title>@if($resolvedFaviconHref)<link rel="icon" href="{{ $resolvedFaviconHref }}">@endif<x-assets panel="workspace" />@php($customThemeColor = App\Support\ThemeColor::normalise($activeWorkspace->ui_theme_color ?? null))@if($customThemeColor)<link rel="stylesheet" href="{{ route('workspace.appearance.theme-css', substr($customThemeColor, 1)) }}">@endif</head>
 @php($officeHours = app(App\Domain\Crm\WorkspaceSettings::class)->officeHours())
-<body data-panel="{{ $panel->value }}" data-office-opens="{{ $officeHours->opens }}" data-office-closes="{{ $officeHours->closes }}" data-client-theme="{{ App\Domain\Tenancy\ClientTheme::fromStored($activeWorkspace->ui_theme ?? null)->value }}"><x-icon-sprite /><a class="skip-link" href="#main">Skip to content</a>
+<body data-panel="{{ $panel->value }}" data-tenant-id="{{ app(\App\Domain\Tenancy\TenantContext::class)->id() }}" data-user-id="{{ auth()->id() ?? '' }}" data-office-opens="{{ $officeHours->opens }}" data-office-closes="{{ $officeHours->closes }}" data-client-theme="{{ App\Domain\Tenancy\ClientTheme::fromStored($activeWorkspace->ui_theme ?? null)->value }}"><x-icon-sprite /><a class="skip-link" href="#main">Skip to content</a>
 @php($navigationRole = $activeWorkspace->role ?? '')
 @php($sidebarRoleLabel = ! empty($activeWorkspace->custom_role_name)
     ? (string) $activeWorkspace->custom_role_name
