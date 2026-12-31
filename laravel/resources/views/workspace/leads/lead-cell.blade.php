@@ -180,6 +180,20 @@
                     {{ DisplayTime::format($entry->created_at, 'd M Y, g:i a') }}@if($subCount > 1 && ! empty($entry->last_submitted_at)) · Latest {{ DisplayTime::format($entry->last_submitted_at, 'd M, g:i a') }}@endif
                 </span>
             </div>
+
+            @if(isset($mobileStatusName) || ! empty($mobileFollowLabel) || ! empty($mobileOwnerName))
+                <div class="m-lead-summary" aria-label="Lead summary">
+                    @if(! empty($mobileStatusName))
+                        <span class="m-lead-status {{ isset($dotTone) ? 'is-'.$dotTone : '' }}">{{ $mobileStatusName }}</span>
+                    @endif
+                    @if(! empty($mobileFollowLabel))
+                        <span class="m-lead-follow {{ $mobileFollowTone ?? '' }}">{{ $mobileFollowLabel }}</span>
+                    @endif
+                    @if(! empty($mobileOwnerName))
+                        <span class="m-lead-owner">· {{ $mobileOwnerName }}</span>
+                    @endif
+                </div>
+            @endif
         </div>
 
         <x-lead-quick-actions class="ld-hover-actions" :name="$entry->name" :phone="$entry->phone" :whatsapp="$waNumber" :lead="$leadRef" :from="$from" />

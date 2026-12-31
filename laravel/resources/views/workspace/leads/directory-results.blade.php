@@ -150,8 +150,27 @@
                     $recentRemarks = $journey->recent_remarks ?? [];
                     $remarksCount = (int) ($journey->remarks_count ?? count($recentRemarks));
                     $conversationUrl = route('workspace.leads.show', [$leadRef, 'tab' => 'conversation']);
+                    $currentStatusObj = $statuses->firstWhere('public_id', (string) ($entry->status_public_id ?? '')) ?? $statuses->first();
+                    $mobileStatusName = $currentStatusObj->name ?? ($entry->status ?? 'New');
+                    $mobileFollowTone = null;
+                    $mobileFollowLabel = null;
+                    if ($followUtc !== null) {
+                        $istClock = \App\Support\WorkScheduleClock::current();
+                        $followIst = $followUtc->setTimezone('Asia/Kolkata');
+                        if ($followOverdue) {
+                            $mobileFollowTone = 'is-overdue';
+                        } elseif ($followUtc->lt($istClock->today->endOfDay())) {
+                            $mobileFollowTone = 'is-today';
+                        } else {
+                            $mobileFollowTone = 'is-upcoming';
+                        }
+                        $mobileFollowLabel = $followIst->format('d M, g:i a');
+                    }
+                    $mobileOwnerName = ($canViewAllLeads ?? Gate::allows(\App\Domain\Identity\Permission::ViewAllLeads->value))
+                        ? ($assigneeLabels[$entry->assignee_public_id ?? ''] ?? ($entry->assignee_name ?? null))
+                        : null;
                 @endphp
-                <tr class="ld-row">
+                <tr class="ld-row" data-card-href="{{ $leadUrl }}">
                     @if($canBulkManage)
                         <td class="ld-check-col">
                             <input type="checkbox" class="ld-row-check" value="{{ $entry->public_id }}" aria-label="Select {{ $entry->name }}" data-lead-row-check>

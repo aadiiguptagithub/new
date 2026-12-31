@@ -101,8 +101,17 @@
                             @if($row->actor_name)
                                 · {{ $row->actor_name }}
                             @endif
-                            @if(! $isManual && $row->sim_slot !== null)
-                                · <span style="white-space: nowrap;">SIM {{ $row->sim_slot }}</span>
+                            @php
+                                $simLabel = $isManual || $row->sim_slot === null
+                                    ? null
+                                    : match ((int) $row->sim_slot) {
+                                        0 => 'SIM 1',
+                                        1 => 'SIM 2',
+                                        default => null,
+                                    };
+                            @endphp
+                            @if($simLabel !== null)
+                                · <span style="white-space: nowrap;">{{ $simLabel }}</span>
                             @endif
                         </div>
 

@@ -2,6 +2,11 @@
    every row of tabs or chips on one line that slides sideways. Tables are in phone-tables.css, the two menus in
    phone-navigation.css. */
 /* Desktop defaults: mobile-only elements stay hidden at >= 768px. */
+/* Desktop default: mobile lead card summary line stays hidden at >= 768px. */
+.m-lead-summary {
+    display: none;
+}
+
 .mobile-devices-list,
 .mobile-lead-action-bar,
 .mobile-only-item,
@@ -36,6 +41,11 @@
     font-weight: var(--weight-medium);
     text-decoration: none;
     white-space: nowrap;
+}
+
+.calls-list-chips .m-chip:hover {
+    border-color: var(--theme-link);
+    color: var(--theme-link);
 }
 
 .calls-list-chips .m-chip.is-active {
@@ -575,6 +585,62 @@
         margin: 0;
     }
 
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .ld-meta-line {
+        display: none;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        margin-top: 2px;
+        font-size: 12px;
+        line-height: 1.25;
+        color: var(--grey-700);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: var(--weight-medium);
+        background: color-mix(in srgb, var(--theme-link) 10%, var(--surface));
+        color: var(--theme-link);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-status.is-green {
+        background: #ecfdf3;
+        color: #15803d;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-status.is-amber {
+        background: #fffbeb;
+        color: #b45309;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-status.is-red {
+        background: #fef2f2;
+        color: #b91c1c;
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-follow.is-overdue {
+        color: #b91c1c;
+        font-weight: var(--weight-medium);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-follow.is-today {
+        color: #b45309;
+        font-weight: var(--weight-medium);
+    }
+
+    body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .m-lead-follow.is-upcoming {
+        color: #1d4ed8;
+    }
+
     body[data-panel='workspace'] #main[data-v28-view='leads'] .ld-row .ld-hover-actions {
         padding-top: 4px;
         margin-top: 2px;
@@ -927,6 +993,7 @@
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
+        scroll-padding-bottom: 92px;
         padding-bottom: 0;
     }
 

@@ -98,6 +98,19 @@ function nameIn(node) {
     else node.querySelectorAll('table').forEach(nameCells);
 }
 
+function openCardRow(event) {
+    if (!PHONE.matches || event.defaultPrevented || event.button !== 0) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('a, button, input, select, textarea, summary, label, .ld-hover-actions, .ld-check-col')) return;
+    const row = target.closest('tr[data-card-href]');
+    if (!row) return;
+    const href = row.dataset.cardHref;
+    if (href) {
+        window.location.href = href;
+    }
+}
+
 export function initializePhoneTables() {
     const arrivals = new MutationObserver(changes => {
         new Set(changes.filter(change => change.addedNodes.length).map(change => change.target)).forEach(nameIn);
@@ -114,6 +127,7 @@ export function initializePhoneTables() {
     };
 
     document.addEventListener('click', toggleRow);
+    document.addEventListener('click', openCardRow);
     PHONE.addEventListener('change', follow);
     follow();
 

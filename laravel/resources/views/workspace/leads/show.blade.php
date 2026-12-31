@@ -1132,7 +1132,10 @@
                                 </div>
                                 <time>{{ \App\Support\DisplayTime::format($syncedCall->started_at, 'd M Y, g:i a', true) }}</time>
                             </div>
-                            <p><small class="muted">{{ $syncedCall->phone_raw }}@if($syncedCall->user_name) · {{ $syncedCall->user_name }}@endif @if($syncedCall->sim_slot !== null) · SIM {{ (int) $syncedCall->sim_slot + 1 }}@endif</small></p>
+                            @php
+                                $sSimLabel = $syncedCall->sim_slot === null ? null : match ((int) $syncedCall->sim_slot) { 0 => 'SIM 1', 1 => 'SIM 2', default => null };
+                            @endphp
+                            <p><small class="muted">{{ $syncedCall->phone_raw }}@if($syncedCall->user_name) · {{ $syncedCall->user_name }}@endif @if($sSimLabel !== null) · {{ $sSimLabel }}@endif</small></p>
                         </article>
                     @empty
                         <div class="ld-empty-box">No synced device calls recorded for this lead yet.</div>
@@ -1158,12 +1161,13 @@
                     ]);
                 }
                 foreach ($syncedCalls ?? [] as $sCall) {
+                    $uSimLabel = $sCall->sim_slot === null ? null : match ((int) $sCall->sim_slot) { 0 => 'SIM 1', 1 => 'SIM 2', default => null };
                     $unifiedItems->push([
                         'kind' => 'calls',
                         'badge' => 'Synced',
                         'badge_tone' => 'warning',
                         'title' => ucfirst((string) $sCall->direction).' · '.\App\Domain\Crm\CallLogSync::formatDuration((int) $sCall->duration_sec),
-                        'meta' => trim($sCall->phone_raw.($sCall->user_name ? ' · '.$sCall->user_name : '').($sCall->sim_slot !== null ? ' · SIM '.((int) $sCall->sim_slot + 1) : '')),
+                        'meta' => trim($sCall->phone_raw.($sCall->user_name ? ' · '.$sCall->user_name : '').($uSimLabel !== null ? ' · '.$uSimLabel : '')),
                         'body' => '',
                         'at' => (string) $sCall->started_at,
                     ]);

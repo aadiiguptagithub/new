@@ -336,12 +336,41 @@ function bindDialerReturn(loadFragment) {
     setTimeout(maybeReopen, 180);
 }
 
+function ensureFocusedVisible(target = document.activeElement) {
+    if (!target || !(target instanceof HTMLElement)) return;
+    if (!target.matches('textarea, input:not([type="checkbox"], [type="radio"]), select')) return;
+    const dialog = target.closest('dialog.call-outcome-drawer[open]');
+    if (!dialog) return;
+    const body = dialog.querySelector('.drawer-body') || dialog;
+    const footer = dialog.querySelector('.v61-call-footer');
+    const pad = 14;
+    const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+    const bodyRect = body.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const bottomLimit = Math.min(bodyRect.bottom, footerTop) - pad;
+    if (targetRect.bottom > bottomLimit) {
+        body.scrollTop += targetRect.bottom - bottomLimit;
+    } else if (targetRect.top < bodyRect.top + pad) {
+        body.scrollTop -= (bodyRect.top + pad) - targetRect.top;
+    }
+}
+
 function bindKeyboardInset() {
+    const onFocus = (event) => {
+        if (!event.target?.closest?.('dialog.call-outcome-drawer[open]')) return;
+        setTimeout(() => ensureFocusedVisible(event.target), 60);
+        setTimeout(() => ensureFocusedVisible(event.target), 260);
+    };
+    document.addEventListener('focusin', onFocus);
+
     if (!window.visualViewport) return;
     const update = () => {
         const vv = window.visualViewport;
         const kbHeight = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
         document.documentElement.style.setProperty('--kb-offset', `${kbHeight}px`);
+        if (document.activeElement?.closest?.('dialog.call-outcome-drawer[open]')) {
+            requestAnimationFrame(() => ensureFocusedVisible(document.activeElement));
+        }
     };
     window.visualViewport.addEventListener('resize', update);
     window.visualViewport.addEventListener('scroll', update);
